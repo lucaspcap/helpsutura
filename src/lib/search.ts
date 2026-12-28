@@ -157,7 +157,7 @@ const CALCULATOR_SEARCH_ITEMS = [
   {
     id: 'anesthetic',
     title: 'Dose Máxima de Anestésico Local',
-    subtitle: 'Lidocaína (4,5 / 7 mg/kg) e Bupivacaína (2 / 3 mg/kg) — mg e mL máximos',
+    subtitle: 'Lidocaína (4,5 / 7 mg/kg) e Bupivacaína (2 mg/kg) — mg e mL máximos',
     highlightTag: 'Calculadora',
     keywords: [
       'anestesico',

@@ -8,11 +8,44 @@ interface ReferencesModalProps {
 
 const MASTER_REFERENCES = [
   {
+    category: 'Fontes Brasileiras',
+    items: [
+      {
+        title: 'Ministério da Saúde — Guia de Vigilância em Saúde (6ª ed. revisada, 2024)',
+        detail: 'Profilaxia do tétano (vol. 1) e da raiva (vol. 3).',
+      },
+      {
+        title: 'Ministério da Saúde — Cadernos de Atenção Primária nº 30: Procedimentos (2011)',
+        detail: 'Sutura, retirada de pontos, fechamento de feridas e drenagem de abscesso.',
+      },
+      {
+        title: 'Revista do Colégio Brasileiro de Cirurgiões (2000 e 2016)',
+        detail: 'Duas séries de casos de Brasília sobre fechamento imediato de mordeduras na face.',
+      },
+      {
+        title: 'Bulas brasileiras: Xylestesin (lidocaína) e Neocaína (bupivacaína), Cristália',
+        detail: 'Doses máximas em adultos.',
+      },
+      {
+        title: 'ABCD Arquivos Brasileiros de Cirurgia Digestiva (Udelsmann et al., 2012)',
+        detail: 'Emulsão lipídica na intoxicação por anestésico local.',
+      },
+      {
+        title: 'Medicina, Ribeirão Preto (USP, 2011) e Vittalle (FURG, 2021)',
+        detail: 'Fios, materiais e técnicas de sutura.',
+      },
+    ],
+  },
+  {
     category: 'Suturas & Procedimentos de Pronto-Socorro',
     items: [
       {
-        title: 'UpToDate — Skin laceration repair with sutures / Minor wound evaluation & closure',
-        detail: 'Calibres por região anatômica, tempo de retirada de pontos, janela de fechamento e reparo oral/couro cabeludo (2024).',
+        title: 'UpToDate — tópicos de lacerações, feridas, mordeduras, abscessos e anestésicos',
+        detail: 'Tópicos consultados em 28/12/2026. Cada ficha mostra o título e o ano da última atualização.',
+      },
+      {
+        title: 'American Family Physician — Laceration Repair: A Practical Approach (2017)',
+        detail: 'Prazos de retirada de pontos por região.',
       },
       {
         title: "Tintinalli's Emergency Medicine: A Comprehensive Study Guide (9ª ed., 2020)",
@@ -32,8 +65,8 @@ const MASTER_REFERENCES = [
     category: 'Fios Cirúrgicos & Cirurgia Geral',
     items: [
       {
-        title: 'Sabiston Textbook of Surgery (21ª ed., 2021) & Schwartz’s Principles of Surgery (11ª ed., 2019)',
-        detail: 'Princípios de cicatrização, seleção de fios por plano cirúrgico e reatividade tecidual.',
+        title: 'Sabiston Textbook of Surgery (22ª ed., Tyler, 2025) & Schwartz’s Principles of Surgery (11ª ed., 2019)',
+        detail: 'Sabiston, leitura de apoio: caps. 20 (anestesia), 23 (cicatrização), 35 (infecções de partes moles), 36 (trauma) e 37 (parede abdominal).',
       },
       {
         title: 'Ethicon Wound Closure Manual',

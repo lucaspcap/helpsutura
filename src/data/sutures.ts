@@ -49,9 +49,19 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
     quickPearl: 'Use agulha cortante reversa (plástica), entre a 2–3 mm da borda e evite apertar demais o nó.',
     references: [
       {
+        source: 'Ministério da Saúde — Cadernos de Atenção Primária nº 30: Procedimentos',
+        detail: 'Face: retirada em 5 dias.',
+        year: '2011',
+      },
+      {
         source: 'UpToDate — Skin laceration repair with sutures',
-        detail: 'Calibres 5-0/6-0 em face e retirada em 5 dias.',
-        year: '2024',
+        detail: 'Face: fio 5-0 ou 6-0 e retirada em 5 dias.',
+        year: '2025',
+      },
+      {
+        source: 'UpToDate — Assessment and management of facial lacerations',
+        detail: 'Avaliação, fechamento e cuidados por região da face.',
+        year: '2026',
       },
       {
         source: "Tintinalli's Emergency Medicine (9ª ed.)",
@@ -98,14 +108,24 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
     quickPearl: 'Alinhe primeiro a margem superior e inferior da sobrancelha com dois pontos-guia antes de fechar o restante.',
     references: [
       {
+        source: 'Ministério da Saúde — Cadernos de Atenção Primária nº 30: Procedimentos',
+        detail: 'Cuidado com o ducto lacrimal na região medial; não raspar supercílios nem cílios.',
+        year: '2011',
+      },
+      {
         source: "Tintinalli's Emergency Medicine (9ª ed.)",
         detail: 'Cap. 41: Eyelid and Eyebrow Lacerations — critérios de encaminhamento oftalmológico.',
         year: '2020',
       },
       {
         source: 'UpToDate — Eyelid lacerations',
-        detail: 'Nylon 6-0 em pele palpebral superficial (retirada 3–4d) e contraindicações no PS.',
-        year: '2024',
+        detail: 'Lesão palpebral simples e indicações de encaminhamento ao especialista.',
+        year: '2026',
+      },
+      {
+        source: 'UpToDate — Skin laceration repair with sutures',
+        detail: 'Pálpebra: retirada em 5 dias (3 em baixa tensão, até 7 em alta tensão).',
+        year: '2025',
       },
     ],
     keywords: ['palpebra', 'pálpebra', 'sobrancelha', 'supercilio', 'olho', 'periorbital', 'canaliculo', 'nylon', '6-0'],
@@ -152,9 +172,14 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
     quickPearl: 'Se a laceração for apenas no vermelhão seco/úmido (sem pegar pele), Vicryl 5-0 ou Vicryl Rapide 5-0 evita desconforto na retirada.',
     references: [
       {
+        source: 'Ministério da Saúde — Cadernos de Atenção Primária nº 30: Procedimentos',
+        detail: 'O primeiro ponto realinha a linha vermelha do lábio. Face: retirada em 5 dias.',
+        year: '2011',
+      },
+      {
         source: 'UpToDate — Assessment and management of lip lacerations',
-        detail: 'Alinhamento prioritário do vermelhão, bloqueio infraorbital/mentoniano e fechamento em 3 planos.',
-        year: '2024',
+        detail: 'Avaliação e reparo das lacerações de lábio.',
+        year: '2026',
       },
       {
         source: "Tintinalli's Emergency Medicine (9ª ed.)",
@@ -201,9 +226,14 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
     quickPearl: 'Bloqueio em anel ao redor da base da orelha (lidocaína s/ vaso) anestesia todo o pavilhão sem distorcer as bordas.',
     references: [
       {
-        source: 'UpToDate — Assessment and management of auricular hematoma and lacerations',
-        detail: 'Cobertura total da cartilagem, curativo compressivo moldado e reavaliação em 24h.',
-        year: '2024',
+        source: 'Ministério da Saúde — Cadernos de Atenção Primária nº 30: Procedimentos',
+        detail: 'Face: retirada em 5 dias.',
+        year: '2011',
+      },
+      {
+        source: 'UpToDate — Assessment and management of auricle (ear) lacerations',
+        detail: 'Bloqueio auricular, reparo e complicações (hematoma e pericondrite).',
+        year: '2025',
       },
       {
         source: "Roberts and Hedges' Clinical Procedures in Emergency Medicine (7ª ed.)",
@@ -266,14 +296,24 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
     quickPearl: 'Grampos cirúrgicos (stapler) são excelente alternativa rápida em feridas lineares limpas sem lesão de gálea.',
     references: [
       {
+        source: 'Ministério da Saúde — Cadernos de Atenção Primária nº 30: Procedimentos',
+        detail: 'Sutura da gálea com fio absorvível sempre que possível; não é obrigatório raspar o cabelo. Retirada em 7 dias.',
+        year: '2011',
+      },
+      {
         source: "Roberts and Hedges' Clinical Procedures in Emergency Medicine (7ª ed.)",
         detail: 'Reparo de couro cabeludo, exploração de gálea e uso de grampos cirúrgicos.',
         year: '2019',
       },
       {
         source: 'UpToDate — Assessment and management of scalp lacerations',
-        detail: 'Nylon 3-0/4-0, retirada em 7–10 dias e contraindicação à tricotomia rotineira.',
-        year: '2024',
+        detail: 'Avaliação e reparo das lacerações de couro cabeludo.',
+        year: '2025',
+      },
+      {
+        source: 'American Family Physician — Laceration Repair: A Practical Approach',
+        detail: 'Couro cabeludo: retirada em 7 a 10 dias.',
+        year: '2017',
       },
     ],
     keywords: ['couro cabeludo', 'cabeca', 'cabeça', 'cranio', 'crânio', 'galea', 'gálea', 'nylon', '3-0', '4-0', 'donatti', 'chuleio', 'grampo'],
@@ -320,14 +360,29 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
     quickPearl: 'Documente sempre no prontuário a integridade do platisma e ausência de enfisema subcutâneo.',
     references: [
       {
+        source: 'Ministério da Saúde — Cadernos de Atenção Primária nº 30: Procedimentos',
+        detail: 'Regiões fora da face, pernas e articulações: retirada em 7 dias.',
+        year: '2011',
+      },
+      {
         source: 'ATLS — Advanced Trauma Life Support (10ª ed., ACS)',
         detail: 'Trauma cervical penetrante: violação do platisma e sinais duros.',
         year: '2018',
       },
       {
-        source: 'UpToDate — Penetrating neck injuries & Skin laceration repair',
-        detail: 'Nylon 4-0/5-0 em feridas cervicais superficiais, retirada em 5–7 dias.',
-        year: '2024',
+        source: 'UpToDate — Penetrating neck injuries: Initial evaluation and management',
+        detail: 'Avaliação inicial do trauma cervical penetrante.',
+        year: '2025',
+      },
+      {
+        source: 'UpToDate — Skin laceration repair with sutures',
+        detail: 'Pescoço: retirada em 5 a 7 dias.',
+        year: '2025',
+      },
+      {
+        source: 'Sabiston Textbook of Surgery (22ª ed.)',
+        detail: 'Leitura de apoio: cap. 36, Management of Acute Trauma.',
+        year: '2025',
       },
     ],
     keywords: ['pescoco', 'pescoço', 'cervical', 'nuca', 'platisma', 'nylon', '4-0', '5-0', 'simples', 'intradermico'],
@@ -370,14 +425,19 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
     quickPearl: 'Avalie a profundidade sob boa iluminação; se atingir fáscia muscular ou houver dúvida de penetração, acione a Cirurgia Geral.',
     references: [
       {
-        source: 'Sabiston Textbook of Surgery (21ª ed.)',
-        detail: 'Fechamento cutâneo em planos no tronco anterior e avaliação de trauma penetrante.',
-        year: '2021',
+        source: 'Ministério da Saúde — Cadernos de Atenção Primária nº 30: Procedimentos',
+        detail: 'Regiões fora da face, pernas e articulações: retirada em 7 dias.',
+        year: '2011',
+      },
+      {
+        source: 'Sabiston Textbook of Surgery (22ª ed.)',
+        detail: 'Leitura de apoio: cap. 23, Wound Healing, e cap. 36, Management of Acute Trauma.',
+        year: '2025',
       },
       {
         source: 'UpToDate — Skin laceration repair with sutures',
-        detail: 'Nylon 4-0 em tronco anterior e retirada em 7–10 dias.',
-        year: '2024',
+        detail: 'Tronco: retirada em 7 a 10 dias.',
+        year: '2025',
       },
     ],
     keywords: ['torax', 'tórax', 'peito', 'abdome', 'abdomen', 'barriga', 'flanco', 'tronco', 'nylon', '4-0'],
@@ -418,14 +478,24 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
     quickPearl: 'No dorso, apoie o nó do Donatti lateralmente à linha da ferida e não poupe no calibre (Nylon 3-0).',
     references: [
       {
-        source: 'Sabiston Textbook of Surgery (21ª ed.)',
-        detail: 'Manejo de alta tensão cutânea no dorso e fechamento em dois planos.',
-        year: '2021',
+        source: 'Ministério da Saúde — Cadernos de Atenção Primária nº 30: Procedimentos',
+        detail: 'Regiões fora da face, pernas e articulações: retirada em 7 dias, prazo menor que o do app.',
+        year: '2011',
+      },
+      {
+        source: 'Sabiston Textbook of Surgery (22ª ed.)',
+        detail: 'Leitura de apoio: cap. 23, Wound Healing.',
+        year: '2025',
+      },
+      {
+        source: 'American Family Physician — Laceration Repair: A Practical Approach',
+        detail: 'Tronco: retirada em 10 a 14 dias.',
+        year: '2017',
       },
       {
         source: 'UpToDate — Skin laceration repair with sutures',
-        detail: 'Nylon 3-0 no dorso e prazo estendido de 12–14 dias.',
-        year: '2024',
+        detail: 'Tronco: retirada em 7 a 10 dias, prazo menor que o da AAFP.',
+        year: '2025',
       },
     ],
     keywords: ['dorso', 'costas', 'lombar', 'escapula', 'escápula', 'tronco', 'nylon', '3-0', 'donatti', 'em u'],
@@ -479,14 +549,19 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
     quickPearl: 'Em feridas sobre o olécrano/cotovelo, imobilização temporária em extensão parcial por 5–7 dias evita deiscência.',
     references: [
       {
+        source: 'Ministério da Saúde — Cadernos de Atenção Primária nº 30: Procedimentos',
+        detail: 'Retirada em 7 dias; articulações, 10 a 12 dias.',
+        year: '2011',
+      },
+      {
         source: "Tintinalli's Emergency Medicine (9ª ed.)",
         detail: 'Cap. 44: Arm and Forearm Lacerations — exame neurovascular e skin tears.',
         year: '2020',
       },
       {
         source: 'UpToDate — Skin laceration repair with sutures',
-        detail: 'Nylon 4-0 em MMSS (7–10d) e 10–14d sobre articulações.',
-        year: '2024',
+        detail: 'Membro superior: retirada em 7 a 10 dias.',
+        year: '2025',
       },
     ],
     keywords: ['braco', 'braço', 'ombro', 'antebraco', 'antebraço', 'cotovelo', 'olecrano', 'punho', 'skin tear', 'nylon', '4-0', '3-0', 'donatti'],
@@ -533,14 +608,24 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
     quickPearl: 'Explore a ferida com o dedo na mesma posição em que ocorreu o trauma — lesões tendíneas parciais se deslocam ao estender a mão.',
     references: [
       {
+        source: 'Ministério da Saúde — Cadernos de Atenção Primária nº 30: Procedimentos',
+        detail: 'Retirada em 7 dias; articulações, 10 a 12 dias. Prazo menor que o do app.',
+        year: '2011',
+      },
+      {
         source: "Tintinalli's Emergency Medicine (9ª ed.)",
         detail: 'Cap. 44: Hand Lacerations — exploração tendínea na posição do trauma e fight bite.',
         year: '2020',
       },
       {
         source: 'UpToDate — Skin laceration repair with sutures',
-        detail: 'Nylon 4-0 na mão e retirada em 10–14 dias.',
-        year: '2024',
+        detail: 'Dedos e palma: retirada em 10 a 14 dias.',
+        year: '2025',
+      },
+      {
+        source: 'American Family Physician — Laceration Repair: A Practical Approach',
+        detail: 'Mãos: 10 a 14 dias. Palmas: 14 a 21 dias.',
+        year: '2017',
       },
     ],
     keywords: ['mao', 'mão', 'palma', 'dorso da mao', 'tenar', 'fight bite', 'tendao', 'tendão', 'nylon', '4-0', 'donatti'],
@@ -593,14 +678,29 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
     quickPearl: 'Bloqueio digital na base da falange proximal (1–2 mL de lidocaína 1–2% s/ vaso por lado) dá analgesia limpa sem distorcer a ferida.',
     references: [
       {
+        source: 'Ministério da Saúde — Cadernos de Atenção Primária nº 30: Procedimentos',
+        detail: 'Bloqueio digital com anestésico sem vasoconstritor. Articulações: retirada em 10 a 12 dias.',
+        year: '2011',
+      },
+      {
         source: "Tintinalli's Emergency Medicine (9ª ed.)",
         detail: 'Cap. 44: Fingertip and Nail Bed Injuries — bloqueio digital, FDS/FDP e leito ungueal.',
         year: '2020',
       },
       {
-        source: 'UpToDate — Evaluation and management of fingertip injuries & Digital nerve block',
-        detail: 'Nylon 5-0 em dedos, ponto de canto e reparo de leito ungueal com absorvível 6-0.',
-        year: '2024',
+        source: 'UpToDate — Evaluation and management of fingertip injuries',
+        detail: 'Avaliação e tratamento das lesões de ponta de dedo e leito ungueal.',
+        year: '2026',
+      },
+      {
+        source: 'UpToDate — Digital nerve block',
+        detail: 'Técnica do bloqueio digital.',
+        year: '2025',
+      },
+      {
+        source: 'UpToDate — Skin laceration repair with sutures',
+        detail: 'Dedos: retirada em 10 a 14 dias.',
+        year: '2025',
       },
     ],
     keywords: ['dedo', 'dedos', 'polpa', 'digital', 'falange', 'unha', 'leito ungueal', 'hematoma subungueal', 'bloqueio digital', 'nylon', '5-0'],
@@ -643,14 +743,24 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
     quickPearl: 'Sobre a patela, imobilização em extensão por 5–7 dias reduz drasticamente a chance de deiscência.',
     references: [
       {
+        source: 'Ministério da Saúde — Cadernos de Atenção Primária nº 30: Procedimentos',
+        detail: 'Membros inferiores e articulações: retirada em 10 a 12 dias.',
+        year: '2011',
+      },
+      {
         source: "Roberts and Hedges' Clinical Procedures in Emergency Medicine (7ª ed.)",
         detail: 'Lacerações periarticulares de joelho e teste de violação capsular.',
         year: '2019',
       },
       {
+        source: 'American Family Physician — Laceration Repair: A Practical Approach',
+        detail: 'Pernas: retirada em 10 a 14 dias.',
+        year: '2017',
+      },
+      {
         source: 'UpToDate — Skin laceration repair with sutures',
-        detail: 'Nylon 3-0 em coxa/joelho e retirada em 10–14 dias.',
-        year: '2024',
+        detail: 'Membro inferior: retirada em 8 a 10 dias, prazo menor que o da AAFP.',
+        year: '2025',
       },
     ],
     keywords: ['coxa', 'joelho', 'patela', 'periarticular', 'membro inferior', 'nylon', '3-0', 'donatti'],
@@ -691,14 +801,24 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
     quickPearl: 'Em retalhos pré-tibiais de idosos, reaproxime o retalho com Steri-Strip e curativo não aderente em vez de forçar pontos sob tensão.',
     references: [
       {
+        source: 'Ministério da Saúde — Cadernos de Atenção Primária nº 30: Procedimentos',
+        detail: 'Membros inferiores: retirada em 10 a 12 dias.',
+        year: '2011',
+      },
+      {
         source: "Tintinalli's Emergency Medicine (9ª ed.)",
         detail: 'Cap. 45: Leg Lacerations — manejo de lacerações pré-tibiais e pele senil.',
         year: '2020',
       },
       {
+        source: 'American Family Physician — Laceration Repair: A Practical Approach',
+        detail: 'Pernas: retirada em 10 a 14 dias.',
+        year: '2017',
+      },
+      {
         source: 'UpToDate — Skin laceration repair with sutures',
-        detail: 'Prazo estendido de 14 dias na região pré-tibial.',
-        year: '2024',
+        detail: 'Membro inferior: retirada em 8 a 10 dias, prazo menor que o da AAFP.',
+        year: '2025',
       },
     ],
     keywords: ['perna', 'canela', 'tibia', 'tíbia', 'pre-tibial', 'pré-tibial', 'panturrilha', 'skin tear', 'nylon', '4-0', 'em u'],
@@ -751,14 +871,29 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
     quickPearl: 'Bloqueio do nervo tibial posterior (atrás do maléolo medial) anestesia a planta inteira com muito menos dor que infiltração plantar direta.',
     references: [
       {
+        source: 'Ministério da Saúde — Cadernos de Atenção Primária nº 30: Procedimentos',
+        detail: 'Membros inferiores e articulações: retirada em 10 a 12 dias.',
+        year: '2011',
+      },
+      {
         source: "Tintinalli's Emergency Medicine (9ª ed.)",
         detail: 'Cap. 45: Foot Lacerations — feridas plantares, Pseudomonas em tênis e bloqueio tibial posterior.',
         year: '2020',
       },
       {
         source: 'UpToDate — Infectious complications of puncture wounds',
-        detail: 'Conduta em ferimentos puntiformes plantares e pesquisa radiográfica de vidro.',
-        year: '2024',
+        detail: 'Complicações infecciosas de ferimentos puntiformes.',
+        year: '2025',
+      },
+      {
+        source: 'UpToDate — Skin laceration repair with sutures',
+        detail: 'Planta do pé: retirada em 10 a 14 dias.',
+        year: '2025',
+      },
+      {
+        source: 'American Family Physician — Laceration Repair: A Practical Approach',
+        detail: 'Pés: 10 a 14 dias. Plantas: 14 a 21 dias.',
+        year: '2017',
       },
     ],
     keywords: ['pe', 'pé', 'planta', 'plantar', 'calcanhar', 'tornozelo', 'pododactilo', 'prego', 'diabetico', 'vidro', 'nylon', '3-0', '4-0', 'donatti'],
@@ -807,9 +942,24 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
     quickPearl: 'Evite Nylon na boca: as pontas rígidas machucam continuamente a língua e a bochecha.',
     references: [
       {
-        source: 'UpToDate — Evaluation and repair of tongue and oral lacerations',
-        detail: 'Critérios para não suturar língua, número de seminós e uso de Vicryl 4-0/5-0.',
-        year: '2024',
+        source: 'Ministério da Saúde — Cadernos de Atenção Primária nº 30: Procedimentos',
+        detail: 'Língua: a decisão de suturar depende do sangramento e do risco de perda de função. Usar fio absorvível.',
+        year: '2011',
+      },
+      {
+        source: 'UpToDate — Evaluation and repair of tongue lacerations',
+        detail: 'Avaliação e reparo das lacerações de língua.',
+        year: '2026',
+      },
+      {
+        source: 'UpToDate — Assessment and management of intra-oral lacerations',
+        detail: 'Avaliação e reparo das lacerações intraorais.',
+        year: '2026',
+      },
+      {
+        source: 'UpToDate — Skin laceration repair with sutures',
+        detail: 'Boca e língua: usar fio absorvível.',
+        year: '2025',
       },
       {
         source: "Tintinalli's Emergency Medicine (9ª ed.)",

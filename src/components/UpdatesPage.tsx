@@ -7,7 +7,9 @@ import {
   NotebookPen,
   RefreshCw,
   Sparkles,
+  Stethoscope,
 } from 'lucide-react';
+import { CONTENT_AUTHOR } from '../data/author';
 import { APP_RELEASES, APP_VERSION, CONTENT_UNDER_REVIEW } from '../data/updates';
 
 interface UpdatesPageProps {
@@ -238,6 +240,11 @@ export function UpdatesPage({ open, onClose }: UpdatesPageProps) {
               </div>
             ))}
           </dl>
+        </Section>
+
+        <Section icon={<Stethoscope className="h-5 w-5" />} title="Responsável pelo conteúdo">
+          <p className="font-bold text-slate-900 dark:text-slate-100">{CONTENT_AUTHOR.name}</p>
+          <p>Médico · {CONTENT_AUTHOR.registration}</p>
         </Section>
       </div>
     </div>

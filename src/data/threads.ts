@@ -20,13 +20,28 @@ export const SURGICAL_THREADS: SurgicalThread[] = [
     pearl: 'Por ter "memória" e deslizar facilmente, faça no mínimo 4 seminós bem travados para evitar que o ponto solte.',
     references: [
       {
+        source: 'Medicina (Ribeirão Preto), USP — Instrumental cirúrgico (Moriya, Vicente e Tazima)',
+        detail: 'Classificação e escolha dos fios cirúrgicos.',
+        year: '2011',
+      },
+      {
+        source: 'Vittalle, FURG — Sutura cirúrgica (Zogbi, Rigatti e Audino)',
+        detail: 'Revisão brasileira sobre materiais e técnicas de sutura.',
+        year: '2021',
+      },
+      {
         source: 'Ethicon Wound Closure Manual',
         detail: 'Perfil de degradação (~15–20%/ano), memória e indicações da poliamida monofilamentar.',
       },
       {
-        source: 'Sabiston Textbook of Surgery (21ª ed.)',
-        detail: 'Seleção de fios inabsorvíveis monofilamentares para fechamento cutâneo.',
-        year: '2021',
+        source: 'UpToDate — Skin laceration repair with sutures',
+        detail: 'Escolha do material e do calibre no fechamento da pele.',
+        year: '2025',
+      },
+      {
+        source: 'Sabiston Textbook of Surgery (22ª ed.)',
+        detail: 'Leitura de apoio: cap. 23, Wound Healing.',
+        year: '2025',
       },
     ],
     keywords: ['nylon', 'mononylon', 'poliamida', 'ethilon', 'pele', 'inabsorvivel', 'monofilamentar'],
@@ -50,6 +65,11 @@ export const SURGICAL_THREADS: SurgicalThread[] = [
     pearl: 'No fechamento intradérmico removível, o Prolene desliza muito fácil na hora da retirada. Evite esmagar o fio com porta-agulha (enfraquece o filamento).',
     caution: 'Exige 5 a 6 seminós seguros devido à superfície extremamente lisa e alta memória.',
     references: [
+      {
+        source: 'Medicina (Ribeirão Preto), USP — Instrumental cirúrgico (Moriya, Vicente e Tazima)',
+        detail: 'Classificação e escolha dos fios cirúrgicos.',
+        year: '2011',
+      },
       {
         source: 'Ethicon Wound Closure Manual',
         detail: 'Polipropileno inerte: manutenção indefinida de força tênsil e segurança do nó.',
@@ -82,13 +102,23 @@ export const SURGICAL_THREADS: SurgicalThread[] = [
     caution: 'Por ser multifilamentar (trançado), tem maior capilaridade bacteriana que monofilamentares — evitar em feridas francamente infectadas se houver alternativa.',
     references: [
       {
+        source: 'Medicina (Ribeirão Preto), USP — Instrumental cirúrgico (Moriya, Vicente e Tazima)',
+        detail: 'Resistência do Vicryl: 65% em 14 dias e 30 a 40% em 21 dias.',
+        year: '2011',
+      },
+      {
         source: 'Ethicon Wound Closure Manual',
         detail: 'Curva de retenção de força tênsil (75% em 14d; 50% em 21d) e absorção completa em 56–70 dias.',
       },
       {
-        source: 'Sabiston Textbook of Surgery (21ª ed.)',
-        detail: 'Fios absorvíveis sintéticos trançados em subcutâneo, mucosas e trato GI.',
-        year: '2021',
+        source: 'UpToDate — Skin laceration repair with sutures',
+        detail: 'Vicryl: força tênsil por 3 a 4 semanas e absorção em 60 a 90 dias.',
+        year: '2025',
+      },
+      {
+        source: 'Sabiston Textbook of Surgery (22ª ed.)',
+        detail: 'Leitura de apoio: cap. 23, Wound Healing.',
+        year: '2025',
       },
     ],
     keywords: ['vicryl', 'poliglactina', '910', 'rapide', 'subcutaneo', 'mucosa', 'alca', 'intestino', 'absorvivel', 'multifilamentar'],
@@ -113,13 +143,18 @@ export const SURGICAL_THREADS: SurgicalThread[] = [
     caution: 'NÃO usar em aponeurose ou estruturas sob alta tensão prolongada — perde força tênsil muito rápido (2 semanas).',
     references: [
       {
+        source: 'Vittalle, FURG — Sutura cirúrgica (Zogbi, Rigatti e Audino)',
+        detail: 'Revisão brasileira sobre materiais e técnicas de sutura.',
+        year: '2021',
+      },
+      {
         source: 'Ethicon Wound Closure Manual',
         detail: 'Poliglecaprone 25: retenção de força (50–60% em 7d, 20–30% em 14d) e absorção em 90–120 dias.',
       },
       {
-        source: 'UpToDate — Skin laceration repair & Subcuticular closure',
-        detail: 'Preferência por monofilamentar absorvível em sutura intradérmica estética.',
-        year: '2024',
+        source: 'UpToDate — Skin laceration repair with sutures',
+        detail: 'Fechamento dérmico e sutura intradérmica (subcuticular).',
+        year: '2025',
       },
     ],
     keywords: ['monocryl', 'poliglecaprone', 'intradermico', 'subdermico', 'subcutaneo', 'estetico', 'absorvivel', 'monofilamentar'],
@@ -144,9 +179,24 @@ export const SURGICAL_THREADS: SurgicalThread[] = [
     caution: 'Fio mais rígido e com memória; cuidar para enterrar bem o nó e não deixar pontas salientes sob pele fina.',
     references: [
       {
+        source: 'Medicina (Ribeirão Preto), USP — Instrumental cirúrgico (Moriya, Vicente e Tazima)',
+        detail: 'Classificação e escolha dos fios cirúrgicos.',
+        year: '2011',
+      },
+      {
         source: 'EHS Guidelines on Closure of Abdominal Wall Incisions (Deerenberg et al., BJS)',
         detail: 'Recomendação de fio monofilamentar de absorção lenta (PDS) com técnica small-bites em laparotomias.',
         year: '2022',
+      },
+      {
+        source: 'UpToDate — Principles of abdominal wall closure',
+        detail: 'Princípios do fechamento da parede abdominal.',
+        year: '2026',
+      },
+      {
+        source: 'Sabiston Textbook of Surgery (22ª ed.)',
+        detail: 'Leitura de apoio: cap. 37, The Difficult Abdominal Wall.',
+        year: '2025',
       },
       {
         source: 'Ethicon Wound Closure Manual',
@@ -175,9 +225,19 @@ export const SURGICAL_THREADS: SurgicalThread[] = [
     caution: 'Alta reatividade tecidual. Evite em aponeurose, anastomoses de alto risco ou feridas infectadas.',
     references: [
       {
-        source: 'Sabiston Textbook of Surgery (21ª ed.)',
-        detail: 'Absorção proteolítica do categute simples/cromado, maior reação inflamatória e substituição por sintéticos.',
-        year: '2021',
+        source: 'Medicina (Ribeirão Preto), USP — Instrumental cirúrgico (Moriya, Vicente e Tazima)',
+        detail: 'Resistência em 14 dias: categute simples 5%, cromado 40%.',
+        year: '2011',
+      },
+      {
+        source: 'UpToDate — Skin laceration repair with sutures',
+        detail: 'Categute: maior reação tecidual que o Vicryl; o cromado mantém força por 10 a 14 dias.',
+        year: '2025',
+      },
+      {
+        source: 'Sabiston Textbook of Surgery (22ª ed.)',
+        detail: 'Leitura de apoio: cap. 23, Wound Healing.',
+        year: '2025',
       },
     ],
     keywords: ['categute', 'catgut', 'cromado', 'simples', 'colageno', 'mucosa', 'absorvivel', 'multifilamentar', 'natural'],
@@ -201,6 +261,11 @@ export const SURGICAL_THREADS: SurgicalThread[] = [
     pearl: 'Para fixar dreno de tórax ou acesso venoso central, Seda 2-0/0 ou Nylon 2-0/3-0 são excelentes — a Seda trava o nó melhor sem escorregar no silicone do dreno.',
     caution: 'NÃO usar rotineiramente para suturar pele (alta reação inflamatória e efeito pavio/capilaridade que favorece infecção e granuloma de fio).',
     references: [
+      {
+        source: 'Medicina (Ribeirão Preto), USP — Instrumental cirúrgico (Moriya, Vicente e Tazima)',
+        detail: 'Classificação e escolha dos fios cirúrgicos.',
+        year: '2011',
+      },
       {
         source: "Schwartz's Principles of Surgery (11ª ed.)",
         detail: 'Propriedades de manuseio, segurança do nó e alta reatividade tecidual da seda e algodão.',

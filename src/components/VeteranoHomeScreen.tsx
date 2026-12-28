@@ -14,6 +14,7 @@ import {
   Sun,
 } from 'lucide-react';
 import type { ModuleTab } from '../data/types';
+import { CONTENT_AUTHOR } from '../data/author';
 import { APP_VERSION } from '../data/updates';
 import type { ThemeMode } from '../hooks/useTheme';
 import { BrandLogo } from './BrandLogo';
@@ -265,6 +266,11 @@ export function VeteranoHomeScreen({
         {/* Aviso clínico discreto */}
         <p className="mt-8 text-center text-[13px] leading-relaxed text-slate-400 dark:text-slate-500">
           Ferramenta de apoio à consulta rápida. Não substitui o julgamento clínico e os protocolos da instituição.
+        </p>
+        <p className="mt-2 text-center text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
+          Responsável pelo conteúdo:
+          <br />
+          {CONTENT_AUTHOR.name} · {CONTENT_AUTHOR.registration}
         </p>
       </div>
 

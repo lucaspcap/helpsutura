@@ -17,9 +17,19 @@ export interface WoundDecisionInput {
 
 const WOUND_REFS_BASE: ClinicalReference[] = [
   {
+    source: 'Ministério da Saúde — Cadernos de Atenção Primária nº 30: Procedimentos',
+    detail: 'Fechamento primário até 6–8h como orientação geral, relativa ao caso; retardado no 3º ou 4º dia.',
+    year: '2011',
+  },
+  {
     source: 'UpToDate — Minor wound evaluation and preparation for closure',
-    detail: 'Janela de fechamento primário (face até 24h vs. demais áreas), irrigação com SF 0,9% e fechamento retardado.',
-    year: '2024',
+    detail: 'Ferida limpa: fechamento até 12–18h; cabeça e pescoço, até 24h. Depois de 12h, evitar fechar feridas contaminadas, maiores que 5 cm ou em pacientes de risco.',
+    year: '2025',
+  },
+  {
+    source: 'Sabiston Textbook of Surgery (22ª ed.)',
+    detail: 'Leitura de apoio: cap. 23, Wound Healing.',
+    year: '2025',
   },
   {
     source: "Tintinalli's Emergency Medicine (9ª ed.)",
@@ -231,14 +241,29 @@ export interface AbscessDecisionInput {
 
 const ABSCESS_REFS: ClinicalReference[] = [
   {
+    source: 'Ministério da Saúde — Cadernos de Atenção Primária nº 30: Procedimentos',
+    detail: 'Drenagem isolada é adequada no abscesso subcutâneo simples; face e região perianal exigem atenção especial.',
+    year: '2011',
+  },
+  {
     source: 'IDSA Practice Guidelines — Skin and Soft Tissue Infections (Stevens et al., CID)',
     detail: 'I&D como terapia primária, critérios de ATB sistêmico (SIRS, imunossupressão, celulite extensa) e cobertura CA-MRSA.',
     year: '2014',
   },
   {
     source: 'UpToDate — Techniques for skin abscess drainage',
-    detail: 'Evidência contra tamponamento rotineiro com gaze em abscessos pequenos/simples e uso de USG POCUS.',
-    year: '2024',
+    detail: 'Técnica de drenagem, ultrassom à beira do leito e uso de mecha ou dreno.',
+    year: '2026',
+  },
+  {
+    source: 'UpToDate — Skin abscesses in adults: Treatment',
+    detail: 'Sugere antibiótico após a drenagem; aceita não usar em pessoa saudável com abscesso < 2 cm.',
+    year: '2026',
+  },
+  {
+    source: 'Sabiston Textbook of Surgery (22ª ed.)',
+    detail: 'Leitura de apoio: cap. 35, Primary Soft Tissue Infections.',
+    year: '2025',
   },
   {
     source: 'NEJM — Talan et al. (SMX-TMP vs Placebo for Uncomplicated Skin Abscess)',
@@ -353,6 +378,21 @@ export interface AnimalBiteInput {
 
 const ANIMAL_BITE_REFS: ClinicalReference[] = [
   {
+    source: 'Ministério da Saúde — Guia de Vigilância em Saúde (6ª ed. revisada), vol. 3: Raiva',
+    detail: 'Animal silvestre é sempre acidente grave. Não recomenda suturar; se indispensável, pontos isolados e soro 1 hora antes.',
+    year: '2024',
+  },
+  {
+    source: 'Revista do Colégio Brasileiro de Cirurgiões — Mordeduras caninas de face e couro cabeludo em crianças (Macedo et al.)',
+    detail: '146 crianças operadas em Brasília: fechamento imediato, sem infecção.',
+    year: '2016',
+  },
+  {
+    source: 'Revista do Colégio Brasileiro de Cirurgiões — Fechamento primário das mordeduras na face (Macedo e Silva)',
+    detail: '42 pacientes, em média 16 horas após a lesão: sem infecção.',
+    year: '2000',
+  },
+  {
     source: 'Ministério da Saúde (Brasil) — Nota Técnica nº 8/2022 (Profilaxia da Raiva Humana)',
     detail: 'Esquema atualizado de 4 doses de vacina antirrábica (dias 0, 3, 7 e 14), observação por 10 dias, indicação e dose máxima de SAR/IGHAR.',
     year: '2022',
@@ -366,6 +406,16 @@ const ANIMAL_BITE_REFS: ClinicalReference[] = [
     source: 'IDSA Guidelines — Skin and Soft Tissue Infections (Animal & Human Bites)',
     detail: 'Amoxicilina-Clavulanato de 1ª linha (Pasteurella, Capnocytophaga, Eikenella, anaeróbios) e critérios de não fechamento.',
     year: '2014',
+  },
+  {
+    source: 'UpToDate — Animal bites (dogs, cats, and other mammals): Evaluation and management',
+    detail: 'Avaliação, antibiótico e fechamento em mordeduras de mamíferos.',
+    year: '2026',
+  },
+  {
+    source: 'UpToDate — Human bites: Evaluation and management',
+    detail: 'Avaliação e tratamento das mordeduras humanas.',
+    year: '2026',
   },
 ];
 
@@ -523,6 +573,21 @@ export function evaluateAnimalBite(input: AnimalBiteInput): ProtocolConduct {
 
 const ANESTHETIC_REFS: ClinicalReference[] = [
   {
+    source: 'Bula do Xylestesin (lidocaína, Cristália)',
+    detail: 'Adultos: 4,5 mg/kg (até 300 mg) sem epinefrina e 7 mg/kg (até 500 mg) com epinefrina.',
+    year: 'consulta 2026',
+  },
+  {
+    source: 'Bula da Neocaína (bupivacaína, Cristália)',
+    detail: 'Com ou sem vasoconstritor: 2 mg/kg em 4 horas, até 150 mg em adultos. Limite usado nesta calculadora.',
+    year: 'consulta 2026',
+  },
+  {
+    source: 'ABCD Arquivos Brasileiros de Cirurgia Digestiva — Lipídeos nas intoxicações por anestésicos locais (Udelsmann et al.)',
+    detail: 'Emulsão lipídica 20%: bolus de 1,5 mL/kg e infusão de 0,25 mL/kg/min.',
+    year: '2012',
+  },
+  {
     source: 'ASRA Practice Advisory on Local Anesthetic Systemic Toxicity (LAST)',
     detail: 'Reconhecimento precoce e tratamento da toxicidade sistêmica.',
     year: '2020',
@@ -533,9 +598,24 @@ const ANESTHETIC_REFS: ClinicalReference[] = [
     year: '2022',
   },
   {
+    source: 'Bula da lidocaína (Xylocaine, FDA)',
+    detail: 'Dose máxima em adultos: 4,5 mg/kg (até 300 mg) sem epinefrina e 7 mg/kg (até 500 mg) com epinefrina.',
+    year: '2026',
+  },
+  {
     source: 'UpToDate — Subcutaneous infiltration of local anesthetics',
-    detail: 'Lidocaína (4,5 / 7 mg/kg; teto 300 / 500 mg) e Bupivacaína (2 / 3 mg/kg; teto 175 / 225 mg).',
-    year: '2024',
+    detail: 'Comparação dos anestésicos infiltrados e técnica de infiltração.',
+    year: '2026',
+  },
+  {
+    source: 'UpToDate — Local anesthetic systemic toxicity',
+    detail: 'Prevenção, quadro clínico e resgate lipídico.',
+    year: '2026',
+  },
+  {
+    source: 'Sabiston Textbook of Surgery (22ª ed.)',
+    detail: 'Leitura de apoio: cap. 20, Anesthesiology Principles, Pain Management, and Sedation.',
+    year: '2025',
   },
 ];
 
@@ -588,7 +668,7 @@ export const ANESTHETIC_DRUGS: AnestheticDrug[] = [
     shortName: 'Bupivacaína s/ vaso',
     hasVasoconstrictor: false,
     maxMgPerKg: 2.0,
-    absoluteMaxMg: 175,
+    absoluteMaxMg: 150,
     concentrations: [
       { label: '0,25% (2,5 mg/mL)', percent: 0.25, mgPerMl: 2.5 },
       { label: '0,5% (5 mg/mL)', percent: 0.5, mgPerMl: 5 },
@@ -596,7 +676,7 @@ export const ANESTHETIC_DRUGS: AnestheticDrug[] = [
     defaultConcentrationPercent: 0.5,
     onsetMinutes: '5–10 min',
     durationHours: '2–4 h',
-    clinicalNote: 'Maior cardiotoxicidade em injeção intravascular acidental — aspirar SEMPRE antes de injetar.',
+    clinicalNote: 'Limite para um período de 4 horas (bula brasileira). Maior cardiotoxicidade em injeção intravascular acidental — aspirar SEMPRE antes de injetar.',
     references: ANESTHETIC_REFS,
   },
   {
@@ -604,8 +684,8 @@ export const ANESTHETIC_DRUGS: AnestheticDrug[] = [
     name: 'Bupivacaína c/ Vasoconstritor',
     shortName: 'Bupivacaína c/ vaso',
     hasVasoconstrictor: true,
-    maxMgPerKg: 3.0,
-    absoluteMaxMg: 225,
+    maxMgPerKg: 2.0,
+    absoluteMaxMg: 150,
     concentrations: [
       { label: '0,25% (2,5 mg/mL)', percent: 0.25, mgPerMl: 2.5 },
       { label: '0,5% (5 mg/mL)', percent: 0.5, mgPerMl: 5 },
@@ -613,7 +693,7 @@ export const ANESTHETIC_DRUGS: AnestheticDrug[] = [
     defaultConcentrationPercent: 0.5,
     onsetMinutes: '5–10 min',
     durationHours: '4–8 h',
-    clinicalNote: 'Analgesia prolongada ideal para procedimentos mais longos e bloqueios regionais. Aspirar sempre antes de injetar.',
+    clinicalNote: 'Limite para um período de 4 horas (bula brasileira): o vasoconstritor NÃO aumenta a dose máxima. Analgesia prolongada ideal para procedimentos mais longos e bloqueios regionais. Aspirar sempre antes de injetar.',
     references: ANESTHETIC_REFS,
   },
 ];
@@ -638,14 +718,19 @@ export interface TetanusResult {
 
 const TETANUS_REFS: ClinicalReference[] = [
   {
-    source: 'Ministério da Saúde (Brasil) — Guia de Vigilância em Saúde (6ª ed.)',
-    detail: 'Capítulo Tétano Acidental: quadro de conduta para profilaxia com vacina dT, SAT (5.000 UI) e IGHAT (250 UI).',
-    year: '2023/2024',
+    source: 'Ministério da Saúde — Guia de Vigilância em Saúde (6ª ed. revisada), vol. 1: Tétano',
+    detail: 'Quadro 4: vacina e soro conforme o ferimento e as doses prévias. Dose profilática: SAT 5.000 UI ou IGHAT 250 UI.',
+    year: '2024',
   },
   {
     source: 'Programa Nacional de Imunizações (PNI / MS)',
     detail: 'Manual de Normas e Procedimentos para Vacinação — intervalos de reforço (5 anos alto risco / 10 anos rotina).',
     year: '2024',
+  },
+  {
+    source: 'UpToDate — Tetanus-diphtheria toxoid vaccination in adults',
+    detail: 'Vacina conforme doses prévias; imunoglobulina 250 UI em ferida de risco com menos de 3 doses. Referência dos EUA: no Brasil, seguir o PNI.',
+    year: '2025',
   },
 ];
 

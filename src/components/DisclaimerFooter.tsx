@@ -1,4 +1,5 @@
 import { ShieldAlert } from 'lucide-react';
+import { CONTENT_AUTHOR } from '../data/author';
 import { APP_VERSION } from '../data/updates';
 
 export function DisclaimerFooter({ onOpenUpdates }: { onOpenUpdates: () => void }) {
@@ -10,6 +11,9 @@ export function DisclaimerFooter({ onOpenUpdates }: { onOpenUpdates: () => void 
           Ferramenta de apoio à consulta rápida. Não substitui o julgamento clínico e os protocolos da instituição.
         </p>
       </div>
+      <p className="mt-2 px-4 text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
+        Responsável pelo conteúdo: {CONTENT_AUTHOR.name} · {CONTENT_AUTHOR.registration}
+      </p>
       <button
         type="button"
         onClick={onOpenUpdates}
