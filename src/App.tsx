@@ -12,6 +12,7 @@ import { ProtocolsModule, type ActiveProtocolId } from './components/ProtocolsMo
 import { CalculatorsModule, type ActiveCalculatorId } from './components/CalculatorsModule';
 import { DisclaimerFooter } from './components/DisclaimerFooter';
 import { ReferencesModal } from './components/ReferencesModal';
+import { VeteranoHomeScreen } from './components/VeteranoHomeScreen';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -22,6 +23,7 @@ export function App() {
   const { theme, toggleTheme } = useTheme();
   const { isFavorite, toggleFavorite, getNote, saveNote, favoriteCount } = useClinicalStore();
 
+  const [currentView, setCurrentView] = useState<'home' | 'help-sutura'>('home');
   const [activeTab, setActiveTab] = useState<ModuleTab>('suturas');
   const [selectedRegionId, setSelectedRegionId] = useState<string | null>(null);
   const [highlightedThreadId, setHighlightedThreadId] = useState<string | null>(null);
@@ -80,12 +82,41 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenHelpSutura = useCallback((initialTab: ModuleTab = 'suturas') => {
+    setActiveTab(initialTab);
+    setSelectedRegionId(null);
+    setCurrentView('help-sutura');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleBackHome = useCallback(() => {
+    setSelectedRegionId(null);
+    setCurrentView('home');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  if (currentView === 'home') {
+    return (
+      <>
+        <VeteranoHomeScreen
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onOpenHelpSutura={handleOpenHelpSutura}
+          onOpenReferences={() => setReferencesOpen(true)}
+          favoriteCount={favoriteCount}
+        />
+        <ReferencesModal open={referencesOpen} onClose={() => setReferencesOpen(false)} />
+      </>
+    );
+  }
+
   return (
     <div className="min-h-dvh bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
       {/* Cabeçalho fixo + Busca Global Instantânea */}
       <HeaderSearch
         theme={theme}
         onToggleTheme={toggleTheme}
+        onBackHome={handleBackHome}
         onOpenReferences={() => setReferencesOpen(true)}
         onSelectResult={handleSelectSearchResult}
         favoriteCount={favoriteCount}

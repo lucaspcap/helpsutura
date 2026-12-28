@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
   Calculator,
+  ChevronLeft,
   GitBranch,
   Moon,
   Scissors,
@@ -18,6 +19,7 @@ import { BrandLogo } from './BrandLogo';
 interface HeaderSearchProps {
   theme: ThemeMode;
   onToggleTheme: () => void;
+  onBackHome: () => void;
   onOpenReferences: () => void;
   onSelectResult: (result: GlobalSearchResult) => void;
   favoriteCount: number;
@@ -28,6 +30,7 @@ const QUICK_HINTS = ['mão', 'donatti', 'nylon', 'lido', 'tétano', 'abscesso'];
 export function HeaderSearch({
   theme,
   onToggleTheme,
+  onBackHome,
   onOpenReferences,
   onSelectResult,
   favoriteCount,
@@ -104,19 +107,25 @@ export function HeaderSearch({
       <div className="mx-auto max-w-4xl px-4 py-3 sm:px-6">
         {/* Linha superior: marca + botão Fontes + status + tema */}
         <div className="mb-2.5 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5">
-            <BrandLogo className="h-9.5 w-9.5 shrink-0 shadow-sm shadow-cyan-500/20" />
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onBackHome}
+              title="Voltar para a tela inicial do Veterano Med"
+              className="flex h-8.5 items-center gap-0.5 rounded-xl border border-slate-200 bg-slate-100 pl-1.5 pr-2.5 text-xs font-bold text-slate-700 transition hover:border-cyan-500/50 hover:text-cyan-600 active:scale-95 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:text-cyan-400"
+            >
+              <ChevronLeft className="h-4 w-4" />
+              <span>Início</span>
+            </button>
+            <BrandLogo className="h-8.5 w-8.5 shrink-0 shadow-sm shadow-cyan-500/20" />
             <div className="leading-tight">
               <div className="flex items-center gap-1.5">
-                <h1 className="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">
-                  Veterano <span className="text-cyan-600 dark:text-cyan-400">Med</span>
+                <h1 className="text-sm font-extrabold tracking-tight text-slate-900 sm:text-base dark:text-white">
+                  Help <span className="text-cyan-600 dark:text-cyan-400">Sutura</span>
                 </h1>
-                <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-                  Plantão
-                </span>
               </div>
-              <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                Seu veterano de plantão · Consulta em 3 cliques
+              <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400">
+                Veterano Med
               </p>
             </div>
           </div>
