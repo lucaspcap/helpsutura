@@ -5,6 +5,7 @@ import {
   ClipboardList,
   Droplets,
   OctagonAlert,
+  PawPrint,
   Pill,
   RotateCcw,
   Scissors,
@@ -12,10 +13,14 @@ import {
 } from 'lucide-react';
 import {
   evaluateAbscess,
+  evaluateAnimalBite,
   evaluateWoundClosure,
   type AbscessPresentation,
   type AbscessSize,
   type AbscessSystemicRisk,
+  type BiteAnimalType,
+  type BiteDepth,
+  type BiteLocation,
   type WoundContamination,
   type WoundLocation,
   type WoundTime,
@@ -24,7 +29,7 @@ import type { PersistableItemType, ProtocolConduct } from '../data/types';
 import { PersonalNoteBox } from './PersonalNoteBox';
 import { ReferencesBox } from './ReferencesBox';
 
-export type ActiveProtocolId = 'fechamento-ferimentos' | 'abscessos-cutaneos';
+export type ActiveProtocolId = 'fechamento-ferimentos' | 'abscessos-cutaneos' | 'mordeduras-animais';
 
 interface ProtocolsModuleProps {
   activeProtocol: ActiveProtocolId;
@@ -90,7 +95,7 @@ function ConductResultCard({ conduct }: { conduct: ProtocolConduct }) {
           <div className="rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-3 text-xs leading-relaxed text-slate-800 dark:text-slate-100">
             <div className="mb-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">
               <Droplets className="h-3.5 w-3.5" />
-              Dreno de Penrose / Gaze
+              Conduta Específica (Dreno / Raiva)
             </div>
             <p>{conduct.drainOrPacking}</p>
           </div>
@@ -175,6 +180,11 @@ export function ProtocolsModule({
   const [abscessSize, setAbscessSize] = useState<AbscessSize | null>(null);
   const [systemicRisk, setSystemicRisk] = useState<AbscessSystemicRisk | null>(null);
 
+  // Estado do fluxo 3: Mordeduras de Animais / Humana
+  const [biteAnimal, setBiteAnimal] = useState<BiteAnimalType | null>(null);
+  const [biteLocation, setBiteLocation] = useState<BiteLocation | null>(null);
+  const [biteDepth, setBiteDepth] = useState<BiteDepth | null>(null);
+
   useEffect(() => {
     // Limpa seleções incompatíveis quando muda a apresentação do abscesso
     if (presentation === 'local-alto-risco') {
@@ -215,15 +225,36 @@ export function ProtocolsModule({
     });
   }, [presentation, abscessSize, systemicRisk]);
 
+  const biteConduct = useMemo(() => {
+    if (!biteAnimal) return null;
+    if (biteAnimal === 'morcego-silvestre' || biteAnimal === 'humana') {
+      return evaluateAnimalBite({
+        animal: biteAnimal,
+        location: biteLocation ?? 'face-mao-pe',
+        depth: biteDepth ?? 'profunda-multipla',
+      });
+    }
+    if (!biteLocation || !biteDepth) return null;
+    return evaluateAnimalBite({
+      animal: biteAnimal,
+      location: biteLocation,
+      depth: biteDepth,
+    });
+  }, [biteAnimal, biteLocation, biteDepth]);
+
   const resetCurrentFlow = () => {
     if (activeProtocol === 'fechamento-ferimentos') {
       setContamination(null);
       setLocation(null);
       setTime(null);
-    } else {
+    } else if (activeProtocol === 'abscessos-cutaneos') {
       setPresentation(null);
       setAbscessSize(null);
       setSystemicRisk(null);
+    } else {
+      setBiteAnimal(null);
+      setBiteLocation(null);
+      setBiteDepth(null);
     }
   };
 
@@ -256,31 +287,43 @@ export function ProtocolsModule({
         </button>
       </div>
 
-      {/* Seletor entre os 2 fluxos */}
-      <div className="mb-4 grid grid-cols-2 gap-2 rounded-2xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-slate-900">
+      {/* Seletor entre os 3 fluxos */}
+      <div className="mb-4 grid grid-cols-3 gap-1.5 rounded-2xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-slate-900">
         <button
           type="button"
           onClick={() => onChangeProtocol('fechamento-ferimentos')}
-          className={`flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
+          className={`flex items-center justify-center gap-1 rounded-xl px-2 py-2 text-[11px] font-bold transition sm:text-xs ${
             activeProtocol === 'fechamento-ferimentos'
               ? 'bg-cyan-600 text-white shadow-xs dark:bg-cyan-500 dark:text-slate-950'
               : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
           }`}
         >
-          <Scissors className="h-3.5 w-3.5" />
-          Fechamento de Feridas
+          <Scissors className="h-3.5 w-3.5 shrink-0" />
+          <span className="truncate">Feridas</span>
         </button>
         <button
           type="button"
           onClick={() => onChangeProtocol('abscessos-cutaneos')}
-          className={`flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
+          className={`flex items-center justify-center gap-1 rounded-xl px-2 py-2 text-[11px] font-bold transition sm:text-xs ${
             activeProtocol === 'abscessos-cutaneos'
               ? 'bg-cyan-600 text-white shadow-xs dark:bg-cyan-500 dark:text-slate-950'
               : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
           }`}
         >
-          <Droplets className="h-3.5 w-3.5" />
-          Abscessos Cutâneos
+          <Droplets className="h-3.5 w-3.5 shrink-0" />
+          <span className="truncate">Abscessos</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => onChangeProtocol('mordeduras-animais')}
+          className={`flex items-center justify-center gap-1 rounded-xl px-2 py-2 text-[11px] font-bold transition sm:text-xs ${
+            activeProtocol === 'mordeduras-animais'
+              ? 'bg-cyan-600 text-white shadow-xs dark:bg-cyan-500 dark:text-slate-950'
+              : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+          }`}
+        >
+          <PawPrint className="h-3.5 w-3.5 shrink-0" />
+          <span className="truncate">Mordeduras</span>
         </button>
       </div>
 
@@ -528,6 +571,151 @@ export function ProtocolsModule({
             note={getNote('protocol', 'abscessos-cutaneos')}
             onToggleFavorite={() => toggleFavorite('protocol', 'abscessos-cutaneos')}
             onSaveNote={(content) => saveNote('protocol', 'abscessos-cutaneos', content)}
+            compact
+          />
+        </div>
+      )}
+
+      {/* FLUXO 3: MORDEDURAS DE ANIMAIS & HUMANA */}
+      {activeProtocol === 'mordeduras-animais' && (
+        <div className="space-y-4">
+          <div className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-900/60">
+            {/* Etapa 1: Animal */}
+            <div>
+              <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                1. Tipo de Animal / Condição
+              </p>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => setBiteAnimal('cao-observavel')}
+                  className={optionBtnClass(biteAnimal === 'cao-observavel')}
+                >
+                  <span className="block">Cão Observável (10 dias)</span>
+                  <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                    Sadio, domiciliado, possível acompanhar
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBiteAnimal('cao-nao-observavel')}
+                  className={optionBtnClass(biteAnimal === 'cao-nao-observavel')}
+                >
+                  <span className="block">Cão Não Observável / Suspeito</span>
+                  <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                    Desconhecido, fugiu, morreu ou sinais de raiva
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBiteAnimal('gato')}
+                  className={optionBtnClass(biteAnimal === 'gato')}
+                >
+                  <span className="block">Gato</span>
+                  <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                    Ferida puntiforme — alto risco de Pasteurella
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBiteAnimal('morcego-silvestre')}
+                  className={optionBtnClass(biteAnimal === 'morcego-silvestre')}
+                >
+                  <span className="block">Morcego ou Animal Silvestre</span>
+                  <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                    SEMPRE acidente grave (vacina + SAR/IGHAR)
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBiteAnimal('humana')}
+                  className={`${optionBtnClass(biteAnimal === 'humana')} sm:col-span-2`}
+                >
+                  <span className="block">Mordedura Humana ("Fight Bite")</span>
+                  <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                    Flora polimicrobiana / Eikenella · Sem profilaxia para raiva
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            {/* Etapas 2 e 3 (para cão e gato) */}
+            {biteAnimal && biteAnimal !== 'morcego-silvestre' && biteAnimal !== 'humana' && (
+              <>
+                <div>
+                  <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    2. Localização da Mordedura
+                  </p>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    <button
+                      type="button"
+                      onClick={() => setBiteLocation('face-mao-pe')}
+                      className={optionBtnClass(biteLocation === 'face-mao-pe')}
+                    >
+                      <span className="block">Face, Pescoço, Mão, Dedos ou Planta do Pé</span>
+                      <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                        Classifica acidente como GRAVE (MS)
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setBiteLocation('tronco-membros')}
+                      className={optionBtnClass(biteLocation === 'tronco-membros')}
+                    >
+                      <span className="block">Tronco, Braço ou Perna</span>
+                      <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                        Fora de áreas nobres/terminações nervosas
+                      </span>
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    3. Características do Ferimento
+                  </p>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    <button
+                      type="button"
+                      onClick={() => setBiteDepth('superficial')}
+                      className={optionBtnClass(biteDepth === 'superficial')}
+                    >
+                      <span className="block">Superficial / Único</span>
+                      <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                        Sem dilaceração ou perfuração profunda
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setBiteDepth('profunda-multipla')}
+                      className={optionBtnClass(biteDepth === 'profunda-multipla')}
+                    >
+                      <span className="block">Profundo, Múltiplo ou Extenso</span>
+                      <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                        Classifica acidente como GRAVE (MS)
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+
+          {biteConduct ? (
+            <ConductResultCard conduct={biteConduct} />
+          ) : (
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-white/60 p-5 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-400">
+              Selecione o animal e as características da lesão para ver a conduta de fechamento, ATB e profilaxia da raiva (MS).
+            </div>
+          )}
+
+          <PersonalNoteBox
+            itemType="protocol"
+            itemId="mordeduras-animais"
+            isFavorite={isFavorite('protocol', 'mordeduras-animais')}
+            note={getNote('protocol', 'mordeduras-animais')}
+            onToggleFavorite={() => toggleFavorite('protocol', 'mordeduras-animais')}
+            onSaveNote={(content) => saveNote('protocol', 'mordeduras-animais', content)}
             compact
           />
         </div>

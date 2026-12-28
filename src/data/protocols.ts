@@ -373,6 +373,176 @@ export function evaluateAbscess(input: AbscessDecisionInput): ProtocolConduct {
 }
 
 /* ============================================================================
+ * MÓDULO C — PROTOCOLO 3: MORDEDURAS DE ANIMAIS & HUMANA (IDSA + MS RAIVA 2022)
+ * ========================================================================== */
+
+export type BiteAnimalType = 'cao-observavel' | 'cao-nao-observavel' | 'gato' | 'morcego-silvestre' | 'humana';
+export type BiteLocation = 'face-mao-pe' | 'tronco-membros';
+export type BiteDepth = 'superficial' | 'profunda-multipla';
+
+export interface AnimalBiteInput {
+  animal: BiteAnimalType;
+  location: BiteLocation;
+  depth: BiteDepth;
+}
+
+const ANIMAL_BITE_REFS: ClinicalReference[] = [
+  {
+    source: 'Ministério da Saúde (Brasil) — Nota Técnica nº 8/2022 (Profilaxia da Raiva Humana)',
+    detail: 'Esquema atualizado de 4 doses de vacina antirrábica (dias 0, 3, 7 e 14), observação por 10 dias e indicação de SAR/IGHAR.',
+    year: '2022',
+  },
+  {
+    source: 'IDSA Guidelines — Skin and Soft Tissue Infections (Animal & Human Bites)',
+    detail: 'Amoxicilina-Clavulanato de 1ª linha (Pasteurella, Capnocytophaga, Eikenella, anaeróbios) e critérios de não fechamento.',
+    year: '2014 / rev. 2024',
+  },
+];
+
+export function evaluateAnimalBite(input: AnimalBiteInput): ProtocolConduct {
+  const { animal, location, depth } = input;
+  const isCriticalSite = location === 'face-mao-pe';
+  const isSevereAccident = isCriticalSite || depth === 'profunda-multipla' || animal === 'morcego-silvestre';
+
+  // 1. MORCEGO OU ANIMAL SILVESTRE
+  if (animal === 'morcego-silvestre') {
+    return {
+      title: 'Acidente GRAVE — Vacina Antirrábica + SAR/IGHAR + NÃO Suturar',
+      severity: 'urgent',
+      primaryAction:
+        'Qualquer mordedura, arranhadura ou lambedura por MORCEGO (ou animal silvestre: macaco, raposa, sagui, guaxinim) é SEMPRE acidente GRAVE. Lavar exaustivamente com água e sabão, NÃO fechar primariamente e iniciar profilaxia antirrábica completa imediata.',
+      drainOrPacking:
+        'PROFILAXIA ANTIRRÁBICA (MS 2022): Vacina antirrábica 4 doses (dias 0, 3, 7 e 14) + Soro Antirrábico (SAR 40 UI/kg) ou Imunoglobulina Humana Antirrábica (IGHAR 20 UI/kg) — infiltrar o máximo possível ao redor da ferida! Notificação compulsória SINAN.',
+      antibioticRecommendation:
+        'Amoxicilina-Clavulanato 875/125 mg VO 12/12h por 5–7 dias (alergia: Doxiciclina 100 mg 12/12h + Metronidazol 400 mg 8/8h). Checar Profilaxia Antitetânica (ferimento de alto risco).',
+      steps: [
+        'Lavar imediatamente e exaustivamente com água corrente e sabão/detergente neutro por vários minutos (medida mais eficaz contra o vírus rábico).',
+        'Irrigar com SF 0,9% e deixar ferida aberta (segunda intenção).',
+        'Infiltrar SAR ou IGHAR na região da ferida; se restar volume, aplicar IM em grupo muscular diferente da vacina.',
+        'Preencher ficha de notificação compulsória (SINAN) e orientar retorno nos dias 3, 7 e 14.',
+      ],
+      redFlags: [
+        'Não atrasar início do soro/vacina aguardando captura do animal silvestre.',
+        'Sinais de infecção local em 24–48h exigem reavaliação imediata.',
+      ],
+      followUp: 'Retorno obrigatório em 24–48h para revisão da ferida e adesão às doses dos dias 3, 7 e 14.',
+      references: ANIMAL_BITE_REFS,
+    };
+  }
+
+  // 2. MORDEDURA HUMANA
+  if (animal === 'humana') {
+    return {
+      title: 'Mordedura Humana — NÃO Suturar + ATB Obrigatório + Checar Sorologias',
+      severity: 'urgent',
+      primaryAction:
+        'Altíssima carga polimicrobiana (Eikenella corrodens, S. aureus, anaeróbios). NÃO suturar primariamente (especialmente em mão / "fight bite" sobre articulação MCF).',
+      drainOrPacking:
+        'RAIVA: Não há indicação de profilaxia antirrábica em mordedura humana. AVALIAR risco de Hepatite B (vacina/IGHAHB se não imunizado) e HIV (PEP se exposição a sangue visível) + Profilaxia Antitetânica.',
+      antibioticRecommendation:
+        'ATB OBRIGATÓRIO: Amoxicilina-Clavulanato 875/125 mg VO 12/12h por 5–7 dias (alérgicos: Clindamicina + Ciprofloxacino ou Doxiciclina + Metronidazol).',
+      steps: [
+        'Irrigação copiosa com SF 0,9% sob pressão e desbridamento de tecido desvitalizado.',
+        'Em "fight bite" (dorso da mão/MCF): solicitar RX para descartar fratura ou fragmento dentário e avaliar lesão de cápsula articular/tendão extensor.',
+        'Manter ferida aberta com curativo estéril e elevar o membro.',
+        'Checar profilaxia antitetânica (alto risco).',
+      ],
+      redFlags: [
+        'Dor à mobilização passiva do dedo, edema fusiforme ou secreção purulenta: artrite séptica / tenossinovite = internação + Ampicilina-Sulbactam EV + Cirurgia da Mão.',
+      ],
+      followUp: 'Reavaliação obrigatória em 24–48 horas.',
+      references: ANIMAL_BITE_REFS,
+    };
+  }
+
+  // 3. GATO (alto risco de Pasteurella multocida + puntiforme profunda)
+  if (animal === 'gato') {
+    return {
+      title: 'Mordedura de Gato — NÃO Suturar + ATB Obrigatório + Avaliar Raiva',
+      severity: 'urgent',
+      primaryAction:
+        'Dentes finos e longos do gato inoculam Pasteurella multocida profundamente (taxa de infecção > 50% se fechada). NÃO suturar feridas puntiformes! Lavar exaustivamente e iniciar ATB precoce.',
+      drainOrPacking: isSevereAccident
+        ? 'RAIVA (MS 2022 — Acidente GRAVE): Se gato passível de observação por 10 dias (sadio, domiciliado) → observar 10 dias (se adoecer/morrer/sumir, iniciar vacina 4 doses + SAR/IGHAR). Se gato NÃO observável/desconhecido → iniciar IMEDIATAMENTE Vacina (dias 0, 3, 7 e 14) + SAR/IGHAR!'
+        : 'RAIVA (MS 2022 — Acidente LEVE): Se gato observável por 10 dias → apenas observar 10 dias. Se gato desaparecido/morto/não observável → Vacina antirrábica 4 doses (dias 0, 3, 7 e 14), sem necessidade de soro.',
+      antibioticRecommendation:
+        'ATB OBRIGATÓRIO: Amoxicilina-Clavulanato 875/125 mg VO 12/12h por 5–7 dias (cobre Pasteurella multocida; NUNCA usar Cefalexina ou Clindamicina isoladas pois NÃO cobrem Pasteurella!). Alergia: Doxiciclina 100 mg 12/12h.',
+      steps: [
+        'Lavar exaustivamente com água e sabão + irrigação sob pressão com SF 0,9%.',
+        'Manter ferida aberta (segunda intenção) e elevar o membro se mão/braço.',
+        'Checar Profilaxia Antitetânica (ferimento de alto risco) e notificar SINAN.',
+      ],
+      redFlags: [
+        'Infecção por Pasteurella evolui muito rápido (eritema, dor intensa e calor em < 12–24h!).',
+        'Mordedura próxima à articulação ou bainha tendínea na mão: vigilância rigorosa para tenossinovite.',
+      ],
+      followUp: 'Reavaliação obrigatória em 24 horas.',
+      references: ANIMAL_BITE_REFS,
+    };
+  }
+
+  // 4. CÃO OBSERVÁVEL (sadio, domiciliado, passível de observação por 10 dias)
+  if (animal === 'cao-observavel') {
+    const canConsiderFaceClosure = isCriticalSite && depth === 'superficial';
+    return {
+      title: canConsiderFaceClosure
+        ? 'Cão Observável — Observar 10 Dias + Avaliar Fechamento Apenas em Face'
+        : 'Cão Observável — Observar 10 Dias + Segunda Intenção + ATB',
+      severity: isSevereAccident ? 'attention' : 'routine',
+      primaryAction: canConsiderFaceClosure
+        ? 'Em FACE (< 8–12h, ferida limpa sem esmagamento): fechamento primário criterioso pode ser considerado após irrigação copiosa. Em MÃO ou PÉ: NÃO fechar primariamente!'
+        : 'Realizar lavagem exaustiva com água/sabão + SF 0,9%, desbridar tecido desvitalizado e manter aberto (segunda intenção) — especialmente em mãos, pés ou ferimentos profundos.',
+      drainOrPacking:
+        'RAIVA (MS 2022): Cão sadio e passível de observação por 10 dias → NÃO iniciar vacina/soro agora; observar o animal por 10 dias. Se o animal morrer, desaparecer ou apresentar sinais de raiva, iniciar imediatamente esquema antirrábico (vacina + SAR/IGHAR se acidente grave). Notificar SINAN.',
+      antibioticRecommendation: isSevereAccident
+        ? 'ATB RECOMENDADO (face, mão, pé ou ferimento profundo/esmagado): Amoxicilina-Clavulanato 875/125 mg VO 12/12h por 5–7 dias (alergia: Doxiciclina + Metronidazol).'
+        : 'Ferimento superficial em tronco/membros em paciente imunocompetente: ATB profilático não é obrigatório de rotina; indicar Amoxicilina-Clavulanato se DM, imunossupressão, edema ou sinais inflamatórios.',
+      steps: [
+        'Lavar imediatamente com água e sabão + irrigação com SF 0,9% sob pressão (mínimo 250–500 mL).',
+        'Desbridar bordas esmagadas/desvitalizadas e remover corpos estranhos.',
+        'Atualizar Profilaxia Antitetânica (aba Calculadoras).',
+        'Orientar o paciente sobre a observação do cão por 10 dias e preencher ficha SINAN.',
+      ],
+      redFlags: [
+        'Em paciente asplênico, cirrótico ou imunodeprimido: risco de sepse fulminante por Capnocytophaga canimorsus — ATB obrigatório sempre!',
+      ],
+      followUp: 'Reavaliação em 24–48h para inspecionar sinais de infecção.',
+      references: ANIMAL_BITE_REFS,
+    };
+  }
+
+  // 5. CÃO NÃO OBSERVÁVEL / DESCONHECIDO / MORTO / SUSPEITO DE RAIVA
+  return {
+    title: isSevereAccident
+      ? 'Cão Não Observável (GRAVE) — Vacina (4 Doses) + SAR/IGHAR + ATB'
+      : 'Cão Não Observável (LEVE) — Vacina Antirrábica (4 Doses) + Limpeza',
+    severity: 'urgent',
+    primaryAction:
+      'Lavar imediatamente com água e sabão + irrigação copiosa com SF 0,9%. Evitar fechamento primário (em face muito limpa < 8h, discutir fechamento criterioso após infiltração do soro/lavagem).',
+    drainOrPacking: isSevereAccident
+      ? 'RAIVA (MS 2022 — Acidente GRAVE): Iniciar IMEDIATAMENTE Vacina antirrábica 4 doses (dias 0, 3, 7 e 14) + SAR (40 UI/kg) ou IGHAR (20 UI/kg) infiltrado ao redor da ferida. Notificação compulsória SINAN.'
+      : 'RAIVA (MS 2022 — Acidente LEVE): Iniciar Vacina antirrábica 4 doses (dias 0, 3, 7 e 14), sem necessidade de soro. Notificação compulsória SINAN.',
+    antibioticRecommendation: isSevereAccident
+      ? 'ATB OBRIGATÓRIO: Amoxicilina-Clavulanato 875/125 mg VO 12/12h por 5–7 dias (alergia: Doxiciclina + Metronidazol).'
+      : 'Considerar Amoxicilina-Clavulanato 875/125 mg 12/12h por 5 dias se comorbidades (DM, imunossupressão) ou contaminação moderada.',
+    steps: [
+      'Lavagem exaustiva com água e sabão + irrigação sob pressão com SF 0,9%.',
+      isSevereAccident
+        ? 'Infiltrar SAR/IGHAR nas bordas da ferida antes de qualquer aproximação; aplicar vacina em grupo muscular diferente.'
+        : 'Aplicar 1ª dose da vacina antirrábica (dia 0) e agendar dias 3, 7 e 14.',
+      'Checar Profilaxia Antitetânica (ferimento de alto risco).',
+      'Preencher ficha de notificação compulsória (SINAN).',
+    ],
+    redFlags: [
+      'Nunca aplicar vacina e soro/imunoglobulina na mesma seringa ou no mesmo membro.',
+      'Sinais de celulite, febre ou pus em 24–48h: retornar imediatamente.',
+    ],
+    followUp: 'Retorno em 24–48h para revisão local e acompanhamento das doses nos dias 3, 7 e 14.',
+    references: ANIMAL_BITE_REFS,
+  };
+}
+
+/* ============================================================================
  * MÓDULO D — CALCULADORA 1: ANESTÉSICOS LOCAIS
  * ========================================================================== */
 
