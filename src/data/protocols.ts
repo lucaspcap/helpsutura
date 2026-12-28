@@ -4,7 +4,8 @@ import type { AnestheticDrug, ClinicalReference, ProtocolConduct } from './types
  * MÓDULO C — PROTOCOLO 1: FECHAMENTO DE FERIMENTOS
  * ========================================================================== */
 
-export type WoundContamination = 'limpo' | 'contaminado' | 'mordedura';
+// Mordeduras têm fluxo próprio (evaluateAnimalBite): uma única fonte de conduta evita contradições.
+export type WoundContamination = 'limpo' | 'contaminado';
 export type WoundLocation = 'face-couro' | 'outras-areas';
 export type WoundTime = 'lt-8h' | '8-24h' | 'gt-24h';
 
@@ -27,72 +28,11 @@ const WOUND_REFS_BASE: ClinicalReference[] = [
   },
 ];
 
-const BITE_REFS: ClinicalReference[] = [
-  {
-    source: 'IDSA Guidelines — Diagnosis and Management of Skin and Soft Tissue Infections',
-    detail: 'Mordeduras animais e humanas: contraindicação ao fechamento em mãos/gato/humana e Amoxicilina-Clavulanato de 1ª linha.',
-    year: '2014 / rev. 2024',
-  },
-  {
-    source: 'Ministério da Saúde (Brasil) — Nota Técnica Profilaxia da Raiva Humana',
-    detail: 'Avaliação obrigatória de profilaxia antirrábica e antitetânica em mordeduras.',
-    year: '2022',
-  },
-];
-
 export function evaluateWoundClosure(input: WoundDecisionInput): ProtocolConduct {
   const { contamination, location, time } = input;
   const isFace = location === 'face-couro';
 
-  // 1. MORDEDURAS (cão, gato ou humana)
-  if (contamination === 'mordedura') {
-    if (isFace && time === 'lt-8h') {
-      return {
-        title: 'Avaliar Fechamento Primário Criterioso + ATB Profilático',
-        severity: 'attention',
-        primaryAction:
-          'Em FACE (mordedura de cão limpa, < 8–12h, sem sinais de infecção): fechamento primário pode ser realizado após irrigação exaustiva e desbridamento cuidadoso. Se mordedura HUMANA ou de GATO puntiforme: evitar fechamento hermético (ou discutir com Cirurgia Plástica).',
-        antibioticRecommendation:
-          'ATB OBRIGATÓRIO: Amoxicilina-Clavulanato 875/125 mg VO 12/12h por 5–7 dias (alergia à penicilina: Doxiciclina 100 mg 12/12h + Metronidazol 400 mg 8/8h ou Clindamicina + Ciprofloxacino).',
-        steps: [
-          'Irrigação copiosa com SF 0,9% sob pressão (mínimo 250–500 mL) — reduz drasticamente a carga bacteriana.',
-          'Desbridamento econômico de tecidos desvitalizados.',
-          'Evitar pontos profundos absorvíveis em excesso (atuam como corpo estranho).',
-          'Checar obrigatoriamente Profilaxia Antitetânica e Antirrábica (protocolo MS).',
-        ],
-        redFlags: [
-          'Ferimento puntiforme profundo (especialmente gato): NÃO suturar.',
-          'Qualquer sinal flogístico já instalado (eritema, secreção purulenta, calor): deixar aberto.',
-          'Reavaliação obrigatória em 24–48 horas.',
-        ],
-        followUp: 'Retorno obrigatório em 24–48h para vigilância precoce de infecção.',
-        references: BITE_REFS,
-      };
-    }
-
-    return {
-      title: 'Fechamento por Segunda Intenção (NÃO Suturar) + ATB',
-      severity: 'urgent',
-      primaryAction:
-        'NÃO realizar fechamento primário. Mordeduras em extremidades/mãos/pés, mordedura humana ("fight bite"), mordedura de gato ou evolução > 8h possuem altíssima taxa de infecção.',
-      antibioticRecommendation:
-        'ATB OBRIGATÓRIO: Amoxicilina-Clavulanato 875/125 mg VO 12/12h por 5–7 dias (estender para 7–10 dias se sinais iniciais de infecção).',
-      steps: [
-        'Irrigação vigorosa sob pressão com SF 0,9% e limpeza mecânica cuidadosa.',
-        'Desbridar bordas necróticas/desvitalizadas; manter ferida aberta com curativo estéril.',
-        'Elevar o membro afetado e imobilizar se envolver mão/articulação.',
-        'Atualizar Profilaxia Antitetânica e avaliar Profilaxia Antirrábica (notificação SINAN).',
-      ],
-      redFlags: [
-        'Mordedura sobre articulação MCF ("fight bite"): solicitar RX (dente/fratura) e descartar artrite séptica/tenossinovite.',
-        'Sinais sistêmicos, linfangite ou comprometimento articular: internação + ATB EV (Ampicilina-Sulbactam) + Cirurgia.',
-      ],
-      followUp: 'Reavaliação em 24–48h. Se evolução limpa após 3–5 dias, pode-se considerar fechamento primário retardado.',
-      references: BITE_REFS,
-    };
-  }
-
-  // 2. FERIMENTO LIMPO
+  // 1. FERIMENTO LIMPO
   if (contamination === 'limpo') {
     if (time === 'lt-8h') {
       return {
@@ -182,7 +122,7 @@ export function evaluateWoundClosure(input: WoundDecisionInput): ProtocolConduct
     };
   }
 
-  // 3. FERIMENTO CONTAMINADO
+  // 2. FERIMENTO CONTAMINADO
   if (time === 'lt-8h') {
     if (isFace) {
       return {
@@ -229,12 +169,37 @@ export function evaluateWoundClosure(input: WoundDecisionInput): ProtocolConduct
     };
   }
 
-  // Contaminado 8–24h ou > 24h
+  // Contaminado 8–24h em face/couro cabeludo: decisão individualizada
+  if (isFace && time === '8-24h') {
+    return {
+      title: 'Individualizar: Fechamento Criterioso ou Primário Retardado',
+      severity: 'attention',
+      primaryAction:
+        'Na face/couro cabeludo entre 8–24h, a contaminação aumenta o risco, mas a vascularização rica permite individualizar. Considerar fechamento SOMENTE se, após irrigação e desbridamento, a ferida ficar limpa, viável e sem sinais de infecção. Caso contrário, manter aberta e programar fechamento primário retardado. Na dúvida, discutir com Cirurgia Plástica/Geral.',
+      antibioticRecommendation:
+        'Considerar ATB por 5 dias se contaminação pesada (terra/fezes/cavidade oral) ou comorbidades: Amoxicilina-Clavulanato 875/125 mg 12/12h ou Cefalexina 500 mg 6/6h.',
+      steps: [
+        'Irrigação de alto volume com SF 0,9% (mínimo 500 mL) + remoção de todos os detritos.',
+        'Desbridamento econômico de tecido inviável e nova avaliação da ferida antes de decidir.',
+        'Se fechar: pontos simples, sem tensão, evitando múltiplos fios profundos.',
+        'Se não fechar: curativo estéril e reavaliação em 3–5 dias para fechamento retardado.',
+        'Checar profilaxia antitetânica (ferimento de ALTO RISCO).',
+      ],
+      redFlags: [
+        'Secreção purulenta, celulite, tecido desvitalizado ou detrito residual: NÃO fechar.',
+        'Paciente diabético, imunossuprimido ou sem garantia de retorno: preferir não fechar.',
+      ],
+      followUp: 'Reavaliação obrigatória em 24–48h, com ou sem sutura.',
+      references: WOUND_REFS_BASE,
+    };
+  }
+
+  // Contaminado: demais áreas > 8h, ou qualquer área > 24h
   return {
     title: 'NÃO Suturar — Segunda Intenção + Desbridamento + Avaliar ATB',
     severity: 'urgent',
     primaryAction:
-      'Contraindicação formal ao fechamento primário. Ferimento contaminado com > 8h apresenta altíssimo risco de abscesso, deiscência e celulite se fechado.',
+      'Não realizar fechamento primário. Ferimento contaminado com evolução prolongada (> 8h; na face/couro cabeludo, > 24h) apresenta alto risco de abscesso, deiscência e celulite se fechado.',
     antibioticRecommendation:
       'ATB altamente recomendado se sinais flogísticos, contaminação grosseira, extremidades (mão/pé) ou comorbidades: Amoxicilina-Clavulanato 875/125 mg 12/12h (ou Cefalexina + Metronidazol se anaeróbios) por 5–7 dias.',
     steps: [
@@ -268,7 +233,7 @@ const ABSCESS_REFS: ClinicalReference[] = [
   {
     source: 'IDSA Practice Guidelines — Skin and Soft Tissue Infections (Stevens et al., CID)',
     detail: 'I&D como terapia primária, critérios de ATB sistêmico (SIRS, imunossupressão, celulite extensa) e cobertura CA-MRSA.',
-    year: '2014 / rev. 2024',
+    year: '2014',
   },
   {
     source: 'UpToDate — Techniques for skin abscess drainage',
@@ -377,7 +342,7 @@ export function evaluateAbscess(input: AbscessDecisionInput): ProtocolConduct {
  * ========================================================================== */
 
 export type BiteAnimalType = 'cao-observavel' | 'cao-nao-observavel' | 'gato' | 'morcego-silvestre' | 'humana';
-export type BiteLocation = 'face-mao-pe' | 'tronco-membros';
+export type BiteLocation = 'face' | 'pescoco-mao-pe' | 'tronco-membros';
 export type BiteDepth = 'superficial' | 'profunda-multipla';
 
 export interface AnimalBiteInput {
@@ -389,19 +354,29 @@ export interface AnimalBiteInput {
 const ANIMAL_BITE_REFS: ClinicalReference[] = [
   {
     source: 'Ministério da Saúde (Brasil) — Nota Técnica nº 8/2022 (Profilaxia da Raiva Humana)',
-    detail: 'Esquema atualizado de 4 doses de vacina antirrábica (dias 0, 3, 7 e 14), observação por 10 dias e indicação de SAR/IGHAR.',
+    detail: 'Esquema atualizado de 4 doses de vacina antirrábica (dias 0, 3, 7 e 14), observação por 10 dias, indicação e dose máxima de SAR/IGHAR.',
     year: '2022',
+  },
+  {
+    source: 'American Family Physician — Primary Closure of Animal Bites',
+    detail: 'Metanálise de ensaios em mordedura de cão: fechamento primário sem aumento claro de infecção em relação a não fechar.',
+    year: '2018',
   },
   {
     source: 'IDSA Guidelines — Skin and Soft Tissue Infections (Animal & Human Bites)',
     detail: 'Amoxicilina-Clavulanato de 1ª linha (Pasteurella, Capnocytophaga, Eikenella, anaeróbios) e critérios de não fechamento.',
-    year: '2014 / rev. 2024',
+    year: '2014',
   },
 ];
 
+// Mordedura de cão em face: mesma regra para cão observável e não observável
+const DOG_FACE_CLOSURE =
+  'Em FACE/couro cabeludo (até 8–12h, sem sinais de infecção): após irrigação exaustiva e desbridamento cuidadoso, o fechamento primário pode ser considerado, inclusive em lacerações profundas. Laceração extensa, perda de tecido, lesão de pálpebra, nariz, orelha, lábio, nervo facial ou ducto parotídeo: avaliação da Cirurgia Plástica/Bucomaxilofacial. Perfuração puntiforme, tecido esmagado, infecção ou evolução mais longa: não fechar sem avaliação especializada.';
+
 export function evaluateAnimalBite(input: AnimalBiteInput): ProtocolConduct {
   const { animal, location, depth } = input;
-  const isCriticalSite = location === 'face-mao-pe';
+  const isFace = location === 'face';
+  const isCriticalSite = isFace || location === 'pescoco-mao-pe';
   const isSevereAccident = isCriticalSite || depth === 'profunda-multipla' || animal === 'morcego-silvestre';
 
   // 1. MORCEGO OU ANIMAL SILVESTRE
@@ -412,7 +387,7 @@ export function evaluateAnimalBite(input: AnimalBiteInput): ProtocolConduct {
       primaryAction:
         'Qualquer mordedura, arranhadura ou lambedura por MORCEGO (ou animal silvestre: macaco, raposa, sagui, guaxinim) é SEMPRE acidente GRAVE. Lavar exaustivamente com água e sabão, NÃO fechar primariamente e iniciar profilaxia antirrábica completa imediata.',
       drainOrPacking:
-        'PROFILAXIA ANTIRRÁBICA (MS 2022): Vacina antirrábica 4 doses (dias 0, 3, 7 e 14) + Soro Antirrábico (SAR 40 UI/kg) ou Imunoglobulina Humana Antirrábica (IGHAR 20 UI/kg) — infiltrar o máximo possível ao redor da ferida! Notificação compulsória SINAN.',
+        'PROFILAXIA ANTIRRÁBICA (MS 2022): Vacina antirrábica 4 doses (dias 0, 3, 7 e 14) + Soro Antirrábico (SAR 40 UI/kg, máx. 3.000 UI) ou Imunoglobulina Humana Antirrábica (IGHAR 20 UI/kg, máx. 1.500 UI) — infiltrar o máximo possível ao redor da ferida! Notificação compulsória SINAN.',
       antibioticRecommendation:
         'Amoxicilina-Clavulanato 875/125 mg VO 12/12h por 5–7 dias (alergia: Doxiciclina 100 mg 12/12h + Metronidazol 400 mg 8/8h). Checar Profilaxia Antitetânica (ferimento de alto risco).',
       steps: [
@@ -483,14 +458,13 @@ export function evaluateAnimalBite(input: AnimalBiteInput): ProtocolConduct {
 
   // 4. CÃO OBSERVÁVEL (sadio, domiciliado, passível de observação por 10 dias)
   if (animal === 'cao-observavel') {
-    const canConsiderFaceClosure = isCriticalSite && depth === 'superficial';
     return {
-      title: canConsiderFaceClosure
-        ? 'Cão Observável — Observar 10 Dias + Avaliar Fechamento Apenas em Face'
-        : 'Cão Observável — Observar 10 Dias + Segunda Intenção + ATB',
+      title: isFace
+        ? 'Cão Observável (Face) — Observar 10 Dias + Avaliar Fechamento Primário + ATB'
+        : 'Cão Observável — Observar 10 Dias + Segunda Intenção' + (isSevereAccident ? ' + ATB' : ''),
       severity: isSevereAccident ? 'attention' : 'routine',
-      primaryAction: canConsiderFaceClosure
-        ? 'Em FACE (< 8–12h, ferida limpa sem esmagamento): fechamento primário criterioso pode ser considerado após irrigação copiosa. Em MÃO ou PÉ: NÃO fechar primariamente!'
+      primaryAction: isFace
+        ? DOG_FACE_CLOSURE
         : 'Realizar lavagem exaustiva com água/sabão + SF 0,9%, desbridar tecido desvitalizado e manter aberto (segunda intenção) — especialmente em mãos, pés ou ferimentos profundos.',
       drainOrPacking:
         'RAIVA (MS 2022): Cão sadio e passível de observação por 10 dias → NÃO iniciar vacina/soro agora; observar o animal por 10 dias. Se o animal morrer, desaparecer ou apresentar sinais de raiva, iniciar imediatamente esquema antirrábico (vacina + SAR/IGHAR se acidente grave). Notificar SINAN.',
@@ -517,10 +491,11 @@ export function evaluateAnimalBite(input: AnimalBiteInput): ProtocolConduct {
       ? 'Cão Não Observável (GRAVE) — Vacina (4 Doses) + SAR/IGHAR + ATB'
       : 'Cão Não Observável (LEVE) — Vacina Antirrábica (4 Doses) + Limpeza',
     severity: 'urgent',
-    primaryAction:
-      'Lavar imediatamente com água e sabão + irrigação copiosa com SF 0,9%. Evitar fechamento primário (em face muito limpa < 8h, discutir fechamento criterioso após infiltração do soro/lavagem).',
+    primaryAction: isFace
+      ? 'Lavar imediatamente com água e sabão. Infiltrar SAR/IGHAR na ferida ANTES de qualquer sutura. ' + DOG_FACE_CLOSURE
+      : 'Lavar imediatamente com água e sabão + irrigação copiosa com SF 0,9%. Evitar fechamento primário.',
     drainOrPacking: isSevereAccident
-      ? 'RAIVA (MS 2022 — Acidente GRAVE): Iniciar IMEDIATAMENTE Vacina antirrábica 4 doses (dias 0, 3, 7 e 14) + SAR (40 UI/kg) ou IGHAR (20 UI/kg) infiltrado ao redor da ferida. Notificação compulsória SINAN.'
+      ? 'RAIVA (MS 2022 — Acidente GRAVE): Iniciar IMEDIATAMENTE Vacina antirrábica 4 doses (dias 0, 3, 7 e 14) + SAR (40 UI/kg, máx. 3.000 UI) ou IGHAR (20 UI/kg, máx. 1.500 UI) infiltrado dentro e ao redor da ferida. Notificação compulsória SINAN.'
       : 'RAIVA (MS 2022 — Acidente LEVE): Iniciar Vacina antirrábica 4 doses (dias 0, 3, 7 e 14), sem necessidade de soro. Notificação compulsória SINAN.',
     antibioticRecommendation: isSevereAccident
       ? 'ATB OBRIGATÓRIO: Amoxicilina-Clavulanato 875/125 mg VO 12/12h por 5–7 dias (alergia: Doxiciclina + Metronidazol).'
@@ -549,8 +524,13 @@ export function evaluateAnimalBite(input: AnimalBiteInput): ProtocolConduct {
 const ANESTHETIC_REFS: ClinicalReference[] = [
   {
     source: 'ASRA Practice Advisory on Local Anesthetic Systemic Toxicity (LAST)',
-    detail: 'Doses máximas recomendadas, teto absoluto e reconhecimento precoce de toxicidade sistêmica.',
+    detail: 'Reconhecimento precoce e tratamento da toxicidade sistêmica.',
     year: '2020',
+  },
+  {
+    source: 'CMAJ — Local anesthetic systemic toxicity',
+    detail: 'Emulsão lipídica 20%: bolus de 1,5 mL/kg seguido de infusão de 0,25 mL/kg/min na intoxicação grave.',
+    year: '2022',
   },
   {
     source: 'UpToDate — Subcutaneous infiltration of local anesthetics',
@@ -558,6 +538,12 @@ const ANESTHETIC_REFS: ClinicalReference[] = [
     year: '2024',
   },
 ];
+
+/** Arredonda SEMPRE para baixo: dose máxima nunca pode ser exibida acima do limite. */
+export function floorTo(value: number, decimals: number): number {
+  const factor = 10 ** decimals;
+  return Math.floor(value * factor + 1e-6) / factor;
+}
 
 export const ANESTHETIC_DRUGS: AnestheticDrug[] = [
   {

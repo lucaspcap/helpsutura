@@ -108,6 +108,10 @@ function ConductResultCard({ conduct }: { conduct: ProtocolConduct }) {
             Antibioticoterapia
           </div>
           <p>{conduct.antibioticRecommendation}</p>
+          <p className="mt-2 border-t border-slate-200 pt-2 font-semibold text-amber-800 dark:border-slate-800 dark:text-amber-300">
+            Doses para ADULTOS. Em crianças, calcular por peso conforme protocolo pediátrico. Conferir
+            alergias, gestação/lactação e função renal antes de prescrever.
+          </p>
         </div>
 
         {/* Passo a passo */}
@@ -230,7 +234,7 @@ export function ProtocolsModule({
     if (biteAnimal === 'morcego-silvestre' || biteAnimal === 'humana') {
       return evaluateAnimalBite({
         animal: biteAnimal,
-        location: biteLocation ?? 'face-mao-pe',
+        location: biteLocation ?? 'pescoco-mao-pe',
         depth: biteDepth ?? 'profunda-multipla',
       });
     }
@@ -359,12 +363,12 @@ export function ProtocolsModule({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setContamination('mordedura')}
-                  className={optionBtnClass(contamination === 'mordedura')}
+                  onClick={() => onChangeProtocol('mordeduras-animais')}
+                  className={optionBtnClass(false)}
                 >
-                  <span className="block">Mordedura</span>
+                  <span className="block">Mordedura →</span>
                   <span className="mt-0.5 block text-[11px] font-normal opacity-75">
-                    Cão, gato ou humana (fight bite)
+                    Abre o fluxo próprio de mordeduras e raiva
                   </span>
                 </button>
               </div>
@@ -646,13 +650,23 @@ export function ProtocolsModule({
                   <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     2. Localização da Mordedura
                   </p>
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                     <button
                       type="button"
-                      onClick={() => setBiteLocation('face-mao-pe')}
-                      className={optionBtnClass(biteLocation === 'face-mao-pe')}
+                      onClick={() => setBiteLocation('face')}
+                      className={optionBtnClass(biteLocation === 'face')}
                     >
-                      <span className="block">Face, Pescoço, Mão, Dedos ou Planta do Pé</span>
+                      <span className="block">Face / Couro Cabeludo</span>
+                      <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                        Classifica acidente como GRAVE (MS)
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setBiteLocation('pescoco-mao-pe')}
+                      className={optionBtnClass(biteLocation === 'pescoco-mao-pe')}
+                    >
+                      <span className="block">Pescoço, Mão, Dedos ou Pé</span>
                       <span className="mt-0.5 block text-[11px] font-normal opacity-75">
                         Classifica acidente como GRAVE (MS)
                       </span>

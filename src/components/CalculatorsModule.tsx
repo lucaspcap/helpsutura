@@ -10,6 +10,7 @@ import {
 import {
   ANESTHETIC_DRUGS,
   evaluateTetanusProphylaxis,
+  floorTo,
   type TetanusLastDose,
   type TetanusVaccinationHistory,
   type TetanusWoundRisk,
@@ -29,20 +30,19 @@ export function CalculatorsModule({
   activeCalculator,
   onChangeCalculator,
 }: CalculatorsModuleProps) {
+  // Nada vem pré-selecionado: um resultado só aparece com dados informados para o paciente.
   // Calculadora 1: Anestésico Local
-  const [weightInput, setWeightInput] = useState<string>('70');
-  const [selectedDrugId, setSelectedDrugId] = useState<string>(ANESTHETIC_DRUGS[0].id);
-  const [selectedPercent, setSelectedPercent] = useState<number>(
-    ANESTHETIC_DRUGS[0].defaultConcentrationPercent
-  );
+  const [weightInput, setWeightInput] = useState<string>('');
+  const [selectedDrugId, setSelectedDrugId] = useState<string | null>(null);
+  const [selectedPercent, setSelectedPercent] = useState<number | null>(null);
 
   // Calculadora 2: Profilaxia Antitetânica
-  const [vacHistory, setVacHistory] = useState<TetanusVaccinationHistory>('lt-3-or-unknown');
-  const [lastDose, setLastDose] = useState<TetanusLastDose>('gt-10y');
-  const [woundRisk, setWoundRisk] = useState<TetanusWoundRisk>('high');
+  const [vacHistory, setVacHistory] = useState<TetanusVaccinationHistory | null>(null);
+  const [lastDose, setLastDose] = useState<TetanusLastDose | null>(null);
+  const [woundRisk, setWoundRisk] = useState<TetanusWoundRisk | null>(null);
 
   const selectedDrug = useMemo(
-    () => ANESTHETIC_DRUGS.find((d) => d.id === selectedDrugId) ?? ANESTHETIC_DRUGS[0],
+    () => ANESTHETIC_DRUGS.find((d) => d.id === selectedDrugId) ?? null,
     [selectedDrugId]
   );
 
@@ -52,27 +52,27 @@ export function CalculatorsModule({
     if (nextDrug) {
       const stillValid = nextDrug.concentrations.some((c) => c.percent === selectedPercent);
       if (!stillValid) {
-        setSelectedPercent(nextDrug.defaultConcentrationPercent);
+        setSelectedPercent(null);
       }
     }
   };
 
   const selectedConcentration = useMemo(() => {
     return (
-      selectedDrug.concentrations.find((c) => c.percent === selectedPercent) ??
-      selectedDrug.concentrations[0]
+      selectedDrug?.concentrations.find((c) => c.percent === selectedPercent) ?? null
     );
   }, [selectedDrug, selectedPercent]);
 
   const anestheticCalc = useMemo(() => {
     const parsedWeight = Number(weightInput.replace(',', '.'));
-    if (!Number.isFinite(parsedWeight) || parsedWeight <= 0) {
+    if (!selectedDrug || !selectedConcentration || !Number.isFinite(parsedWeight) || parsedWeight <= 0) {
       return null;
     }
     const rawMaxMg = parsedWeight * selectedDrug.maxMgPerKg;
     const capped = rawMaxMg > selectedDrug.absoluteMaxMg;
-    const effectiveMaxMg = Math.min(rawMaxMg, selectedDrug.absoluteMaxMg);
-    const maxVolumeMl = effectiveMaxMg / selectedConcentration.mgPerMl;
+    const exactMaxMg = Math.min(rawMaxMg, selectedDrug.absoluteMaxMg);
+    const effectiveMaxMg = floorTo(exactMaxMg, 0);
+    const maxVolumeMl = floorTo(exactMaxMg / selectedConcentration.mgPerMl, 1);
 
     return {
       weight: parsedWeight,
@@ -85,7 +85,14 @@ export function CalculatorsModule({
   }, [weightInput, selectedDrug, selectedConcentration]);
 
   const tetanusResult = useMemo(
-    () => evaluateTetanusProphylaxis(vacHistory, lastDose, woundRisk),
+    () => {
+      if (!vacHistory || !woundRisk) return null;
+      if (vacHistory === 'gte-3') {
+        return lastDose ? evaluateTetanusProphylaxis(vacHistory, lastDose, woundRisk) : null;
+      }
+      // Com < 3 doses o tempo da última dose não altera a conduta
+      return evaluateTetanusProphylaxis(vacHistory, 'gt-10y', woundRisk);
+    },
     [vacHistory, lastDose, woundRisk]
   );
 
@@ -195,7 +202,7 @@ export function CalculatorsModule({
               </p>
               <div className="grid grid-cols-2 gap-2">
                 {ANESTHETIC_DRUGS.map((drug) => {
-                  const active = drug.id === selectedDrug.id;
+                  const active = drug.id === selectedDrug?.id;
                   return (
                     <button
                       key={drug.id}
@@ -218,9 +225,14 @@ export function CalculatorsModule({
               <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 3. Concentração da Ampola / Frasco
               </p>
+              {!selectedDrug && (
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Escolha o anestésico para ver as concentrações.
+                </p>
+              )}
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {selectedDrug.concentrations.map((conc) => {
-                  const active = conc.percent === selectedConcentration.percent;
+                {selectedDrug?.concentrations.map((conc) => {
+                  const active = conc.percent === selectedConcentration?.percent;
                   return (
                     <button
                       key={conc.percent}
@@ -242,7 +254,7 @@ export function CalculatorsModule({
           </div>
 
           {/* Resultado em destaque */}
-          {anestheticCalc ? (
+          {anestheticCalc && selectedDrug && selectedConcentration ? (
             <div className="overflow-hidden rounded-2xl border border-cyan-500/40 bg-white shadow-md dark:bg-slate-900">
               <div className="grid grid-cols-2 divide-x divide-slate-200 border-b border-slate-200 bg-gradient-to-br from-cyan-500/12 via-emerald-500/8 to-transparent dark:divide-slate-800 dark:border-slate-800">
                 <div className="p-4 text-center">
@@ -268,7 +280,7 @@ export function CalculatorsModule({
                     Dose Máxima
                   </span>
                   <p className="mt-1 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-                    {Math.round(anestheticCalc.effectiveMaxMg)}
+                    {anestheticCalc.effectiveMaxMg}
                     <span className="ml-1 text-base font-bold text-emerald-600 dark:text-emerald-400">
                       mg
                     </span>
@@ -289,7 +301,7 @@ export function CalculatorsModule({
                         Dose teto absoluta atingida!{' '}
                       </span>
                       O cálculo por peso seria{' '}
-                      <strong>{Math.round(anestheticCalc.rawMaxMg)} mg</strong>, porém foi
+                      <strong>{anestheticCalc.rawMaxMg.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mg</strong>, porém foi
                       limitado ao teto de segurança de{' '}
                       <strong>{selectedDrug.absoluteMaxMg} mg</strong>.
                     </div>
@@ -301,7 +313,7 @@ export function CalculatorsModule({
                   <span className="font-bold text-slate-800 dark:text-slate-100">Cálculo transparente: </span>
                   {anestheticCalc.weight.toLocaleString('pt-BR')} kg ×{' '}
                   {selectedDrug.maxMgPerKg.toLocaleString('pt-BR')} mg/kg ={' '}
-                  {Math.round(anestheticCalc.rawMaxMg)} mg
+                  {anestheticCalc.rawMaxMg.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mg
                   {anestheticCalc.capped ? ` → teto ${selectedDrug.absoluteMaxMg} mg` : ''} ÷{' '}
                   {selectedConcentration.mgPerMl.toLocaleString('pt-BR')} mg/mL ={' '}
                   <strong className="text-cyan-700 dark:text-cyan-300">
@@ -330,12 +342,24 @@ export function CalculatorsModule({
                 {/* Alerta LAST */}
                 <div className="flex items-start gap-2 rounded-xl border border-red-500/35 bg-red-500/8 p-3 text-red-950 dark:bg-red-950/35 dark:text-red-100">
                   <OctagonAlert className="mt-0.5 h-4 w-4 shrink-0 text-red-600 dark:text-red-400" />
-                  <p className="leading-relaxed">
-                    <strong className="text-red-700 dark:text-red-300">Segurança (LAST): </strong>
-                    Aspire antes de injetar. Sinais precoces de toxicidade sistêmica: gosto
-                    metálico, parestesia perioral, zumbido, tontura ou agitação → suspender
-                    imediatamente.
-                  </p>
+                  <div className="space-y-1.5 leading-relaxed">
+                    <p>
+                      <strong className="text-red-700 dark:text-red-300">Segurança (LAST): </strong>
+                      Aspire antes de injetar. Sinais precoces: gosto metálico, parestesia perioral,
+                      zumbido, tontura ou agitação. Podem evoluir para convulsão, arritmia e parada.
+                    </p>
+                    <p>
+                      <strong className="text-red-700 dark:text-red-300">Se suspeitar: </strong>
+                      pare a injeção, chame ajuda, garanta via aérea e O₂ 100%, monitorize e trate
+                      convulsão com benzodiazepínico. Na intoxicação grave, emulsão lipídica 20%: bolus de
+                      1,5 mL/kg EV e infusão de 0,25 mL/kg/min (máx. total 12 mL/kg).
+                    </p>
+                    <p>
+                      <strong className="text-red-700 dark:text-red-300">Associação: </strong>
+                      a toxicidade é aditiva. Ao usar lidocaína + bupivacaína, NÃO some as duas doses
+                      máximas. Descontar também anestésico já aplicado.
+                    </p>
+                  </div>
                 </div>
 
                 {/* Referências médicas da calculadora */}
@@ -344,7 +368,7 @@ export function CalculatorsModule({
             </div>
           ) : (
             <div className="rounded-2xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-              Informe um peso válido em kg para calcular a dose e o volume máximos.
+              Informe o peso, o anestésico e a concentração para calcular a dose e o volume máximos.
             </div>
           )}
         </div>
@@ -446,6 +470,11 @@ export function CalculatorsModule({
           </div>
 
           {/* Resultado Antitetânico */}
+          <p className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs leading-relaxed text-amber-950 dark:bg-amber-950/35 dark:text-amber-100">
+            <strong>Menores de 7 anos:</strong> a dT não é a vacina indicada. Usar a vacina com componente
+            tetânico do calendário infantil (Penta/DTP), conforme idade e orientação do PNI.
+          </p>
+          {tetanusResult ? (
           <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {/* Card Vacina dT */}
@@ -524,6 +553,11 @@ export function CalculatorsModule({
             {/* Referências médicas do tétano */}
             <ReferencesBox references={tetanusResult.references} />
           </div>
+          ) : (
+            <div className="rounded-2xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+              Responda todas as etapas acima para ver a conduta antitetânica.
+            </div>
+          )}
         </div>
       )}
     </section>
