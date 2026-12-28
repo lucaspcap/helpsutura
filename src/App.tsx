@@ -97,7 +97,7 @@ export function App() {
           <div className="flex items-center justify-between gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3 py-2 text-xs text-cyan-900 dark:text-cyan-100">
             <div className="flex items-center gap-2">
               <Download className="h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400" />
-              <span>Instale o <strong>Help Sutura</strong> na tela inicial para acesso offline em 1 toque.</span>
+              <span>Instale o <strong>Veterano Med</strong> na tela inicial para acesso offline em 1 toque.</span>
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
               <button

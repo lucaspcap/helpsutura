@@ -109,14 +109,14 @@ export function HeaderSearch({
             <div className="leading-tight">
               <div className="flex items-center gap-1.5">
                 <h1 className="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">
-                  Help <span className="text-cyan-600 dark:text-cyan-400">Sutura</span>
+                  Veterano <span className="text-cyan-600 dark:text-cyan-400">Med</span>
                 </h1>
                 <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-                  PS
+                  Plantão
                 </span>
               </div>
               <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                Cirurgia Geral · Consulta em 3 cliques
+                Seu veterano de plantão · Consulta em 3 cliques
               </p>
             </div>
           </div>

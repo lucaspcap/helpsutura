@@ -1,7 +1,7 @@
 {
-  "name": "Help Sutura — Guia de Cirurgia & PS",
-  "short_name": "Help Sutura",
-  "description": "Guia de bolso ultrarrápido e offline-first para Cirurgia Geral e pequenos procedimentos de pronto-socorro.",
+  "name": "Veterano Med — Seu Veterano de Plantão",
+  "short_name": "Veterano Med",
+  "description": "Guia de bolso ultrarrápido e offline-first para apoio à decisão médica no plantão (inclui Help Sutura, fios, condutas e calculadoras).",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

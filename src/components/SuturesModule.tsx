@@ -93,9 +93,14 @@ export function SuturesModule({
     <section aria-label="Seletor Anatômico de Suturas">
       {/* Cabeçalho da seção */}
       <div className="mb-3">
-        <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50">
-          Seletor Anatômico de Suturas
-        </h2>
+        <div className="flex items-center gap-2">
+          <h2 className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-slate-50">
+            Help Sutura
+          </h2>
+          <span className="rounded-md bg-cyan-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">
+            Módulo Suturas
+          </span>
+        </div>
         <p className="text-xs text-slate-500 dark:text-slate-400">
           Escolha a região específica para ver fio, calibre, ponto, retirada, alertas e fontes.
         </p>

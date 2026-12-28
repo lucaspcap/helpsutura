@@ -111,7 +111,7 @@ export function ReferencesModal({ open, onClose }: ReferencesModalProps) {
                 id="refs-modal-title"
                 className="text-base font-bold text-slate-900 dark:text-slate-50"
               >
-                Referências Médicas do Help Sutura
+                Referências Médicas do Veterano Med
               </h2>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 Cada card do app também exibe sua fonte específica logo abaixo da conduta.

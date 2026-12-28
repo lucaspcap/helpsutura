@@ -61,7 +61,7 @@ export function SutureRegionModal({
         <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3.5 dark:border-slate-800">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
-              Guia de Sutura Anatômica
+              Help Sutura · Guia Anatômico
             </p>
             <h2
               id="suture-modal-title"
