@@ -20,10 +20,19 @@ export interface ClinicalAlert {
   description: string;
 }
 
+export type BodySegment =
+  | 'cabeca-pescoco'
+  | 'tronco'
+  | 'membro-superior'
+  | 'membro-inferior'
+  | 'mucosas';
+
 export interface AnatomicalSutureGuide {
   id: string;
   region: string;
   shortLabel: string;
+  segment: BodySegment;
+  subRegions: string;
   badgeSummary: string;
   iconKey:
     | 'face'

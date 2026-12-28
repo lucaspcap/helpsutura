@@ -69,6 +69,9 @@ export function SutureRegionModal({
             >
               {guide.region}
             </h2>
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+              {guide.subRegions}
+            </p>
           </div>
 
           <div className="flex items-center gap-1.5">

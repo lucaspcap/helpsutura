@@ -14,8 +14,10 @@ import {
   UserRound,
 } from 'lucide-react';
 import { ANATOMICAL_SUTURES } from '../data/sutures';
-import type { AnatomicalSutureGuide, PersistableItemType } from '../data/types';
+import type { AnatomicalSutureGuide, BodySegment, PersistableItemType } from '../data/types';
 import { SutureRegionModal } from './SutureRegionModal';
+
+type SegmentFilter = 'todas' | BodySegment | 'favoritas';
 
 interface SuturesModuleProps {
   selectedRegionId: string | null;
@@ -25,6 +27,15 @@ interface SuturesModuleProps {
   getNote: (type: PersistableItemType, id: string) => string;
   saveNote: (type: PersistableItemType, id: string, content: string) => void;
 }
+
+const SEGMENT_FILTERS: { id: SegmentFilter; label: string }[] = [
+  { id: 'todas', label: 'Todas (15)' },
+  { id: 'cabeca-pescoco', label: 'Cabeça & Pescoço' },
+  { id: 'tronco', label: 'Tronco' },
+  { id: 'membro-superior', label: 'MMSS (Braço/Mão)' },
+  { id: 'membro-inferior', label: 'MMII (Perna/Pé)' },
+  { id: 'mucosas', label: 'Mucosas' },
+];
 
 function getRegionIcon(iconKey: AnatomicalSutureGuide['iconKey']) {
   const cls = 'h-5 w-5';
@@ -58,7 +69,7 @@ export function SuturesModule({
   getNote,
   saveNote,
 }: SuturesModuleProps) {
-  const [onlyFavorites, setOnlyFavorites] = useState(false);
+  const [segmentFilter, setSegmentFilter] = useState<SegmentFilter>('todas');
 
   const sutureFavCount = useMemo(
     () => ANATOMICAL_SUTURES.filter((s) => isFavorite('suture', s.id)).length,
@@ -66,9 +77,12 @@ export function SuturesModule({
   );
 
   const visibleRegions = useMemo(() => {
-    if (!onlyFavorites) return ANATOMICAL_SUTURES;
-    return ANATOMICAL_SUTURES.filter((s) => isFavorite('suture', s.id));
-  }, [onlyFavorites, isFavorite]);
+    if (segmentFilter === 'todas') return ANATOMICAL_SUTURES;
+    if (segmentFilter === 'favoritas') {
+      return ANATOMICAL_SUTURES.filter((s) => isFavorite('suture', s.id));
+    }
+    return ANATOMICAL_SUTURES.filter((s) => s.segment === segmentFilter);
+  }, [segmentFilter, isFavorite]);
 
   const activeGuide = useMemo(
     () => ANATOMICAL_SUTURES.find((s) => s.id === selectedRegionId) ?? null,
@@ -78,59 +92,65 @@ export function SuturesModule({
   return (
     <section aria-label="Seletor Anatômico de Suturas">
       {/* Cabeçalho da seção */}
-      <div className="mb-3.5 flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50">
-            Seletor Anatômico de Suturas
-          </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Toque na região para ver fio, calibre, ponto, dias de retirada e alertas.
-          </p>
-        </div>
+      <div className="mb-3">
+        <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50">
+          Seletor Anatômico de Suturas
+        </h2>
+        <p className="text-xs text-slate-500 dark:text-slate-400">
+          Escolha a região específica para ver fio, calibre, ponto, retirada, alertas e fontes.
+        </p>
+      </div>
+
+      {/* Filtros rápidos por segmento corporal */}
+      <div className="mb-4 flex gap-1.5 overflow-x-auto pb-1">
+        {SEGMENT_FILTERS.map((opt) => {
+          const active = segmentFilter === opt.id;
+          return (
+            <button
+              key={opt.id}
+              type="button"
+              onClick={() => setSegmentFilter(opt.id)}
+              className={`shrink-0 rounded-xl border px-3 py-1.5 text-xs font-semibold transition active:scale-95 ${
+                active
+                  ? 'border-cyan-500 bg-cyan-500 text-slate-950 shadow-xs dark:border-cyan-400 dark:bg-cyan-400 dark:text-slate-950'
+                  : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-700'
+              }`}
+            >
+              {opt.label}
+            </button>
+          );
+        })}
 
         {sutureFavCount > 0 && (
-          <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-0.5 text-xs dark:border-slate-800 dark:bg-slate-900">
-            <button
-              type="button"
-              onClick={() => setOnlyFavorites(false)}
-              className={`rounded-lg px-2.5 py-1 font-semibold transition ${
-                !onlyFavorites
-                  ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-800 dark:text-white'
-                  : 'text-slate-500 dark:text-slate-400'
-              }`}
-            >
-              Todas ({ANATOMICAL_SUTURES.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setOnlyFavorites(true)}
-              className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 font-semibold transition ${
-                onlyFavorites
-                  ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300'
-                  : 'text-slate-500 dark:text-slate-400'
-              }`}
-            >
-              <Star className="h-3 w-3 fill-current" />
-              Favoritas ({sutureFavCount})
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setSegmentFilter('favoritas')}
+            className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-semibold transition active:scale-95 ${
+              segmentFilter === 'favoritas'
+                ? 'border-amber-500 bg-amber-500 text-slate-950 shadow-xs'
+                : 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300'
+            }`}
+          >
+            <Star className="h-3 w-3 fill-current" />
+            Favoritas ({sutureFavCount})
+          </button>
         )}
       </div>
 
       {/* Grid responsivo de cards anatômicos */}
       {visibleRegions.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
-          Nenhuma região anatômica favoritada ainda.
+          Nenhuma região anatômica encontrada neste filtro.
           <button
             type="button"
-            onClick={() => setOnlyFavorites(false)}
-            className="mt-2 block mx-auto text-xs font-semibold text-cyan-600 hover:underline dark:text-cyan-400"
+            onClick={() => setSegmentFilter('todas')}
+            className="mx-auto mt-2 block text-xs font-semibold text-cyan-600 hover:underline dark:text-cyan-400"
           >
             Mostrar todas as regiões
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 sm:gap-3">
           {visibleRegions.map((item) => {
             const fav = isFavorite('suture', item.id);
             const hasNote = getNote('suture', item.id).trim().length > 0;
@@ -144,8 +164,8 @@ export function SuturesModule({
                 className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-3.5 text-left shadow-xs transition hover:border-cyan-500/60 hover:shadow-md active:scale-[0.98] dark:border-slate-800 dark:bg-slate-900 dark:hover:border-cyan-400/50"
               >
                 <div>
-                  <div className="mb-2.5 flex items-start justify-between gap-2">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-500/12 text-cyan-600 transition group-hover:bg-cyan-500/20 dark:bg-cyan-500/15 dark:text-cyan-400">
+                  <div className="mb-2 flex items-start justify-between gap-2">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-500/12 text-cyan-600 transition group-hover:bg-cyan-500/20 dark:bg-cyan-500/15 dark:text-cyan-400">
                       {getRegionIcon(item.iconKey)}
                     </div>
 
@@ -173,7 +193,11 @@ export function SuturesModule({
                     {item.region}
                   </h3>
 
-                  <p className="mt-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                  <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
+                    {item.subRegions}
+                  </p>
+
+                  <p className="mt-2 inline-block rounded-md bg-emerald-500/12 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
                     {item.badgeSummary}
                   </p>
                 </div>
@@ -182,7 +206,7 @@ export function SuturesModule({
                   <span className="truncate text-[10px] font-medium text-slate-500 dark:text-slate-400">
                     {item.stitches[0]?.name.replace('Ponto ', '')}
                   </span>
-                  <div className="flex items-center gap-1 shrink-0">
+                  <div className="flex shrink-0 items-center gap-1">
                     {hasCriticalAlert && (
                       <span
                         title="Contém alerta clínico crítico"

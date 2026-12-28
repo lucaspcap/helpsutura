@@ -1,83 +1,231 @@
 import type { AnatomicalSutureGuide } from './types';
 
 export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
+  /* ===================== CABEÇA & PESCOÇO ===================== */
   {
-    id: 'face',
-    region: 'Face',
-    shortLabel: 'Face',
-    badgeSummary: 'Nylon 5-0 / 6-0 · 3–5d',
+    id: 'face-geral',
+    region: 'Face (Testa, Bochecha e Mento)',
+    shortLabel: 'Face Geral',
+    segment: 'cabeca-pescoco',
+    subRegions: 'Região frontal · Malar/jugal · Mento · Dorso nasal',
+    badgeSummary: 'Nylon 5-0 / 6-0 · 5d',
     iconKey: 'face',
     recommendedThread: 'Nylon (Mononylon)',
-    gauge: '5-0 ou 6-0',
-    deepLayer: 'Subdérmico / muscular (se tensão ou profundidade): Monocryl ou Vicryl 5-0 (nó invertido).',
-    removalDays: '3 a 5 dias',
-    removalDetails: 'Pálpebras: 3–4 dias · Restante da face: 5 dias (retirada precoce evita cicatriz em "trilho de trem").',
+    gauge: '5-0 (mento/testa) ou 6-0 (bochecha/nariz)',
+    deepLayer: 'Subdérmico invertido (se tensão ou profundidade): Monocryl ou Vicryl 5-0.',
+    removalDays: '5 dias',
+    removalDetails: 'Retirar em 5 dias para evitar marcas permanentes de "trilho de trem".',
     stitches: [
       {
         name: 'Ponto Simples Interrompido',
         tag: 'Principal',
-        whenToUse: 'Padrão-ouro para lacerações lineares; permite ajuste fino de altura e leve eversão das bordas.',
+        whenToUse: 'Padrão-ouro para lacerações faciais; permite alinhamento milimétrico e discreta eversão.',
       },
       {
         name: 'Intradérmico Contínuo',
         tag: 'Estético',
-        whenToUse: 'Incisões limpas, lineares e sem tensão (usar Monocryl 5-0 absorvível ou Nylon 5-0 removível).',
+        whenToUse: 'Incisões lineares limpas e sem tensão (Monocryl 5-0 absorvível ou Nylon 5-0 removível).',
       },
       {
         name: 'Subdérmico Invertido (2º plano)',
         tag: 'Tensão / Hemostasia',
-        whenToUse: 'Feridas profundas ou sobre músculos mímicos para zerar a tensão na pele superficial.',
+        whenToUse: 'Feridas profundas sobre o mento ou músculos mímicos para zerar a tensão cutânea.',
       },
     ],
     alerts: [
       {
         level: 'critical',
-        title: 'Avaliar Nervo Facial (VII) e Ducto Parotídeo',
+        title: 'Testar Nervo Facial (VII) e Ducto Parotídeo (Stensen)',
         description:
-          'Antes de anestesiar, teste mímica facial (testa, olhos, sorriso). Em ferimentos na linha trago–asa nasal/comissura, descartar lesão do ducto de Stensen.',
+          'Antes de anestesiar, teste mímica facial (elevar testa, fechar olhos, sorrir). Em feridas na linha trago–asa nasal/comissura labial, descartar secreção salivar ou lesão do ducto de Stensen.',
       },
       {
         level: 'warning',
-        title: 'Borda do Vermelhão Labial e Sobrancelha',
+        title: 'Ponta e Asa Nasal',
         description:
-          'Alinhe primeiro a transição cutaneomucosa do lábio com ponto-guia (desalinhamento > 1 mm é perceptível). NUNCA raspe sobrancelhas — podem não crescer ou perder o alinhamento.',
-      },
-      {
-        level: 'warning',
-        title: 'Pálpebra e Canto Medial',
-        description:
-          'Lesões na margem tarsal, ptose associada ou canto medial (suspeita de lesão do canalículo lacrimal) exigem avaliação oftalmológica.',
+          'Evite vasoconstritor em ponta/asa nasal se houver dúvida de perfusão. Se houver exposição de cartilagem alar, evitar pontos transfixando a cartilagem sem necessidade.',
       },
     ],
-    quickPearl: 'Use agulha cortante reversa (plástica), dê pontos próximos às bordas (2–3 mm) e evite apertar demais os nós.',
+    quickPearl: 'Use agulha cortante reversa (plástica), entre a 2–3 mm da borda e evite apertar demais o nó.',
     references: [
       {
         source: 'UpToDate — Skin laceration repair with sutures',
-        detail: 'Calibre 5-0/6-0 em face, retirada em 3–5 dias e alinhamento do vermelhão labial.',
+        detail: 'Calibres 5-0/6-0 em face e retirada em 5 dias.',
         year: '2024',
       },
       {
         source: "Tintinalli's Emergency Medicine (9ª ed.)",
-        detail: 'Cap. 41: Lacerations of the Face and Scalp — avaliação de VII par, ducto de Stensen e pálpebras.',
+        detail: 'Cap. 41: Lacerations of the Face — nervo facial e ducto parotídeo.',
         year: '2020',
       },
     ],
-    keywords: [
-      'face', 'rosto', 'testa', 'sobrancelha', 'labio', 'lábio', 'queixo', 'mento',
-      'palpebra', 'pálpebra', 'nariz', 'nylon', '5-0', '6-0', 'intradermico', 'simples', 'estetico',
+    keywords: ['face', 'rosto', 'testa', 'frontal', 'bochecha', 'malar', 'jugal', 'mento', 'queixo', 'nariz', 'nylon', '5-0', '6-0', 'intradermico'],
+  },
+  {
+    id: 'palpebra-sobrancelha',
+    region: 'Pálpebra & Sobrancelha',
+    shortLabel: 'Pálpebra / Sobrancelha',
+    segment: 'cabeca-pescoco',
+    subRegions: 'Supercílio · Pálpebra superior/inferior · Região periorbital',
+    badgeSummary: 'Nylon 6-0 · 3–5d',
+    iconKey: 'face',
+    recommendedThread: 'Nylon (Mononylon)',
+    gauge: '6-0 (pálpebra) · 5-0 ou 6-0 (sobrancelha)',
+    deepLayer: 'Na sobrancelha profunda: Vicryl/Monocryl 5-0. Na pálpebra superficial: apenas pele (nunca suturar septo orbital!).',
+    removalDays: '3 a 5 dias',
+    removalDetails: 'Pálpebra: 3 a 4 dias · Sobrancelha: 5 dias.',
+    stitches: [
+      {
+        name: 'Ponto Simples Interrompido',
+        tag: 'Principal',
+        whenToUse: 'Alinhamento exato das bordas palpebrais superficiais e da linha superior/inferior da sobrancelha.',
+      },
     ],
+    alerts: [
+      {
+        level: 'critical',
+        title: 'NUNCA Raspar a Sobrancelha',
+        description:
+          'Os pelos da sobrancelha podem não crescer novamente e servem de referência anatômica essencial para alinhar a borda sem degrau estético.',
+      },
+      {
+        level: 'critical',
+        title: 'Critérios de Encaminhamento Oftalmológico Imediato',
+        description:
+          'NÃO suturar no PS se houver: lesão da margem ciliar/tarsal, canto medial (risco de lesão do canalículo lacrimal), ptose (lesão do elevador da pálpebra), exposição de gordura orbital ou suspeita de trauma ocular aberto.',
+      },
+    ],
+    quickPearl: 'Alinhe primeiro a margem superior e inferior da sobrancelha com dois pontos-guia antes de fechar o restante.',
+    references: [
+      {
+        source: "Tintinalli's Emergency Medicine (9ª ed.)",
+        detail: 'Cap. 41: Eyelid and Eyebrow Lacerations — critérios de encaminhamento oftalmológico.',
+        year: '2020',
+      },
+      {
+        source: 'UpToDate — Eyelid lacerations',
+        detail: 'Nylon 6-0 em pele palpebral superficial (retirada 3–4d) e contraindicações no PS.',
+        year: '2024',
+      },
+    ],
+    keywords: ['palpebra', 'pálpebra', 'sobrancelha', 'supercilio', 'olho', 'periorbital', 'canaliculo', 'nylon', '6-0'],
+  },
+  {
+    id: 'labio-vermelhao',
+    region: 'Lábio & Borda do Vermelhão',
+    shortLabel: 'Lábio / Vermelhão',
+    segment: 'cabeca-pescoco',
+    subRegions: 'Lábio superior/inferior · Transição cutaneomucosa · Transfixante',
+    badgeSummary: 'Nylon 5-0 / 6-0 · 5d',
+    iconKey: 'face',
+    recommendedThread: 'Nylon (pele) + Vicryl (músculo/mucosa)',
+    gauge: 'Pele: Nylon 5-0 ou 6-0 · Músculo/Mucosa: Vicryl 4-0 ou 5-0',
+    deepLayer: 'Se lesão do músculo orbicular da boca: aproximar com Vicryl 4-0 antes da pele para evitar depressão/deiscência.',
+    removalDays: '5 dias (pele)',
+    removalDetails: 'Pele externa: 5 dias · Mucosa intraoral (Vicryl): absorvível, sem retirada.',
+    stitches: [
+      {
+        name: 'Ponto-Guia na Linha do Vermelhão',
+        tag: 'Principal',
+        whenToUse: 'SEMPRE o primeiro ponto quando a laceração cruza a borda cutaneomucosa — desalinhamento > 1 mm fica visível à distância.',
+      },
+      {
+        name: 'Fechamento em 3 Planos (Transfixante)',
+        tag: 'Tensão / Hemostasia',
+        whenToUse: 'Ordem obrigatória: 1) mucosa oral (Vicryl 4-0/5-0), 2) músculo orbicular (Vicryl 4-0), irrigação copiosa e 3) pele externa (Nylon 5-0/6-0).',
+      },
+    ],
+    alerts: [
+      {
+        level: 'critical',
+        title: 'Bloqueio Regional Antes de Infiltrar',
+        description:
+          'Infiltração direta distorce a linha do vermelhão! Prefira bloqueio do nervo infraorbital (lábio superior) ou mentoniano (lábio inferior), ou marque a borda com caneta antes de anestesiar.',
+      },
+      {
+        level: 'warning',
+        title: 'Ferimento Transfixante (Through-and-Through)',
+        description:
+          'Comunicação com cavidade oral aumenta risco de infecção — irrigação vigorosa e considerar Amoxicilina-Clavulanato 875/125 mg 12/12h por 5 dias.',
+      },
+    ],
+    quickPearl: 'Se a laceração for apenas no vermelhão seco/úmido (sem pegar pele), Vicryl 5-0 ou Vicryl Rapide 5-0 evita desconforto na retirada.',
+    references: [
+      {
+        source: 'UpToDate — Assessment and management of lip lacerations',
+        detail: 'Alinhamento prioritário do vermelhão, bloqueio infraorbital/mentoniano e fechamento em 3 planos.',
+        year: '2024',
+      },
+      {
+        source: "Tintinalli's Emergency Medicine (9ª ed.)",
+        detail: 'Cap. 42: Lacerations of the Oral Cavity and Lip.',
+        year: '2020',
+      },
+    ],
+    keywords: ['labio', 'lábio', 'vermelhao', 'vermelhão', 'boca', 'orbicular', 'transfixante', 'nylon', 'vicryl', '5-0', '6-0'],
+  },
+  {
+    id: 'orelha',
+    region: 'Orelha (Pavilhão Auricular)',
+    shortLabel: 'Orelha',
+    segment: 'cabeca-pescoco',
+    subRegions: 'Hélice · Anti-hélice · Lóbulo · Cartilagem auricular',
+    badgeSummary: 'Nylon 5-0 / 6-0 · 5d',
+    iconKey: 'face',
+    recommendedThread: 'Nylon (Mononylon)',
+    gauge: '5-0 ou 6-0 (pele) · Vicryl 5-0 (pericôndrio se necessário)',
+    deepLayer: 'Aproximar pele cobrindo 100% da cartilagem exposta (cartilagem descoberta evolui para condrite/necrose).',
+    removalDays: '5 dias',
+    removalDetails: 'Retirar em 5 dias e reavaliar precocemente em 24–48h para descartar hematoma auricular.',
+    stitches: [
+      {
+        name: 'Ponto Simples Interrompido (Pele/Pericôndrio)',
+        tag: 'Principal',
+        whenToUse: 'Aproximar apenas pele e pericôndrio; evitar atravessar a cartilagem com pontos desnecessários.',
+      },
+    ],
+    alerts: [
+      {
+        level: 'critical',
+        title: 'Risco de Hematoma Auricular ("Orelha em Couve-Flor")',
+        description:
+          'Sangue entre pericôndrio e cartilagem causa necrose cartilaginosa. Sempre faça curativo compressivo moldado (gaze úmida nos sulcos + faixa) e reavalie em 24h.',
+      },
+      {
+        level: 'warning',
+        title: 'Evitar Vasoconstritor & Cobrir Cartilagem',
+        description:
+          'Evite adrenalina na orelha (perfusão terminal). Se houver exposição de cartilagem contaminada, avaliar ATB com cobertura para Pseudomonas/Staphylococcus (ex: Ciprofloxacino ou Amoxicilina-Clavulanato conforme protocolo).',
+      },
+    ],
+    quickPearl: 'Bloqueio em anel ao redor da base da orelha (lidocaína s/ vaso) anestesia todo o pavilhão sem distorcer as bordas.',
+    references: [
+      {
+        source: 'UpToDate — Assessment and management of auricular hematoma and lacerations',
+        detail: 'Cobertura total da cartilagem, curativo compressivo moldado e reavaliação em 24h.',
+        year: '2024',
+      },
+      {
+        source: "Roberts and Hedges' Clinical Procedures in Emergency Medicine (7ª ed.)",
+        detail: 'Reparo de pavilhão auricular e bloqueio de campo auricular.',
+        year: '2019',
+      },
+    ],
+    keywords: ['orelha', 'pavilhao', 'auricular', 'lobulo', 'lóbulo', 'cartilagem', 'hematoma', 'nylon', '5-0', '6-0'],
   },
   {
     id: 'couro-cabeludo',
     region: 'Couro Cabeludo',
     shortLabel: 'Couro Cabeludo',
+    segment: 'cabeca-pescoco',
+    subRegions: 'Região parietal · Occipital · Temporal · Gálea aponeurótica',
     badgeSummary: 'Nylon 3-0 / 4-0 · 7–10d',
     iconKey: 'scalp',
     recommendedThread: 'Nylon (Mononylon)',
     gauge: '3-0 ou 4-0',
     deepLayer: 'Laceração de gálea aponeurótica > 1 cm ou sangramento persistente: Vicryl 3-0.',
     removalDays: '7 a 10 dias',
-    removalDetails: 'Deixe as pontas do fio ligeiramente mais longas (ou use fio azul/preto contrastante) para facilitar a retirada entre os cabelos.',
+    removalDetails: 'Deixe as pontas do fio ligeiramente mais longas (fio azul/preto) para localizar facilmente entre os cabelos.',
     stitches: [
       {
         name: 'Ponto Simples Interrompido',
@@ -100,7 +248,7 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
         level: 'critical',
         title: 'Alto Risco de Sangramento Volumoso',
         description:
-          'Couro cabeludo sangra intensamente e pode levar à hipovolemia (especialmente em crianças/idosos). Comprima de imediato e prefira lidocaína COM vasoconstritor se sem contraindicação.',
+          'Couro cabeludo sangra intensamente e pode causar choque hipovolêmico (especialmente em crianças/idosos). Comprima de imediato e prefira lidocaína COM vasoconstritor se sem contraindicação.',
       },
       {
         level: 'critical',
@@ -112,7 +260,7 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
         level: 'warning',
         title: 'Evitar Tricotomia Extensa',
         description:
-          'Não raspe grandes áreas (aumenta infecção e desconforto). Afaste o cabelo com clorexidina/gel estéril ou apare apenas os fios que invadem a ferida.',
+          'Não raspe grandes áreas. Afaste o cabelo com clorexidina/gel estéril ou apare apenas os fios que invadem a ferida.',
       },
     ],
     quickPearl: 'Grampos cirúrgicos (stapler) são excelente alternativa rápida em feridas lineares limpas sem lesão de gálea.',
@@ -128,22 +276,21 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
         year: '2024',
       },
     ],
-    keywords: [
-      'couro cabeludo', 'cabeca', 'cabeça', 'cranio', 'crânio', 'galea', 'gálea',
-      'nylon', '3-0', '4-0', 'donatti', 'chuleio', 'sangramento', 'grampo',
-    ],
+    keywords: ['couro cabeludo', 'cabeca', 'cabeça', 'cranio', 'crânio', 'galea', 'gálea', 'nylon', '3-0', '4-0', 'donatti', 'chuleio', 'grampo'],
   },
   {
     id: 'pescoco',
-    region: 'Pescoço',
-    shortLabel: 'Pescoço',
+    region: 'Pescoço (Anterior e Nuca)',
+    shortLabel: 'Pescoço / Nuca',
+    segment: 'cabeca-pescoco',
+    subRegions: 'Cervical anterior/lateral · Região posterior (nuca)',
     badgeSummary: 'Nylon 4-0 / 5-0 · 5–7d',
     iconKey: 'neck',
     recommendedThread: 'Nylon (Mononylon)',
-    gauge: '4-0 ou 5-0',
+    gauge: '4-0 (nuca) ou 5-0 (anterior)',
     deepLayer: 'Subcutâneo superficial: Monocryl ou Vicryl 4-0 (somente se ferida superficial ao platisma).',
     removalDays: '5 a 7 dias',
-    removalDetails: '5 dias em região cervical anterior de baixa tensão; até 7 dias em região posterior/nuca.',
+    removalDetails: '5 dias na região cervical anterior; até 7 dias na nuca.',
     stitches: [
       {
         name: 'Ponto Simples Interrompido',
@@ -153,7 +300,7 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
       {
         name: 'Intradérmico Contínuo',
         tag: 'Estético',
-        whenToUse: 'Somente em incisões limpas, superficiais e alinhadas às pregas cervicais transversais (linhas de Langer).',
+        whenToUse: 'Somente em incisões limpas, superficiais e alinhadas às pregas cervicais transversais.',
       },
     ],
     alerts: [
@@ -170,164 +317,252 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
           'Hematoma em expansão, sangramento pulsátil, sopro/frêmito, enfisema subcutâneo, rouquidão, estridor ou disfagia: centro cirúrgico imediato.',
       },
     ],
-    quickPearl: 'Sempre documente no prontuário a integridade do platisma e ausência de enfisema subcutâneo ou hematoma expansivo.',
+    quickPearl: 'Documente sempre no prontuário a integridade do platisma e ausência de enfisema subcutâneo.',
     references: [
       {
         source: 'ATLS — Advanced Trauma Life Support (10ª ed., ACS)',
-        detail: 'Trauma cervical penetrante: violação do platisma e sinais duros de lesão aerodigestiva/vascular.',
+        detail: 'Trauma cervical penetrante: violação do platisma e sinais duros.',
         year: '2018',
       },
       {
         source: 'UpToDate — Penetrating neck injuries & Skin laceration repair',
-        detail: 'Critérios de segurança para sutura cervical superficial (Nylon 4-0/5-0, retirada em 5–7 dias).',
+        detail: 'Nylon 4-0/5-0 em feridas cervicais superficiais, retirada em 5–7 dias.',
         year: '2024',
       },
     ],
-    keywords: [
-      'pescoco', 'pescoço', 'cervical', 'nuca', 'platisma', 'nylon', '4-0', '5-0', 'simples', 'intradermico',
-    ],
+    keywords: ['pescoco', 'pescoço', 'cervical', 'nuca', 'platisma', 'nylon', '4-0', '5-0', 'simples', 'intradermico'],
   },
+
+  /* ===================== TRONCO ===================== */
   {
-    id: 'tronco-dorso',
-    region: 'Tronco / Dorso',
-    shortLabel: 'Tronco / Dorso',
-    badgeSummary: 'Nylon 3-0 / 4-0 · 10–14d',
+    id: 'torax-abdome',
+    region: 'Tórax Anterior & Abdome',
+    shortLabel: 'Tórax / Abdome',
+    segment: 'tronco',
+    subRegions: 'Parede torácica anterior · Parede abdominal · Flancos',
+    badgeSummary: 'Nylon 4-0 · 7–10d',
     iconKey: 'trunk',
     recommendedThread: 'Nylon (Mononylon)',
-    gauge: '3-0 (dorso) ou 4-0 (tórax/abdome)',
-    deepLayer: 'Subcutâneo / fáscia superficial: Vicryl 3-0 ou 2-0 para eliminar espaço morto e reduzir tensão.',
-    removalDays: '10 a 14 dias',
-    removalDetails: 'Tórax anterior/abdome: 10 dias · Dorso (pele espessa e alta tensão): 12 a 14 dias.',
+    gauge: '4-0 (3-0 se tensão importante)',
+    deepLayer: 'Subcutâneo espesso: Vicryl 3-0 para eliminar espaço morto.',
+    removalDays: '7 a 10 dias',
+    removalDetails: 'Retirada usual em 7–10 dias (10 dias se houver tensão sobre rebordo costal ou abdome).',
     stitches: [
-      {
-        name: 'Donatti (Vertical)',
-        tag: 'Tensão / Hemostasia',
-        whenToUse: 'Primeira escolha no dorso e regiões de alta tensão; aproxima plano profundo e everte a pele espessa.',
-      },
       {
         name: 'Ponto Simples Interrompido',
         tag: 'Principal',
-        whenToUse: 'Lacerações superficiais em abdome e tórax anterior sem tensão significativa.',
+        whenToUse: 'Lacerações superficiais lineares de parede torácica anterior e abdome.',
       },
       {
-        name: 'Ponto em U (Horizontal)',
-        tag: 'Alternativa',
-        whenToUse: 'Distribui melhor a tensão em bordas com retração moderada ou pele mais friável.',
+        name: 'Donatti (Vertical)',
+        tag: 'Tensão / Hemostasia',
+        whenToUse: 'Quando há retração moderada das bordas ou pele mais espessa.',
       },
     ],
     alerts: [
       {
         level: 'critical',
-        title: 'Ferimentos Penetrantes em Tórax ou Abdome',
+        title: 'Descartar Penetração Cavitária',
         description:
-          'Nunca feche a pele antes de descartar violação da cavidade pleural (pneumotórax/hemotórax) ou peritoneal (lesão de víscera oca/maciça).',
-      },
-      {
-        level: 'warning',
-        title: 'Alta Taxa de Deiscência no Dorso',
-        description:
-          'Movimentos de flexão do tronco geram tensão constante. Feche em 2 planos quando > 1 cm de profundidade e mantenha pontos por 14 dias.',
+          'Em ferimentos por arma branca ou perfurantes, NUNCA fechar a pele antes de descartar violação pleural (pneumotórax/hemotórax) ou peritoneal (lesão visceral).',
       },
     ],
-    quickPearl: 'No dorso, o ponto Donatti evita inversão das bordas espessas — sempre faça o nó apoiado lateralmente à linha da ferida.',
+    quickPearl: 'Avalie a profundidade sob boa iluminação; se atingir fáscia muscular ou houver dúvida de penetração, acione a Cirurgia Geral.',
     references: [
       {
         source: 'Sabiston Textbook of Surgery (21ª ed.)',
-        detail: 'Princípios de fechamento cutâneo em planos e manejo de tensão no dorso e tronco.',
+        detail: 'Fechamento cutâneo em planos no tronco anterior e avaliação de trauma penetrante.',
         year: '2021',
       },
       {
         source: 'UpToDate — Skin laceration repair with sutures',
-        detail: 'Nylon 3-0/4-0 em tronco/dorso e tempo de retirada de 10–14 dias.',
+        detail: 'Nylon 4-0 em tronco anterior e retirada em 7–10 dias.',
         year: '2024',
       },
     ],
-    keywords: [
-      'tronco', 'dorso', 'costas', 'torax', 'tórax', 'abdome', 'abdomen', 'barriga',
-      'nylon', '3-0', '4-0', 'donatti', 'em u', 'horizontal',
-    ],
+    keywords: ['torax', 'tórax', 'peito', 'abdome', 'abdomen', 'barriga', 'flanco', 'tronco', 'nylon', '4-0'],
   },
   {
-    id: 'braco-antebraco',
-    region: 'Braço / Antebraço',
-    shortLabel: 'Braço / Antebraço',
-    badgeSummary: 'Nylon 4-0 · 7–10d',
+    id: 'dorso',
+    region: 'Dorso (Costas)',
+    shortLabel: 'Dorso / Costas',
+    segment: 'tronco',
+    subRegions: 'Região escapular · Dorso torácico · Região lombar',
+    badgeSummary: 'Nylon 3-0 · 12–14d',
+    iconKey: 'trunk',
+    recommendedThread: 'Nylon (Mononylon)',
+    gauge: '3-0 (pele espessa e alta tensão)',
+    deepLayer: 'Subcutâneo / fáscia superficial: Vicryl 2-0 ou 3-0 para dividir a tensão.',
+    removalDays: '12 a 14 dias',
+    removalDetails: 'Manter 14 dias completos sempre que possível — alta taxa de deiscência se retirado cedo.',
+    stitches: [
+      {
+        name: 'Donatti (Vertical)',
+        tag: 'Principal',
+        whenToUse: 'Primeira escolha no dorso: aproxima o plano profundo e everte a derme espessa.',
+      },
+      {
+        name: 'Ponto em U (Horizontal)',
+        tag: 'Alternativa',
+        whenToUse: 'Útil para distribuir tensão em lacerações largas com retração das bordas.',
+      },
+    ],
+    alerts: [
+      {
+        level: 'warning',
+        title: 'Alta Taxa de Deiscência',
+        description:
+          'A flexão do tronco gera tensão constante no dorso. Sempre feche em 2 planos (subcutâneo + pele) se profundidade > 1 cm e oriente evitar esforços físicos por 2 semanas.',
+      },
+    ],
+    quickPearl: 'No dorso, apoie o nó do Donatti lateralmente à linha da ferida e não poupe no calibre (Nylon 3-0).',
+    references: [
+      {
+        source: 'Sabiston Textbook of Surgery (21ª ed.)',
+        detail: 'Manejo de alta tensão cutânea no dorso e fechamento em dois planos.',
+        year: '2021',
+      },
+      {
+        source: 'UpToDate — Skin laceration repair with sutures',
+        detail: 'Nylon 3-0 no dorso e prazo estendido de 12–14 dias.',
+        year: '2024',
+      },
+    ],
+    keywords: ['dorso', 'costas', 'lombar', 'escapula', 'escápula', 'tronco', 'nylon', '3-0', 'donatti', 'em u'],
+  },
+
+  /* ===================== MEMBROS SUPERIORES ===================== */
+  {
+    id: 'braco-antebraco-cotovelo',
+    region: 'Braço, Antebraço & Cotovelo',
+    shortLabel: 'Braço / Cotovelo',
+    segment: 'membro-superior',
+    subRegions: 'Ombro/braço · Antebraço · Cotovelo (olécrano) · Punho',
+    badgeSummary: 'Nylon 4-0 · 7–14d',
     iconKey: 'arm',
     recommendedThread: 'Nylon (Mononylon)',
-    gauge: '4-0 (3-0 em cotovelo · 5-0 pele senil)',
-    deepLayer: 'Subcutâneo profundo (se tensão): Vicryl 4-0 ou 3-0. Nunca suturar tendão no PS sem preparo adequado.',
-    removalDays: '7 a 10 dias',
-    removalDetails: 'Braço/antebraço: 7–10 dias · Sobre cotovelo/articulação: 10–14 dias.',
+    gauge: '4-0 (3-0 no cotovelo · 5-0 em pele senil)',
+    deepLayer: 'Subcutâneo profundo se tensão: Vicryl 4-0 ou 3-0.',
+    removalDays: '7 a 10 dias (Cotovelo: 10–14d)',
+    removalDetails: 'Braço e antebraço: 7–10 dias · Sobre cotovelo/articulação: 10–14 dias.',
     stitches: [
       {
         name: 'Ponto Simples Interrompido',
         tag: 'Principal',
-        whenToUse: 'Escolha padrão para lacerações lineares de antebraço e braço com baixa a moderada tensão.',
+        whenToUse: 'Escolha padrão para lacerações lineares de braço e antebraço.',
       },
       {
         name: 'Donatti (Vertical)',
         tag: 'Tensão / Hemostasia',
-        whenToUse: 'Indicado sobre face extensora do cotovelo ou áreas submetidas à tração frequente.',
+        whenToUse: 'Indicado sobre a face extensora do cotovelo/olécrano.',
       },
       {
-        name: 'Ponto em U (Horizontal) / Fita Adesiva',
+        name: 'Fita Adesiva (Steri-Strip) / Ponto em U',
         tag: 'Alternativa',
-        whenToUse: 'Em pele senil atrófica (skin tears) onde o ponto simples rasga facilmente — preferir Steri-Strip quando viável.',
+        whenToUse: 'Em pele senil atrófica (skin tears) onde o ponto simples rasga a derme.',
       },
     ],
     alerts: [
       {
         level: 'critical',
-        title: 'Exame Neurovascular Antes da Anestesia',
+        title: 'Exame Neurovascular Obrigatório Antes da Anestesia',
         description:
-          'Teste pulsos radial/ulnar e nervos mediano, ulnar e radial (sensibilidade e motricidade) antes do bloqueio. Em punho volar, alto risco de lesão tendínea e nervosa.',
+          'Teste pulsos radial/ulnar e nervos mediano, ulnar e radial (motor e sensitivo). Em punho volar, altíssimo risco de lesão de tendões flexores e nervo mediano/ulnar.',
       },
       {
         level: 'warning',
         title: 'Pele Senil / Corticoterapia Crônica',
         description:
-          'Evite tensão nos pontos. Use tiras adesivas (Steri-Strip) como base para passar o ponto sobre a fita ou opte por fechamento sem sutura.',
+          'Evite tensão nos pontos. Use Steri-Strip como reforço lateral ou opte por aproximação sem sutura.',
       },
     ],
-    quickPearl: 'Em lacerações sobre articulação do cotovelo, avalie tala gessada/imobilização temporária em extensão parcial por 5–7 dias para evitar deiscência.',
+    quickPearl: 'Em feridas sobre o olécrano/cotovelo, imobilização temporária em extensão parcial por 5–7 dias evita deiscência.',
     references: [
       {
         source: "Tintinalli's Emergency Medicine (9ª ed.)",
-        detail: 'Cap. 44: Arm, Hand, Fingertip, and Nail Lacerations — exame neurovascular e manejo de skin tears.',
+        detail: 'Cap. 44: Arm and Forearm Lacerations — exame neurovascular e skin tears.',
         year: '2020',
       },
       {
         source: 'UpToDate — Skin laceration repair with sutures',
-        detail: 'Calibres 4-0 em membros superiores e prazo de 7–10 dias (10–14d em articulações).',
+        detail: 'Nylon 4-0 em MMSS (7–10d) e 10–14d sobre articulações.',
         year: '2024',
       },
     ],
-    keywords: [
-      'braco', 'braço', 'antebraco', 'antebraço', 'cotovelo', 'punho', 'membro superior',
-      'skin tear', 'nylon', '4-0', '3-0', 'donatti', 'simples',
-    ],
+    keywords: ['braco', 'braço', 'ombro', 'antebraco', 'antebraço', 'cotovelo', 'olecrano', 'punho', 'skin tear', 'nylon', '4-0', '3-0', 'donatti'],
   },
   {
-    id: 'mao-dedos',
-    region: 'Mão / Dedos',
-    shortLabel: 'Mão / Dedos',
-    badgeSummary: 'Nylon 4-0 / 5-0 · 10–14d',
+    id: 'mao-dorso-palma',
+    region: 'Mão (Dorso & Palma)',
+    shortLabel: 'Mão (Dorso/Palma)',
+    segment: 'membro-superior',
+    subRegions: 'Dorso da mão · Região palmar · Eminência tenar/hipotenar',
+    badgeSummary: 'Nylon 4-0 · 10–14d',
     iconKey: 'hand',
     recommendedThread: 'Nylon (Mononylon)',
-    gauge: '4-0 (palma/dorso) ou 5-0 (dedos)',
-    deepLayer: 'Evitar pontos absorvíveis profundos em dedos (risco de aderência tendínea e reação de corpo estranho).',
+    gauge: '4-0 (dorso fino: 4-0 ou 5-0 · palma espessa: 4-0)',
+    deepLayer: 'Evitar fios absorvíveis profundos na mão (risco de aderência tendínea).',
     removalDays: '10 a 14 dias',
-    removalDetails: 'Dorso da mão: 10 dias · Palma e articulações interfalângicas: 12 a 14 dias.',
+    removalDetails: 'Dorso da mão: 10 dias · Palma da mão: 12 a 14 dias.',
     stitches: [
       {
         name: 'Ponto Simples Interrompido',
         tag: 'Principal',
-        whenToUse: 'Padrão na mão e dedos — menor isquemia local e controle preciso da borda cutânea.',
+        whenToUse: 'Padrão no dorso da mão (tendões extensores muito superficiais — passar agulha rente à derme!).',
       },
       {
         name: 'Donatti (Vertical)',
         tag: 'Tensão / Hemostasia',
-        whenToUse: 'Útil na palma hiperqueratótica para evitar inversão das bordas grossas.',
+        whenToUse: 'Excelente na palma hiperqueratótica para evitar inversão das bordas espessas.',
+      },
+    ],
+    alerts: [
+      {
+        level: 'critical',
+        title: 'Testar Tendões e Nervos ANTES de Anestesiar',
+        description:
+          'No dorso da mão, os tendões extensores ficam imediatamente sob a pele. Na palma, testar flexores (FDS/FDP) e sensibilidade distal dos dedos.',
+      },
+      {
+        level: 'critical',
+        title: 'Mordedura Humana ("Fight Bite" em MCF)',
+        description:
+          'Ferimento sobre articulação metacarpofalângica após soco em boca: NÃO suturar! Alto risco de artrite séptica — lavar exaustivamente, RX e iniciar Amoxicilina-Clavulanato.',
+      },
+    ],
+    quickPearl: 'Explore a ferida com o dedo na mesma posição em que ocorreu o trauma — lesões tendíneas parciais se deslocam ao estender a mão.',
+    references: [
+      {
+        source: "Tintinalli's Emergency Medicine (9ª ed.)",
+        detail: 'Cap. 44: Hand Lacerations — exploração tendínea na posição do trauma e fight bite.',
+        year: '2020',
+      },
+      {
+        source: 'UpToDate — Skin laceration repair with sutures',
+        detail: 'Nylon 4-0 na mão e retirada em 10–14 dias.',
+        year: '2024',
+      },
+    ],
+    keywords: ['mao', 'mão', 'palma', 'dorso da mao', 'tenar', 'fight bite', 'tendao', 'tendão', 'nylon', '4-0', 'donatti'],
+  },
+  {
+    id: 'dedos-polpa-unha',
+    region: 'Dedos, Polpa Digital & Unha',
+    shortLabel: 'Dedos / Unha',
+    segment: 'membro-superior',
+    subRegions: 'Falanges · Polpa digital · Articulações IF · Leito ungueal',
+    badgeSummary: 'Nylon 5-0 · 10–14d',
+    iconKey: 'hand',
+    recommendedThread: 'Nylon 5-0 (pele) · Vicryl/Categute 6-0 (leito ungueal)',
+    gauge: '5-0 (pele dos dedos) · 6-0 absorvível (leito ungueal)',
+    deepLayer: 'NUNCA usar pontos profundos em dedos (risco de lesão de feixe vasculonervoso ou aderência tendínea).',
+    removalDays: '10 a 14 dias',
+    removalDetails: '10 dias em falange sem tensão; 12–14 dias sobre articulações interfalângicas.',
+    stitches: [
+      {
+        name: 'Ponto Simples Interrompido',
+        tag: 'Principal',
+        whenToUse: 'Menor risco de estrangulamento da microcirculação digital.',
       },
       {
         name: 'Ponto de Canto (Em U Semi-enterrado)',
@@ -338,122 +573,159 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
     alerts: [
       {
         level: 'critical',
-        title: 'Testar Tendões e Sensibilidade ANTES de Anestesiar',
+        title: 'Testar FDS, FDP e Sensibilidade Bilateral ANTES do Bloqueio',
         description:
-          'Teste flexor superficial (FDS) e profundo (FDP) isoladamente, extensores contra resistência e sensibilidade bilateral do dedo (nervos digitais colaterais).',
+          'Bloqueie a articulação IFP para testar FDP; isole os demais dedos para testar FDS. Avalie discriminação de 2 pontos em ambos os lados da polpa digital.',
       },
       {
         level: 'warning',
-        title: 'Cautela com Vasoconstritor em Extremidades',
+        title: 'Vasoconstritor em Dedos',
         description:
-          'Embora evidências modernas mostrem segurança em bloqueio digital com lidocaína+adrenalina 1:100.000 em pacientes hígidos, EVITE vasoconstritor se houver dúvida vascular, DM avançado, Raynaud ou retalho isquêmico.',
+          'Evite adrenalina se houver dúvida vascular, DM avançado, Raynaud, doença vascular periférica ou retalho com perfusão limítrofe.',
       },
       {
-        level: 'critical',
-        title: 'Mordedura Humana ("Fight Bite" em MCF)',
+        level: 'warning',
+        title: 'Hematoma Subungueal & Leito Ungueal',
         description:
-          'Ferimento sobre articulação metacarpofalângica após soco em boca: NÃO suturar! Alto risco de artrite séptica — lavar exaustivamente, RX e iniciar Amoxicilina-Clavulanato.',
+          'Hematoma subungueal doloroso (> 50% da unha) com lâmina intacta: trepanação simples. Se avulsão/laceração do leito ungueal + fratura da falange distal (fratura exposta): reparar leito com fio absorvível 6-0 e avaliar ATB/ortopedia.',
       },
     ],
-    quickPearl: 'Bloqueio digital na base da falange proximal (1–2 mL de lidocaína 1–2% s/ vaso por lado) garante analgesia limpa e sem distorção da ferida.',
+    quickPearl: 'Bloqueio digital na base da falange proximal (1–2 mL de lidocaína 1–2% s/ vaso por lado) dá analgesia limpa sem distorcer a ferida.',
     references: [
       {
         source: "Tintinalli's Emergency Medicine (9ª ed.)",
-        detail: 'Exame de FDS/FDP, nervos digitais, fight bite e sutura da mão (Nylon 4-0/5-0, 10–14d).',
+        detail: 'Cap. 44: Fingertip and Nail Bed Injuries — bloqueio digital, FDS/FDP e leito ungueal.',
         year: '2020',
       },
       {
-        source: 'UpToDate — Digital nerve block & Epinephrine in digits',
-        detail: 'Evidência atual sobre vasoconstritor em dedos e contraindicações em doença vascular periférica.',
+        source: 'UpToDate — Evaluation and management of fingertip injuries & Digital nerve block',
+        detail: 'Nylon 5-0 em dedos, ponto de canto e reparo de leito ungueal com absorvível 6-0.',
         year: '2024',
       },
     ],
-    keywords: [
-      'mao', 'mão', 'dedo', 'dedos', 'palma', 'falange', 'unha', 'tendao', 'tendão',
-      'bloqueio digital', 'fight bite', 'nylon', '4-0', '5-0', 'simples', 'donatti',
-    ],
+    keywords: ['dedo', 'dedos', 'polpa', 'digital', 'falange', 'unha', 'leito ungueal', 'hematoma subungueal', 'bloqueio digital', 'nylon', '5-0'],
   },
+
+  /* ===================== MEMBROS INFERIORES ===================== */
   {
-    id: 'perna-coxa',
-    region: 'Perna / Coxa',
-    shortLabel: 'Perna / Coxa',
-    badgeSummary: 'Nylon 3-0 / 4-0 · 10–14d',
+    id: 'coxa-joelho',
+    region: 'Coxa & Joelho',
+    shortLabel: 'Coxa / Joelho',
+    segment: 'membro-inferior',
+    subRegions: 'Face anterior/posterior da coxa · Região patelar · Periarticular',
+    badgeSummary: 'Nylon 3-0 · 10–14d',
     iconKey: 'leg',
     recommendedThread: 'Nylon (Mononylon)',
-    gauge: '3-0 (coxa/joelho) ou 4-0 (pré-tibial)',
-    deepLayer: 'Subcutâneo espesso (coxa): Vicryl 2-0 ou 3-0 para fechar espaço morto e aliviar tensão.',
+    gauge: '3-0 (joelho e coxa sob tensão) · 4-0 (superficial)',
+    deepLayer: 'Subcutâneo espesso da coxa: Vicryl 2-0 ou 3-0 para fechar espaço morto.',
     removalDays: '10 a 14 dias',
-    removalDetails: 'Coxa: 10–12 dias · Região pré-tibial e sobre joelho: manter 14 dias pela vascularização mais lenta.',
+    removalDetails: 'Coxa: 10–12 dias · Sobre o joelho/patela: manter 14 dias completos.',
     stitches: [
       {
-        name: 'Ponto Simples Interrompido',
-        tag: 'Principal',
-        whenToUse: 'Lacerações lineares sem tensão excessiva em coxa ou panturrilha.',
-      },
-      {
         name: 'Donatti (Vertical)',
-        tag: 'Tensão / Hemostasia',
-        whenToUse: 'Primeira escolha sobre joelho e regiões extensoras com tensão moderada a alta.',
+        tag: 'Principal',
+        whenToUse: 'Primeira escolha sobre o joelho e áreas extensoras com alta tração.',
       },
       {
-        name: 'Ponto em U (Horizontal)',
+        name: 'Ponto Simples Interrompido',
         tag: 'Alternativa',
-        whenToUse: 'Região pré-tibial em idosos com pele fina sobre a tíbia, distribuindo tensão sem rasgar.',
+        whenToUse: 'Lacerações lineares na coxa sem tensão excessiva.',
+      },
+    ],
+    alerts: [
+      {
+        level: 'critical',
+        title: 'Descartar Lesão Articular Aberta no Joelho',
+        description:
+          'Ferimento profundo próximo ao joelho exige descartar comunicação intra-articular (avaliação ortopédica / teste da solução salina intra-articular se dúvida).',
+      },
+    ],
+    quickPearl: 'Sobre a patela, imobilização em extensão por 5–7 dias reduz drasticamente a chance de deiscência.',
+    references: [
+      {
+        source: "Roberts and Hedges' Clinical Procedures in Emergency Medicine (7ª ed.)",
+        detail: 'Lacerações periarticulares de joelho e teste de violação capsular.',
+        year: '2019',
+      },
+      {
+        source: 'UpToDate — Skin laceration repair with sutures',
+        detail: 'Nylon 3-0 em coxa/joelho e retirada em 10–14 dias.',
+        year: '2024',
+      },
+    ],
+    keywords: ['coxa', 'joelho', 'patela', 'periarticular', 'membro inferior', 'nylon', '3-0', 'donatti'],
+  },
+  {
+    id: 'perna-pretibial',
+    region: 'Perna (Região Pré-Tibial)',
+    shortLabel: 'Perna / Pré-Tibial',
+    segment: 'membro-inferior',
+    subRegions: 'Face anterior da tíbia (canela) · Panturrilha',
+    badgeSummary: 'Nylon 4-0 · 14d',
+    iconKey: 'leg',
+    recommendedThread: 'Nylon (Mononylon)',
+    gauge: '4-0 (3-0 em panturrilha espessa)',
+    deepLayer: 'Evitar pontos profundos na região pré-tibial (pele muito fina aderida ao periósteo).',
+    removalDays: '14 dias',
+    removalDetails: 'Região pré-tibial cicatriza devagar — manter 14 dias e orientar elevação do membro.',
+    stitches: [
+      {
+        name: 'Ponto Simples Interrompido (sem tensão)',
+        tag: 'Principal',
+        whenToUse: 'Aproximação delicada sem estrangular as bordas finas.',
+      },
+      {
+        name: 'Ponto em U (Horizontal) ou Steri-Strip',
+        tag: 'Alternativa',
+        whenToUse: 'Idosos com pele pré-tibial muito friável (skin tears) — passar o ponto sobre Steri-Strip evita rasgar a pele.',
       },
     ],
     alerts: [
       {
         level: 'warning',
-        title: 'Região Pré-Tibial: Alto Risco de Necrose e Deiscência',
+        title: 'Alto Risco de Necrose de Bordas e Deiscência',
         description:
-          'Pele aderida ao periósteo e baixa perfusão. Evite nós apertados, aproxime sem estrangular e oriente elevação do membro nas primeiras 48h.',
-      },
-      {
-        level: 'critical',
-        title: 'Perfusão Distal e Ferimento Periarticular',
-        description:
-          'Cheque pulsos pedioso/tibial posterior (atenção em diabéticos e vasculopatas). Perto do joelho, descartar violação da cápsula articular.',
+          'A face anterior da tíbia tem pouca vascularização e pele fina sobre o osso. Não aperte demais os nós e avalie pulsos pedioso e tibial posterior (atenção em DM e insuficiência venosa/arterial).',
       },
     ],
-    quickPearl: 'Em lacerações sobre a patela/joelho, imobilização em extensão por 5–7 dias previne deiscência precoce.',
+    quickPearl: 'Em retalhos pré-tibiais de idosos, reaproxime o retalho com Steri-Strip e curativo não aderente em vez de forçar pontos sob tensão.',
     references: [
       {
-        source: "Roberts and Hedges' Clinical Procedures in Emergency Medicine (7ª ed.)",
-        detail: 'Lacerações de membros inferiores, região pré-tibial e teste de lesão articular aberta.',
-        year: '2019',
+        source: "Tintinalli's Emergency Medicine (9ª ed.)",
+        detail: 'Cap. 45: Leg Lacerations — manejo de lacerações pré-tibiais e pele senil.',
+        year: '2020',
       },
       {
         source: 'UpToDate — Skin laceration repair with sutures',
-        detail: 'Nylon 3-0/4-0 em membros inferiores e retirada em 10–14 dias.',
+        detail: 'Prazo estendido de 14 dias na região pré-tibial.',
         year: '2024',
       },
     ],
-    keywords: [
-      'perna', 'coxa', 'joelho', 'tibia', 'tíbia', 'pre-tibial', 'pré-tibial',
-      'panturrilha', 'membro inferior', 'nylon', '3-0', '4-0', 'donatti', 'em u',
-    ],
+    keywords: ['perna', 'canela', 'tibia', 'tíbia', 'pre-tibial', 'pré-tibial', 'panturrilha', 'skin tear', 'nylon', '4-0', 'em u'],
   },
   {
-    id: 'pe-planta',
-    region: 'Pé / Planta',
+    id: 'pe-planta-tornozelo',
+    region: 'Pé, Planta & Tornozelo',
     shortLabel: 'Pé / Planta',
+    segment: 'membro-inferior',
+    subRegions: 'Planta do pé · Calcanhar · Dorso do pé · Tornozelo · Pododáctilos',
     badgeSummary: 'Nylon 3-0 / 4-0 · 12–14d',
     iconKey: 'foot',
     recommendedThread: 'Nylon (Mononylon)',
-    gauge: '3-0 (planta) · 4-0 / 5-0 (dorso e dedos)',
-    deepLayer: 'Evitar planos absorvíveis na planta quando possível; priorizar aproximação cutânea segura sem espaço morto infectado.',
+    gauge: '3-0 (planta/calcanhar) · 4-0 (dorso/tornozelo) · 5-0 (dedos)',
+    deepLayer: 'Evitar planos absorvíveis na planta quando possível; priorizar aproximação cutânea limpa.',
     removalDays: '12 a 14 dias',
-    removalDetails: 'Planta do pé exige 14 dias completos (orientar descarga de peso reduzida/muletas se ferida extensa).',
+    removalDetails: 'Planta do pé e tornozelo exigem 14 dias completos (reduzir carga de peso se ferida extensa).',
     stitches: [
       {
         name: 'Donatti (Vertical)',
         tag: 'Principal',
-        whenToUse: 'Ideal na planta do pé — vence a espessura da camada córnea e impede inversão das bordas.',
+        whenToUse: 'Ideal na planta do pé — vence a camada córnea espessa e impede inversão das bordas.',
       },
       {
         name: 'Ponto Simples Interrompido',
         tag: 'Alternativa',
-        whenToUse: 'Dorso do pé (pele fina com tendões superficiais logo abaixo) e pododáctilos.',
+        whenToUse: 'Dorso do pé (pele fina com tendões superficiais) e pododáctilos.',
       },
     ],
     alerts: [
@@ -461,26 +733,26 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
         level: 'critical',
         title: 'Pé Diabético / Neuropatia / Vasculopatia',
         description:
-          'Risco altíssimo de infecção necrosante e perda de membro. Avalie pulsos e perfusão rigorosamente, evite tensão e agende reavaliação precoce em 24–48h.',
+          'Risco extremo de infecção grave e perda de membro. Cheque perfusão distal rigorosamente, evite fechamento sob tensão e agende reavaliação precoce em 24–48h.',
       },
       {
         level: 'critical',
         title: 'Perfuração por Prego Através de Tênis',
         description:
-          'Alto risco de Pseudomonas aeruginosa (osteocondrite). NÃO suturar ferida puntiforme! Lavar profundamente, atualizar tétano e avaliar ATB antipseudomonas se sinais inflamatórios.',
+          'Alto risco de Pseudomonas aeruginosa (osteocondrite). NÃO suturar ferida puntiforme! Lavar profundamente, atualizar tétano e avaliar cobertura antipseudomonas se sinais inflamatórios.',
       },
       {
         level: 'warning',
-        title: 'Pesquisa de Corpo Estranho (Vidro)',
+        title: 'Corpo Estranho (Vidro)',
         description:
-          'Lacerações plantares frequentemente ocultam fragmentos de vidro. Solicite radiografia em 2 incidências diante de qualquer dúvida.',
+          'Solicite radiografia em 2 incidências diante de qualquer suspeita de fragmento de vidro plantar.',
       },
     ],
-    quickPearl: 'Na planta espessa, usar agulha robusta (3-0 cortante) e bloqueio do nervo tibial posterior facilita muito o procedimento sem dor.',
+    quickPearl: 'Bloqueio do nervo tibial posterior (atrás do maléolo medial) anestesia a planta inteira com muito menos dor que infiltração plantar direta.',
     references: [
       {
         source: "Tintinalli's Emergency Medicine (9ª ed.)",
-        detail: 'Cap. 45: Leg and Foot Lacerations — feridas plantares, Pseudomonas em tênis e corpos estranhos.',
+        detail: 'Cap. 45: Foot Lacerations — feridas plantares, Pseudomonas em tênis e bloqueio tibial posterior.',
         year: '2020',
       },
       {
@@ -489,32 +761,33 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
         year: '2024',
       },
     ],
-    keywords: [
-      'pe', 'pé', 'planta', 'plantar', 'calcanhar', 'tornozelo', 'pododactilo',
-      'prego', 'diabetico', 'diabético', 'vidro', 'nylon', '3-0', '4-0', 'donatti',
-    ],
+    keywords: ['pe', 'pé', 'planta', 'plantar', 'calcanhar', 'tornozelo', 'pododactilo', 'prego', 'diabetico', 'vidro', 'nylon', '3-0', '4-0', 'donatti'],
   },
+
+  /* ===================== MUCOSAS ===================== */
   {
-    id: 'mucosas',
-    region: 'Mucosas',
-    shortLabel: 'Mucosas',
+    id: 'mucosa-oral-lingua',
+    region: 'Mucosa Oral & Língua',
+    shortLabel: 'Mucosa / Língua',
+    segment: 'mucosas',
+    subRegions: 'Língua · Mucosa jugal · Gengiva · Lábio interno',
     badgeSummary: 'Vicryl 4-0 / 5-0 · Absorvível',
     iconKey: 'mucosa',
     recommendedThread: 'Vicryl (Poliglactina 910) ou Vicryl Rapide',
-    gauge: '4-0 ou 5-0 (língua: 3-0 ou 4-0)',
-    deepLayer: 'Músculo orbicular do lábio ou musculatura lingual profunda: Vicryl 4-0 em plano separado antes da mucosa/pele.',
+    gauge: '4-0 ou 5-0 (mucosa) · 3-0 ou 4-0 (língua)',
+    deepLayer: 'Lacerações linguais profundas: englobar musculatura para evitar hematoma lingual.',
     removalDays: 'Absorvível (sem retirada)',
-    removalDetails: 'Os pontos caem ou são absorvidos espontaneamente em 7–14 dias. Faça 4 a 5 seminós (língua e saliva afrouxam nós curtos).',
+    removalDetails: 'Os pontos caem ou são absorvidos em 7–14 dias. Faça 4 a 5 seminós (saliva e movimento da língua soltam nós curtos).',
     stitches: [
       {
         name: 'Ponto Simples Interrompido (4–5 seminós)',
         tag: 'Principal',
-        whenToUse: 'Mucosa jugal, gengiva, lábio interno e mucosa genital — fio multifilamentar absorvível é macio e não machuca o tecido vizinho.',
+        whenToUse: 'Mucosa jugal, gengival e labial interna — fio absorvível macio evita trauma na mucosa vizinha.',
       },
       {
         name: 'Ponto Profundo Muscular (Língua)',
         tag: 'Tensão / Hemostasia',
-        whenToUse: 'Lacerações linguais profundas ou sangrantes — englobe a musculatura para evitar hematoma lingual e deiscência.',
+        whenToUse: 'Lacerações linguais sangrantes, > 1,5–2 cm ou envolvendo ponta/borda livre (língua bífida).',
       },
     ],
     alerts: [
@@ -525,34 +798,25 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
           'Lacerações pequenas (< 1–1,5 cm), lineares, sem sangramento ativo e que não separam a ponta/borda livre da língua geralmente cicatrizam melhor sem pontos.',
       },
       {
-        level: 'critical',
-        title: 'Ferimento Transfixante de Lábio (Through-and-Through)',
-        description:
-          'Feche em 3 planos na ordem: 1) mucosa oral (Vicryl 4-0/5-0), 2) músculo orbicular (Vicryl 4-0), irrigação copiosa e 3) pele externa (Nylon 5-0/6-0). Avalie Amoxicilina-Clavulanato.',
-      },
-      {
         level: 'warning',
         title: 'Pós-operatório Oral',
         description:
           'Orientar dieta pastosa/fria nas primeiras 24–48h e bochechos suaves com água ou clorexidina 0,12% sem álcool após refeições.',
       },
     ],
-    quickPearl: 'Evite Nylon na mucosa oral: as pontas rígidas traumatizam a língua e a bochecha a cada movimento.',
+    quickPearl: 'Evite Nylon na boca: as pontas rígidas machucam continuamente a língua e a bochecha.',
     references: [
       {
         source: 'UpToDate — Evaluation and repair of tongue and oral lacerations',
-        detail: 'Critérios para não suturar língua, reparo em 3 planos de lábio transfixante e uso de Vicryl 4-0/5-0.',
+        detail: 'Critérios para não suturar língua, número de seminós e uso de Vicryl 4-0/5-0.',
         year: '2024',
       },
       {
         source: "Tintinalli's Emergency Medicine (9ª ed.)",
-        detail: 'Cap. 42: Lacerations of the Oral Cavity and Lip.',
+        detail: 'Cap. 42: Lacerations of the Oral Cavity.',
         year: '2020',
       },
     ],
-    keywords: [
-      'mucosa', 'mucosas', 'boca', 'lingua', 'língua', 'labio interno', 'gengiva',
-      'oral', 'genital', 'vicryl', 'categute', 'absorvivel', 'absorvível', '4-0', '5-0',
-    ],
+    keywords: ['mucosa', 'mucosas', 'boca', 'lingua', 'língua', 'gengiva', 'oral', 'jugal', 'vicryl', 'absorvivel', '4-0', '5-0'],
   },
 ];
