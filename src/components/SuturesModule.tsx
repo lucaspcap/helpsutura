@@ -21,7 +21,8 @@ type SegmentFilter = 'todas' | BodySegment | 'favoritas';
 
 interface SuturesModuleProps {
   selectedRegionId: string | null;
-  onSelectRegion: (id: string | null) => void;
+  onSelectRegion: (id: string) => void;
+  onCloseRegion: () => void;
   isFavorite: (type: PersistableItemType, id: string) => boolean;
   toggleFavorite: (type: PersistableItemType, id: string) => void;
   getNote: (type: PersistableItemType, id: string) => string;
@@ -64,6 +65,7 @@ function getRegionIcon(iconKey: AnatomicalSutureGuide['iconKey']) {
 export function SuturesModule({
   selectedRegionId,
   onSelectRegion,
+  onCloseRegion,
   isFavorite,
   toggleFavorite,
   getNote,
@@ -97,7 +99,7 @@ export function SuturesModule({
           <h2 className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-slate-50">
             Help Sutura
           </h2>
-          <span className="rounded-md bg-cyan-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">
+          <span className="rounded-md bg-cyan-500/15 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">
             Módulo Suturas
           </span>
         </div>
@@ -198,17 +200,17 @@ export function SuturesModule({
                     {item.region}
                   </h3>
 
-                  <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
+                  <p className="mt-1 line-clamp-2 text-xs leading-snug text-slate-500 dark:text-slate-400">
                     {item.subRegions}
                   </p>
 
-                  <p className="mt-2 inline-block rounded-md bg-emerald-500/12 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+                  <p className="mt-2 inline-block rounded-md bg-emerald-500/12 px-2 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
                     {item.badgeSummary}
                   </p>
                 </div>
 
                 <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2 dark:border-slate-800/80">
-                  <span className="truncate text-[10px] font-medium text-slate-500 dark:text-slate-400">
+                  <span className="truncate text-xs font-medium text-slate-500 dark:text-slate-400">
                     {item.stitches[0]?.name.replace('Ponto ', '')}
                   </span>
                   <div className="flex shrink-0 items-center gap-1">
@@ -230,7 +232,7 @@ export function SuturesModule({
       {/* Modal de detalhes da região */}
       <SutureRegionModal
         guide={activeGuide}
-        onClose={() => onSelectRegion(null)}
+        onClose={onCloseRegion}
         isFavorite={activeGuide ? isFavorite('suture', activeGuide.id) : false}
         note={activeGuide ? getNote('suture', activeGuide.id) : ''}
         onToggleFavorite={() => activeGuide && toggleFavorite('suture', activeGuide.id)}

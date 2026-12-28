@@ -60,7 +60,7 @@ export function SutureRegionModal({
         {/* Cabeçalho fixo do modal */}
         <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3.5 dark:border-slate-800">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
+            <p className="text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
               Help Sutura · Guia Anatômico
             </p>
             <h2
@@ -104,7 +104,7 @@ export function SutureRegionModal({
           {/* Resumo de 3 segundos: Fio + Retirada */}
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             <div className="rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-3.5 dark:bg-cyan-500/10">
-              <div className="mb-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">
+              <div className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">
                 <Scissors className="h-3.5 w-3.5" />
                 Fio &amp; Calibre Recomendado
               </div>
@@ -117,7 +117,7 @@ export function SutureRegionModal({
             </div>
 
             <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 dark:bg-emerald-500/10">
-              <div className="mb-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+              <div className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
                 <Clock className="h-3.5 w-3.5" />
                 Retirada dos Pontos
               </div>
@@ -132,7 +132,7 @@ export function SutureRegionModal({
 
           {/* Plano profundo se aplicável */}
           {guide.deepLayer && (
-            <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs leading-relaxed text-slate-700 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-300">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-[13px] leading-relaxed text-slate-700 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-300">
               <span className="font-bold text-slate-900 dark:text-slate-100">Plano profundo / Subcutâneo: </span>
               {guide.deepLayer}
             </div>
@@ -172,7 +172,7 @@ export function SutureRegionModal({
                         >
                           {alert.title}
                         </p>
-                        <p className="mt-0.5 text-xs leading-relaxed opacity-90">
+                        <p className="mt-0.5 text-[13px] leading-relaxed opacity-90">
                           {alert.description}
                         </p>
                       </div>
@@ -200,7 +200,7 @@ export function SutureRegionModal({
                       {stitch.name}
                     </span>
                     <span
-                      className={`rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                      className={`rounded-md px-2 py-0.5 text-xs font-bold uppercase tracking-wide ${
                         stitch.tag === 'Principal'
                           ? 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300'
                           : stitch.tag === 'Estético'
@@ -211,7 +211,7 @@ export function SutureRegionModal({
                       {stitch.tag}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                  <p className="mt-1 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
                     {stitch.whenToUse}
                   </p>
                 </div>
@@ -220,7 +220,7 @@ export function SutureRegionModal({
           </section>
 
           {/* Dica de plantão */}
-          <div className="flex items-start gap-2.5 rounded-xl border border-emerald-500/25 bg-emerald-500/8 p-3 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+          <div className="flex items-start gap-2.5 rounded-xl border border-emerald-500/25 bg-emerald-500/8 p-3 text-[13px] leading-relaxed text-slate-700 dark:text-slate-200">
             <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
             <div>
               <span className="font-bold text-emerald-700 dark:text-emerald-300">Dica de plantão: </span>

@@ -63,7 +63,7 @@ const MASTER_REFERENCES = [
     items: [
       {
         title: 'ASRA Practice Advisory on Local Anesthetic Systemic Toxicity (LAST, 2020)',
-        detail: 'Doses máximas (mg/kg), tetos absolutos de segurança e sinais precoces de toxicidade sistêmica.',
+        detail: 'Reconhecimento precoce e tratamento da toxicidade sistêmica.',
       },
       {
         title: 'Ministério da Saúde (Brasil) — Guia de Vigilância em Saúde (6ª ed., 2023/2024) & PNI',
@@ -113,7 +113,7 @@ export function ReferencesModal({ open, onClose }: ReferencesModalProps) {
               >
                 Referências Médicas do Veterano Med
               </h2>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Cada card do app também exibe sua fonte específica logo abaixo da conduta.
               </p>
             </div>
@@ -141,9 +141,9 @@ export function ReferencesModal({ open, onClose }: ReferencesModalProps) {
               </h3>
               <ul className="space-y-2">
                 {group.items.map((item) => (
-                  <li key={item.title} className="text-xs leading-relaxed">
+                  <li key={item.title} className="text-[13px] leading-relaxed">
                     <p className="font-semibold text-slate-900 dark:text-slate-100">{item.title}</p>
-                    <p className="text-[11px] text-slate-600 dark:text-slate-400">{item.detail}</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-400">{item.detail}</p>
                   </li>
                 ))}
               </ul>

@@ -152,7 +152,7 @@ export function ThreadsModule({
                     {/* Badges de classificação */}
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
                       <span
-                        className={`rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                        className={`rounded-md px-2 py-0.5 text-xs font-bold uppercase tracking-wide ${
                           isAbsorbable
                             ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
                             : 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300'
@@ -160,18 +160,18 @@ export function ThreadsModule({
                       >
                         {isAbsorbable ? 'Absorvível' : 'Inabsorvível'}
                       </span>
-                      <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                      <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                         {thread.structure === 'monofilamentar'
                           ? 'Monofilamentar'
                           : 'Multifilamentar'}
                       </span>
-                      <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600 dark:bg-slate-800/80 dark:text-slate-400">
+                      <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800/80 dark:text-slate-400">
                         {thread.origin === 'sintetico' ? 'Sintético' : 'Natural'}
                       </span>
                     </div>
 
                     {/* Planos indicados visíveis mesmo colapsado */}
-                    <div className="mt-2.5 flex flex-wrap items-center gap-1 text-[11px] text-slate-600 dark:text-slate-300">
+                    <div className="mt-2.5 flex flex-wrap items-center gap-1 text-xs text-slate-600 dark:text-slate-300">
                       <Layers className="mr-0.5 h-3.5 w-3.5 shrink-0 text-cyan-600 dark:text-cyan-400" />
                       <span className="font-medium">{thread.indicatedPlanes.join(' · ')}</span>
                     </div>
@@ -192,21 +192,21 @@ export function ThreadsModule({
                     {/* Métricas chave */}
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                       <div className="rounded-xl border border-slate-200 bg-slate-50 p-2.5 dark:border-slate-800 dark:bg-slate-950/70">
-                        <div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
+                        <div className="flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
                           <ShieldCheck className="h-3.5 w-3.5" />
                           Força Tênsil
                         </div>
-                        <p className="mt-1 text-xs font-medium leading-snug text-slate-800 dark:text-slate-100">
+                        <p className="mt-1 text-[13px] font-medium leading-snug text-slate-800 dark:text-slate-100">
                           {thread.tensileStrengthRetention}
                         </p>
                       </div>
 
                       <div className="rounded-xl border border-slate-200 bg-slate-50 p-2.5 dark:border-slate-800 dark:bg-slate-950/70">
-                        <div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                        <div className="flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                           <Clock className="h-3.5 w-3.5" />
                           Absorção Total
                         </div>
-                        <p className="mt-1 text-xs font-medium leading-snug text-slate-800 dark:text-slate-100">
+                        <p className="mt-1 text-[13px] font-medium leading-snug text-slate-800 dark:text-slate-100">
                           {thread.totalAbsorptionTime}
                         </p>
                       </div>
@@ -215,7 +215,7 @@ export function ThreadsModule({
                     {/* Características secundárias */}
                     <div className="grid grid-cols-2 gap-2 text-xs">
                       <div className="rounded-lg bg-slate-100/80 px-2.5 py-2 dark:bg-slate-800/60">
-                        <span className="block text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                        <span className="block text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
                           Reatividade tecidual
                         </span>
                         <span className="font-semibold text-slate-900 dark:text-slate-100">
@@ -223,7 +223,7 @@ export function ThreadsModule({
                         </span>
                       </div>
                       <div className="rounded-lg bg-slate-100/80 px-2.5 py-2 dark:bg-slate-800/60">
-                        <span className="block text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                        <span className="block text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
                           Segurança do nó
                         </span>
                         <span className="font-semibold text-slate-900 dark:text-slate-100">
@@ -232,7 +232,7 @@ export function ThreadsModule({
                       </div>
                     </div>
 
-                    <div className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                    <div className="text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
                       <p>{thread.clinicalSummary}</p>
                       <p className="mt-1.5">
                         <span className="font-semibold text-slate-800 dark:text-slate-100">
@@ -243,7 +243,7 @@ export function ThreadsModule({
                     </div>
 
                     {/* Dica */}
-                    <div className="flex items-start gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/8 p-2.5 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+                    <div className="flex items-start gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/8 p-2.5 text-[13px] leading-relaxed text-slate-700 dark:text-slate-200">
                       <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                       <div>
                         <span className="font-bold text-emerald-700 dark:text-emerald-300">
@@ -255,7 +255,7 @@ export function ThreadsModule({
 
                     {/* Alerta se existir */}
                     {thread.caution && (
-                      <div className="flex items-start gap-2 rounded-xl border border-amber-500/35 bg-amber-500/10 p-2.5 text-xs leading-relaxed text-amber-950 dark:bg-amber-950/35 dark:text-amber-100">
+                      <div className="flex items-start gap-2 rounded-xl border border-amber-500/35 bg-amber-500/10 p-2.5 text-[13px] leading-relaxed text-amber-950 dark:bg-amber-950/35 dark:text-amber-100">
                         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
                         <div>
                           <span className="font-bold text-amber-800 dark:text-amber-300">

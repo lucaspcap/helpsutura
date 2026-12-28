@@ -151,11 +151,11 @@ export function CalculatorsModule({
               <div className="mb-1.5 flex items-center justify-between">
                 <label
                   htmlFor="patient-weight"
-                  className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+                  className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
                 >
                   1. Peso do Paciente (kg)
                 </label>
-                <span className="text-[11px] text-slate-400">Usar peso ideal em obesidade</span>
+                <span className="text-xs text-slate-400">Usar peso ideal em obesidade</span>
               </div>
 
               <div className="flex items-center gap-2">
@@ -197,7 +197,7 @@ export function CalculatorsModule({
 
             {/* Fármaco */}
             <div>
-              <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 2. Anestésico Local
               </p>
               <div className="grid grid-cols-2 gap-2">
@@ -211,7 +211,7 @@ export function CalculatorsModule({
                       className={toggleBtn(active)}
                     >
                       <span className="block">{drug.shortName}</span>
-                      <span className="mt-0.5 block text-[11px] font-medium opacity-75">
+                      <span className="mt-0.5 block text-xs font-medium opacity-75">
                         {drug.maxMgPerKg.toLocaleString('pt-BR')} mg/kg · teto {drug.absoluteMaxMg} mg
                       </span>
                     </button>
@@ -222,7 +222,7 @@ export function CalculatorsModule({
 
             {/* Concentração */}
             <div>
-              <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 3. Concentração da Ampola / Frasco
               </p>
               {!selectedDrug && (
@@ -243,7 +243,7 @@ export function CalculatorsModule({
                       <span className="block text-sm font-bold">
                         {conc.percent.toLocaleString('pt-BR')}%
                       </span>
-                      <span className="block text-[11px] font-normal opacity-75">
+                      <span className="block text-xs font-normal opacity-75">
                         {conc.mgPerMl.toLocaleString('pt-BR')} mg/mL
                       </span>
                     </button>
@@ -258,7 +258,7 @@ export function CalculatorsModule({
             <div className="overflow-hidden rounded-2xl border border-cyan-500/40 bg-white shadow-md dark:bg-slate-900">
               <div className="grid grid-cols-2 divide-x divide-slate-200 border-b border-slate-200 bg-gradient-to-br from-cyan-500/12 via-emerald-500/8 to-transparent dark:divide-slate-800 dark:border-slate-800">
                 <div className="p-4 text-center">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">
+                  <span className="text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">
                     Volume Máximo
                   </span>
                   <p className="mt-1 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl dark:text-white">
@@ -269,14 +269,14 @@ export function CalculatorsModule({
                       mL
                     </span>
                   </p>
-                  <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                     ≈ {anestheticCalc.ampoules20ml.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}{' '}
                     frasco(s) de 20 mL
                   </p>
                 </div>
 
                 <div className="p-4 text-center">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                  <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
                     Dose Máxima
                   </span>
                   <p className="mt-1 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl dark:text-white">
@@ -285,7 +285,7 @@ export function CalculatorsModule({
                       mg
                     </span>
                   </p>
-                  <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                     Teto absoluto: {selectedDrug.absoluteMaxMg} mg
                   </p>
                 </div>
@@ -309,7 +309,7 @@ export function CalculatorsModule({
                 )}
 
                 {/* Fórmula transparente */}
-                <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-medium text-slate-600 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-300">
+                <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-600 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-300">
                   <span className="font-bold text-slate-800 dark:text-slate-100">Cálculo transparente: </span>
                   {anestheticCalc.weight.toLocaleString('pt-BR')} kg ×{' '}
                   {selectedDrug.maxMgPerKg.toLocaleString('pt-BR')} mg/kg ={' '}
@@ -380,7 +380,7 @@ export function CalculatorsModule({
           <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-900/70">
             {/* 1. Histórico Vacinal */}
             <div>
-              <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 1. Histórico Vacinal Prévio (dT / DTP)
               </p>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -390,7 +390,7 @@ export function CalculatorsModule({
                   className={toggleBtn(vacHistory === 'lt-3-or-unknown')}
                 >
                   <span className="block">&lt; 3 doses ou Desconhecido</span>
-                  <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                  <span className="mt-0.5 block text-xs font-normal opacity-75">
                     Incompleto, incerto ou sem comprovação
                   </span>
                 </button>
@@ -400,7 +400,7 @@ export function CalculatorsModule({
                   className={toggleBtn(vacHistory === 'gte-3')}
                 >
                   <span className="block">≥ 3 doses comprovadas</span>
-                  <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                  <span className="mt-0.5 block text-xs font-normal opacity-75">
                     Esquema básico completo
                   </span>
                 </button>
@@ -410,7 +410,7 @@ export function CalculatorsModule({
             {/* 2. Tempo da última dose (somente quando >= 3 doses) */}
             {vacHistory === 'gte-3' && (
               <div>
-                <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   2. Tempo Desde a Última Dose
                 </p>
                 <div className="grid grid-cols-3 gap-2">
@@ -441,7 +441,7 @@ export function CalculatorsModule({
 
             {/* 3. Tipo de ferimento */}
             <div>
-              <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 {vacHistory === 'gte-3' ? '3.' : '2.'} Classificação do Ferimento
               </p>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -451,7 +451,7 @@ export function CalculatorsModule({
                   className={toggleBtn(woundRisk === 'low')}
                 >
                   <span className="block">Baixo Risco (Mínimo / Limpo)</span>
-                  <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                  <span className="mt-0.5 block text-xs font-normal opacity-75">
                     Superficial, limpo, sem corpos estranhos ou necrose
                   </span>
                 </button>
@@ -461,7 +461,7 @@ export function CalculatorsModule({
                   className={toggleBtn(woundRisk === 'high')}
                 >
                   <span className="block">Alto Risco (Tetanogênico)</span>
-                  <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                  <span className="mt-0.5 block text-xs font-normal opacity-75">
                     Profundo, sujo/terra, mordedura, queimadura, fratura exposta, corpo estranho
                   </span>
                 </button>
@@ -470,7 +470,7 @@ export function CalculatorsModule({
           </div>
 
           {/* Resultado Antitetânico */}
-          <p className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs leading-relaxed text-amber-950 dark:bg-amber-950/35 dark:text-amber-100">
+          <p className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-[13px] leading-relaxed text-amber-950 dark:bg-amber-950/35 dark:text-amber-100">
             <strong>Menores de 7 anos:</strong> a dT não é a vacina indicada. Usar a vacina com componente
             tetânico do calendário infantil (Penta/DTP), conforme idade e orientação do PNI.
           </p>
@@ -499,7 +499,7 @@ export function CalculatorsModule({
                     {tetanusResult.vaccineNeeded ? 'SIM · Aplicar' : 'NÃO'}
                   </span>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-slate-800 dark:text-slate-100">
+                <p className="mt-2 text-[13px] leading-relaxed text-slate-800 dark:text-slate-100">
                   {tetanusResult.vaccineAction}
                 </p>
               </div>
@@ -526,7 +526,7 @@ export function CalculatorsModule({
                     {tetanusResult.immunoglobulinNeeded ? 'SIM · Aplicar' : 'NÃO'}
                   </span>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-slate-800 dark:text-slate-100">
+                <p className="mt-2 text-[13px] leading-relaxed text-slate-800 dark:text-slate-100">
                   {tetanusResult.immunoglobulinAction}
                 </p>
               </div>
@@ -534,7 +534,7 @@ export function CalculatorsModule({
 
             {/* Observações do MS/PNI */}
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/60">
-              <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
+              <p className="mb-1.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 Orientações Práticas (MS / PNI Brasil)
               </p>
@@ -542,7 +542,7 @@ export function CalculatorsModule({
                 {tetanusResult.clinicalNotes.map((note) => (
                   <li
                     key={note}
-                    className="text-xs leading-relaxed text-slate-700 dark:text-slate-300"
+                    className="text-[13px] leading-relaxed text-slate-700 dark:text-slate-300"
                   >
                     • {note}
                   </li>

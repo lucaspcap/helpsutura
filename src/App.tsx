@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { Download, X } from 'lucide-react';
-import type { ModuleTab } from './data/types';
 import type { GlobalSearchResult } from './lib/search';
 import { useClinicalStore } from './hooks/useClinicalStore';
 import { useTheme } from './hooks/useTheme';
+import { useAppNavigation } from './hooks/useAppNavigation';
 import { HeaderSearch } from './components/HeaderSearch';
 import { BottomNav } from './components/BottomNav';
 import { SuturesModule } from './components/SuturesModule';
@@ -12,6 +12,7 @@ import { ProtocolsModule, type ActiveProtocolId } from './components/ProtocolsMo
 import { CalculatorsModule, type ActiveCalculatorId } from './components/CalculatorsModule';
 import { DisclaimerFooter } from './components/DisclaimerFooter';
 import { ReferencesModal } from './components/ReferencesModal';
+import { UpdatesPage } from './components/UpdatesPage';
 import { VeteranoHomeScreen } from './components/VeteranoHomeScreen';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -23,13 +24,24 @@ export function App() {
   const { theme, toggleTheme } = useTheme();
   const { isFavorite, toggleFavorite, getNote, saveNote, favoriteCount } = useClinicalStore();
 
-  const [currentView, setCurrentView] = useState<'home' | 'help-sutura'>('home');
-  const [activeTab, setActiveTab] = useState<ModuleTab>('suturas');
-  const [selectedRegionId, setSelectedRegionId] = useState<string | null>(null);
+  const {
+    nav,
+    openModule,
+    changeTab,
+    openRegion,
+    openReferences,
+    openUpdates,
+    closeOverlay,
+    goHome,
+  } = useAppNavigation();
   const [highlightedThreadId, setHighlightedThreadId] = useState<string | null>(null);
   const [activeProtocol, setActiveProtocol] = useState<ActiveProtocolId>('fechamento-ferimentos');
   const [activeCalculator, setActiveCalculator] = useState<ActiveCalculatorId>('anesthetic');
-  const [referencesOpen, setReferencesOpen] = useState(false);
+
+  // Trocar de tela ou de aba começa pelo topo. Layout effect: roda antes da rolagem até o fio buscado
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [nav.view, nav.tab]);
 
   // Prompt de instalação PWA na tela inicial
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
@@ -55,11 +67,13 @@ export function App() {
 
   // Navegação direta em 1 clique a partir da busca global instantânea
   const handleSelectSearchResult = useCallback((result: GlobalSearchResult) => {
-    setActiveTab(result.targetTab);
-
     if (result.targetTab === 'suturas') {
-      setSelectedRegionId(result.targetEntityId);
-    } else if (result.targetTab === 'fios') {
+      openRegion(result.targetEntityId);
+      return;
+    }
+
+    changeTab(result.targetTab);
+    if (result.targetTab === 'fios') {
       setHighlightedThreadId(result.targetEntityId);
     } else if (result.targetTab === 'condutas') {
       setActiveProtocol(result.targetEntityId as ActiveProtocolId);
@@ -68,44 +82,25 @@ export function App() {
     }
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  }, [changeTab, openRegion]);
 
   const handleClearHighlight = useCallback(() => {
     setHighlightedThreadId(null);
   }, []);
 
-  const handleTabChange = (tab: ModuleTab) => {
-    setActiveTab(tab);
-    if (tab !== 'suturas') {
-      setSelectedRegionId(null);
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleOpenHelpSutura = useCallback((initialTab: ModuleTab = 'suturas') => {
-    setActiveTab(initialTab);
-    setSelectedRegionId(null);
-    setCurrentView('help-sutura');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
-
-  const handleBackHome = useCallback(() => {
-    setSelectedRegionId(null);
-    setCurrentView('home');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
-
-  if (currentView === 'home') {
+  if (nav.view === 'home') {
     return (
       <>
         <VeteranoHomeScreen
           theme={theme}
           onToggleTheme={toggleTheme}
-          onOpenHelpSutura={handleOpenHelpSutura}
-          onOpenReferences={() => setReferencesOpen(true)}
+          onOpenHelpSutura={(tab) => openModule(tab ?? 'suturas')}
+          onOpenReferences={openReferences}
+          onOpenUpdates={openUpdates}
           favoriteCount={favoriteCount}
         />
-        <ReferencesModal open={referencesOpen} onClose={() => setReferencesOpen(false)} />
+        <ReferencesModal open={nav.referencesOpen} onClose={closeOverlay} />
+        <UpdatesPage open={nav.updatesOpen} onClose={closeOverlay} />
       </>
     );
   }
@@ -116,8 +111,8 @@ export function App() {
       <HeaderSearch
         theme={theme}
         onToggleTheme={toggleTheme}
-        onBackHome={handleBackHome}
-        onOpenReferences={() => setReferencesOpen(true)}
+        onBackHome={goHome}
+        onOpenReferences={openReferences}
         onSelectResult={handleSelectSearchResult}
         favoriteCount={favoriteCount}
       />
@@ -134,7 +129,7 @@ export function App() {
               <button
                 type="button"
                 onClick={handleInstallClick}
-                className="rounded-lg bg-cyan-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-cyan-500 dark:bg-cyan-400 dark:text-slate-950"
+                className="rounded-lg bg-cyan-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-cyan-500 dark:bg-cyan-400 dark:text-slate-950"
               >
                 Instalar
               </button>
@@ -153,10 +148,11 @@ export function App() {
 
       {/* Conteúdo principal */}
       <main className="mx-auto max-w-4xl px-3.5 pt-4 sm:px-5">
-        {activeTab === 'suturas' && (
+        {nav.tab === 'suturas' && (
           <SuturesModule
-            selectedRegionId={selectedRegionId}
-            onSelectRegion={setSelectedRegionId}
+            selectedRegionId={nav.regionId}
+            onSelectRegion={openRegion}
+            onCloseRegion={closeOverlay}
             isFavorite={isFavorite}
             toggleFavorite={toggleFavorite}
             getNote={getNote}
@@ -164,7 +160,7 @@ export function App() {
           />
         )}
 
-        {activeTab === 'fios' && (
+        {nav.tab === 'fios' && (
           <ThreadsModule
             highlightedThreadId={highlightedThreadId}
             onClearHighlight={handleClearHighlight}
@@ -175,7 +171,7 @@ export function App() {
           />
         )}
 
-        {activeTab === 'condutas' && (
+        {nav.tab === 'condutas' && (
           <ProtocolsModule
             activeProtocol={activeProtocol}
             onChangeProtocol={setActiveProtocol}
@@ -186,7 +182,7 @@ export function App() {
           />
         )}
 
-        {activeTab === 'calculadoras' && (
+        {nav.tab === 'calculadoras' && (
           <CalculatorsModule
             activeCalculator={activeCalculator}
             onChangeCalculator={setActiveCalculator}
@@ -194,14 +190,17 @@ export function App() {
         )}
 
         {/* Rodapé clínico discreto em todas as telas */}
-        <DisclaimerFooter />
+        <DisclaimerFooter onOpenUpdates={openUpdates} />
       </main>
 
       {/* Bottom Navigation Bar Mobile-First */}
-      <BottomNav activeTab={activeTab} onChangeTab={handleTabChange} />
+      <BottomNav activeTab={nav.tab} onChangeTab={changeTab} />
 
       {/* Modal geral de Referências Médicas */}
-      <ReferencesModal open={referencesOpen} onClose={() => setReferencesOpen(false)} />
+      <ReferencesModal open={nav.referencesOpen} onClose={closeOverlay} />
+
+      {/* Página de atualizações */}
+      <UpdatesPage open={nav.updatesOpen} onClose={closeOverlay} />
     </div>
   );
 }

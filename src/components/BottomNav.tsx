@@ -52,7 +52,7 @@ export function BottomNav({ activeTab, onChangeTab }: BottomNavProps) {
               >
                 <Icon className={`h-4.5 w-4.5 ${isActive ? 'stroke-[2.4]' : 'stroke-[2]'}`} />
               </div>
-              <span className={`text-[11px] leading-none ${isActive ? 'font-bold' : 'font-medium'}`}>
+              <span className={`text-xs leading-none ${isActive ? 'font-bold' : 'font-medium'}`}>
                 {item.label}
               </span>
             </button>

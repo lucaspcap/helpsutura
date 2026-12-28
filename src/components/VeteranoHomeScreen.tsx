@@ -9,10 +9,12 @@ import {
   Layers,
   Moon,
   Pill,
+  RefreshCw,
   Scissors,
   Sun,
 } from 'lucide-react';
 import type { ModuleTab } from '../data/types';
+import { APP_VERSION } from '../data/updates';
 import type { ThemeMode } from '../hooks/useTheme';
 import { BrandLogo } from './BrandLogo';
 
@@ -21,6 +23,7 @@ interface VeteranoHomeScreenProps {
   onToggleTheme: () => void;
   onOpenHelpSutura: (initialTab?: ModuleTab) => void;
   onOpenReferences: () => void;
+  onOpenUpdates: () => void;
   favoriteCount: number;
 }
 
@@ -110,6 +113,7 @@ export function VeteranoHomeScreen({
   onToggleTheme,
   onOpenHelpSutura,
   onOpenReferences,
+  onOpenUpdates,
   favoriteCount,
 }: VeteranoHomeScreenProps) {
   const [soonToast, setSoonToast] = useState<string | null>(null);
@@ -139,7 +143,7 @@ export function VeteranoHomeScreen({
               <h1 className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
                 Veterano <span className="text-cyan-600 dark:text-cyan-400">Med</span>
               </h1>
-              <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 Seu veterano de plantão
               </p>
             </div>
@@ -177,7 +181,7 @@ export function VeteranoHomeScreen({
                 <span className="text-sm font-extrabold text-slate-900 dark:text-white">
                   Help Sutura
                 </span>
-                <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
                   Disponível
                 </span>
               </div>
@@ -186,22 +190,22 @@ export function VeteranoHomeScreen({
               </p>
             </div>
           </div>
-          <span className="rounded-xl bg-cyan-500/15 px-3 py-1.5 text-xs font-bold text-cyan-700 transition group-hover:bg-cyan-500 group-hover:text-slate-950 dark:text-cyan-300">
+          <span className="hidden shrink-0 rounded-xl bg-cyan-500/15 px-3 py-1.5 text-xs font-bold text-cyan-700 transition min-[360px]:inline group-hover:bg-cyan-500 group-hover:text-slate-950 dark:text-cyan-300">
             Abrir
           </span>
         </button>
 
         {/* Grade de Apps estilo iPhone (4 colunas) */}
         <div className="mb-3 flex items-center justify-between px-1">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
             Aplicativos do Plantão
           </p>
-          <span className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+          <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
             ● Offline-ready
           </span>
         </div>
 
-        <div className="grid grid-cols-4 gap-x-3 gap-y-5">
+        <div className="grid grid-cols-4 gap-x-1.5 gap-y-5">
           {HOME_APPS.map((app) => {
             const Icon = app.icon;
             const isSoon = app.status === 'soon';
@@ -222,13 +226,13 @@ export function VeteranoHomeScreen({
                     <Icon className="h-7 w-7 stroke-[2.1]" />
                   </div>
                   {isSoon && (
-                    <span className="absolute -right-1 -top-1 rounded-full border border-white bg-slate-900 px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-wide text-slate-200 shadow-xs dark:border-slate-950 dark:bg-slate-800">
+                    <span className="absolute -right-1 -top-1 rounded-full border border-white bg-slate-900 px-1.5 py-0.5 text-[10px] font-bold text-slate-200 shadow-xs dark:border-slate-950 dark:bg-slate-800">
                       Breve
                     </span>
                   )}
                 </div>
                 <span
-                  className={`line-clamp-1 text-[11px] font-semibold leading-tight ${
+                  className={`line-clamp-2 text-xs font-semibold leading-tight tracking-tight ${
                     isSoon
                       ? 'text-slate-400 dark:text-slate-500'
                       : 'text-slate-800 dark:text-slate-200'
@@ -248,8 +252,18 @@ export function VeteranoHomeScreen({
           </div>
         )}
 
+        <button
+          type="button"
+          onClick={onOpenUpdates}
+          className="mt-7 flex min-h-12 w-full items-center gap-3 rounded-2xl border border-slate-200/90 bg-white/80 px-4 py-3 text-left text-sm font-semibold text-slate-800 transition active:scale-[0.98] dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-200"
+        >
+          <RefreshCw className="h-4.5 w-4.5 shrink-0 text-cyan-600 dark:text-cyan-400" />
+          <span className="flex-1">Atualizações e novidades</span>
+          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">v{APP_VERSION}</span>
+        </button>
+
         {/* Aviso clínico discreto */}
-        <p className="mt-8 text-center text-[10px] leading-relaxed text-slate-400 dark:text-slate-500">
+        <p className="mt-8 text-center text-[13px] leading-relaxed text-slate-400 dark:text-slate-500">
           Ferramenta de apoio à consulta rápida. Não substitui o julgamento clínico e os protocolos da instituição.
         </p>
       </div>

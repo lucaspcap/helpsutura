@@ -22,6 +22,58 @@ export function normalizeText(text: string): string {
     .trim();
 }
 
+// Palavras de ligação que não ajudam a encontrar conteúdo ("dose de lidocaína")
+const STOP_WORDS = new Set([
+  'a', 'as', 'o', 'os', 'e', 'de', 'da', 'das', 'do', 'dos', 'em', 'na', 'nas', 'no', 'nos',
+  'com', 'sem', 'para', 'por', 'um', 'uma', 'ao', 'ou',
+]);
+
+const SYNONYMS: string[][] = [
+  ['antibiotico', 'atb'],
+  ['adrenalina', 'epinefrina'],
+  ['cachorro', 'cao', 'caes'],
+  ['grampo', 'grampeador', 'stapler'],
+  ['anestesico', 'anestesia'],
+  ['mordedura', 'mordida'],
+];
+
+const trimPunctuation = (word: string) => word.replace(/^[^a-z0-9]+|[^a-z0-9%]+$/g, '');
+
+/** Quebra em palavras preservando calibres (4-0) e concentrações (0,5%). */
+function splitWords(normalized: string): string[] {
+  const words = normalized
+    .split(/[\s/()·;:"]+/)
+    .map(trimPunctuation)
+    .filter(Boolean);
+  return words.flatMap((w) => (/[a-z]-[a-z]/.test(w) ? [w, ...w.split('-')] : [w]));
+}
+
+function expandToken(token: string): string[] {
+  const singular = token.length > 4 && token.endsWith('s') ? token.slice(0, -1) : token;
+  const group = SYNONYMS.find((g) => g.includes(token) || g.includes(singular)) ?? [];
+  return [...new Set([token, singular, ...group])];
+}
+
+/** Um erro de digitação: letra trocada, faltando, sobrando ou invertida. */
+function isOneTypoAway(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  const restA = a.slice(i);
+  const restB = b.slice(i);
+  return (
+    restA.slice(1) === restB.slice(1) ||
+    restA.slice(1) === restB ||
+    restA === restB.slice(1) ||
+    (restA[0] === restB[1] && restA[1] === restB[0] && restA.slice(2) === restB.slice(2))
+  );
+}
+
+function wordMatches(word: string, token: string, allowTypo: boolean): boolean {
+  if (word.startsWith(token)) return true;
+  return allowTypo && token.length >= 5 && isOneTypoAway(word, token);
+}
+
 const PROTOCOL_SEARCH_ITEMS = [
   {
     id: 'fechamento-ferimentos',
@@ -147,25 +199,38 @@ const CALCULATOR_SEARCH_ITEMS = [
       'profilaxia',
       'prego',
       'ferrugem',
+      'queimadura',
     ],
   },
 ];
 
 export function runGlobalSearch(rawQuery: string): GlobalSearchResult[] {
+  // Só tolera erro de digitação quando a busca exata não acha nada
+  const exact = searchAll(rawQuery, false);
+  return exact.length > 0 ? exact : searchAll(rawQuery, true);
+}
+
+function searchAll(rawQuery: string, allowTypo: boolean): GlobalSearchResult[] {
   const query = normalizeText(rawQuery);
   if (!query) return [];
 
-  const tokens = query.split(/\s+/).filter(Boolean);
+  const allTokens = query.split(/\s+/).map(trimPunctuation).filter(Boolean);
+  const meaningful = allTokens.filter((t) => !STOP_WORDS.has(t));
+  const tokens = (meaningful.length > 0 ? meaningful : allTokens).map(expandToken);
+  if (tokens.length === 0) return [];
   const results: GlobalSearchResult[] = [];
 
   const scoreText = (primary: string, secondary: string, keywords: string[]): number => {
     const p = normalizeText(primary);
     const s = normalizeText(secondary);
     const k = keywords.map(normalizeText).join(' ');
-    const full = `${p} ${s} ${k}`;
+    const words = splitWords(`${p} ${s} ${k}`);
 
     // Todos os tokens precisam bater em algum campo
-    if (!tokens.every((t) => full.includes(t))) return 0;
+    const matchesAll = tokens.every((options) =>
+      options.some((token) => words.some((word) => wordMatches(word, token, allowTypo)))
+    );
+    if (!matchesAll) return 0;
 
     let score = 10;
     if (p.startsWith(query)) score += 60;
@@ -236,7 +301,7 @@ export function runGlobalSearch(rawQuery: string): GlobalSearchResult[] {
   for (const calc of CALCULATOR_SEARCH_ITEMS) {
     const drugExtra =
       calc.id === 'anesthetic'
-        ? ANESTHETIC_DRUGS.map((d) => `${d.name} ${d.maxMgPerKg}`).join(' ')
+        ? ANESTHETIC_DRUGS.map((d) => `${d.name} ${d.maxMgPerKg} ${d.concentrations.map((c) => c.label).join(' ')}`).join(' ')
         : '';
     const score = scoreText(calc.title, `${calc.subtitle} ${drugExtra}`, calc.keywords);
     if (score > 0) {

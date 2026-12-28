@@ -75,14 +75,14 @@ function ConductResultCard({ conduct }: { conduct: ProtocolConduct }) {
           <div className="mt-0.5 shrink-0">{palette.icon}</div>
           <div>
             <span
-              className={`inline-block rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${palette.badge}`}
+              className={`inline-block rounded-md px-2 py-0.5 text-xs font-bold uppercase tracking-wider ${palette.badge}`}
             >
               {palette.badgeText}
             </span>
             <h3 className="mt-1 text-base font-extrabold leading-snug text-slate-900 dark:text-white">
               {conduct.title}
             </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+            <p className="mt-1.5 text-[13px] leading-relaxed text-slate-700 dark:text-slate-200">
               {conduct.primaryAction}
             </p>
           </div>
@@ -92,8 +92,8 @@ function ConductResultCard({ conduct }: { conduct: ProtocolConduct }) {
       <div className="space-y-3 p-4">
         {/* Dreno / Packing (quando aplicável) */}
         {conduct.drainOrPacking && (
-          <div className="rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-3 text-xs leading-relaxed text-slate-800 dark:text-slate-100">
-            <div className="mb-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">
+          <div className="rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-3 text-[13px] leading-relaxed text-slate-800 dark:text-slate-100">
+            <div className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">
               <Droplets className="h-3.5 w-3.5" />
               Conduta Específica (Dreno / Raiva)
             </div>
@@ -102,8 +102,8 @@ function ConductResultCard({ conduct }: { conduct: ProtocolConduct }) {
         )}
 
         {/* Antibioticoterapia */}
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-800 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-200">
-          <div className="mb-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-[13px] leading-relaxed text-slate-800 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-200">
+          <div className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
             <Pill className="h-3.5 w-3.5" />
             Antibioticoterapia
           </div>
@@ -116,7 +116,7 @@ function ConductResultCard({ conduct }: { conduct: ProtocolConduct }) {
 
         {/* Passo a passo */}
         <div>
-          <h4 className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <h4 className="mb-1.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             <ClipboardList className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400" />
             Checklist de Conduta
           </h4>
@@ -124,7 +124,7 @@ function ConductResultCard({ conduct }: { conduct: ProtocolConduct }) {
             {conduct.steps.map((step) => (
               <li
                 key={step}
-                className="flex items-start gap-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300"
+                className="flex items-start gap-2 text-[13px] leading-relaxed text-slate-700 dark:text-slate-300"
               >
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-500" />
                 <span>{step}</span>
@@ -136,7 +136,7 @@ function ConductResultCard({ conduct }: { conduct: ProtocolConduct }) {
         {/* Sinais de Alarme */}
         {conduct.redFlags.length > 0 && (
           <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 dark:bg-amber-950/35">
-            <h4 className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+            <h4 className="mb-1.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
               <ShieldAlert className="h-3.5 w-3.5" />
               Alertas &amp; Red Flags
             </h4>
@@ -144,7 +144,7 @@ function ConductResultCard({ conduct }: { conduct: ProtocolConduct }) {
               {conduct.redFlags.map((flag) => (
                 <li
                   key={flag}
-                  className="text-xs leading-relaxed text-amber-950 dark:text-amber-100"
+                  className="text-[13px] leading-relaxed text-amber-950 dark:text-amber-100"
                 >
                   • {flag}
                 </li>
@@ -296,7 +296,7 @@ export function ProtocolsModule({
         <button
           type="button"
           onClick={() => onChangeProtocol('fechamento-ferimentos')}
-          className={`flex items-center justify-center gap-1 rounded-xl px-2 py-2 text-[11px] font-bold transition sm:text-xs ${
+          className={`flex items-center justify-center gap-1 rounded-xl px-2 py-2 text-xs font-bold transition ${
             activeProtocol === 'fechamento-ferimentos'
               ? 'bg-cyan-600 text-white shadow-xs dark:bg-cyan-500 dark:text-slate-950'
               : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
@@ -308,7 +308,7 @@ export function ProtocolsModule({
         <button
           type="button"
           onClick={() => onChangeProtocol('abscessos-cutaneos')}
-          className={`flex items-center justify-center gap-1 rounded-xl px-2 py-2 text-[11px] font-bold transition sm:text-xs ${
+          className={`flex items-center justify-center gap-1 rounded-xl px-2 py-2 text-xs font-bold transition ${
             activeProtocol === 'abscessos-cutaneos'
               ? 'bg-cyan-600 text-white shadow-xs dark:bg-cyan-500 dark:text-slate-950'
               : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
@@ -320,7 +320,7 @@ export function ProtocolsModule({
         <button
           type="button"
           onClick={() => onChangeProtocol('mordeduras-animais')}
-          className={`flex items-center justify-center gap-1 rounded-xl px-2 py-2 text-[11px] font-bold transition sm:text-xs ${
+          className={`flex items-center justify-center gap-1 rounded-xl px-2 py-2 text-xs font-bold transition ${
             activeProtocol === 'mordeduras-animais'
               ? 'bg-cyan-600 text-white shadow-xs dark:bg-cyan-500 dark:text-slate-950'
               : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
@@ -337,7 +337,7 @@ export function ProtocolsModule({
           <div className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-900/60">
             {/* Etapa 1 */}
             <div>
-              <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 1. Grau de Contaminação
               </p>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -347,7 +347,7 @@ export function ProtocolsModule({
                   className={optionBtnClass(contamination === 'limpo')}
                 >
                   <span className="block">Limpo</span>
-                  <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                  <span className="mt-0.5 block text-xs font-normal opacity-75">
                     Vidro, faca limpa, corte doméstico
                   </span>
                 </button>
@@ -357,7 +357,7 @@ export function ProtocolsModule({
                   className={optionBtnClass(contamination === 'contaminado')}
                 >
                   <span className="block">Contaminado</span>
-                  <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                  <span className="mt-0.5 block text-xs font-normal opacity-75">
                     Terra, asfalto, desvitalizado, corpo estranho
                   </span>
                 </button>
@@ -367,7 +367,7 @@ export function ProtocolsModule({
                   className={optionBtnClass(false)}
                 >
                   <span className="block">Mordedura →</span>
-                  <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                  <span className="mt-0.5 block text-xs font-normal opacity-75">
                     Abre o fluxo próprio de mordeduras e raiva
                   </span>
                 </button>
@@ -376,7 +376,7 @@ export function ProtocolsModule({
 
             {/* Etapa 2 */}
             <div>
-              <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 2. Localização Anatômica
               </p>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -386,7 +386,7 @@ export function ProtocolsModule({
                   className={optionBtnClass(location === 'face-couro')}
                 >
                   <span className="block">Face / Couro Cabeludo</span>
-                  <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                  <span className="mt-0.5 block text-xs font-normal opacity-75">
                     Rica vascularização (janela mais tolerante)
                   </span>
                 </button>
@@ -396,7 +396,7 @@ export function ProtocolsModule({
                   className={optionBtnClass(location === 'outras-areas')}
                 >
                   <span className="block">Outras Áreas (Tronco / Membros / Mão / Pé)</span>
-                  <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                  <span className="mt-0.5 block text-xs font-normal opacity-75">
                     Maior risco infeccioso com o tempo
                   </span>
                 </button>
@@ -405,7 +405,7 @@ export function ProtocolsModule({
 
             {/* Etapa 3 */}
             <div>
-              <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 3. Tempo de Evolução
               </p>
               <div className="grid grid-cols-3 gap-2">
@@ -460,7 +460,7 @@ export function ProtocolsModule({
           <div className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-900/60">
             {/* Etapa 1 */}
             <div>
-              <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 1. Avaliação Clínica / Exame Físico
               </p>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -470,7 +470,7 @@ export function ProtocolsModule({
                   className={optionBtnClass(presentation === 'flutuacao')}
                 >
                   <span className="block">Flutuação Clara</span>
-                  <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                  <span className="mt-0.5 block text-xs font-normal opacity-75">
                     Coleção palpável ou confirmada ao USG
                   </span>
                 </button>
@@ -480,7 +480,7 @@ export function ProtocolsModule({
                   className={optionBtnClass(presentation === 'sem-flutuacao')}
                 >
                   <span className="block">Sem Flutuação</span>
-                  <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                  <span className="mt-0.5 block text-xs font-normal opacity-75">
                     Apenas enduração / celulite inicial
                   </span>
                 </button>
@@ -490,7 +490,7 @@ export function ProtocolsModule({
                   className={optionBtnClass(presentation === 'local-alto-risco')}
                 >
                   <span className="block">Local de Alto Risco</span>
-                  <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                  <span className="mt-0.5 block text-xs font-normal opacity-75">
                     Perianal profundo, mão, triângulo face, pescoço
                   </span>
                 </button>
@@ -500,7 +500,7 @@ export function ProtocolsModule({
             {/* Etapa 2 (apenas se flutuação) */}
             {presentation === 'flutuacao' && (
               <div>
-                <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   2. Tamanho / Cavidade do Abscesso
                 </p>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -510,7 +510,7 @@ export function ProtocolsModule({
                     className={optionBtnClass(abscessSize === 'pequeno')}
                   >
                     <span className="block">Pequeno (&lt; 2–3 cm)</span>
-                    <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                    <span className="mt-0.5 block text-xs font-normal opacity-75">
                       Superficial, cavidade única simples
                     </span>
                   </button>
@@ -520,7 +520,7 @@ export function ProtocolsModule({
                     className={optionBtnClass(abscessSize === 'grande')}
                   >
                     <span className="block">Moderado / Grande (&gt; 3–5 cm)</span>
-                    <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                    <span className="mt-0.5 block text-xs font-normal opacity-75">
                       Cavidade profunda, multiloculado ou extensa
                     </span>
                   </button>
@@ -531,7 +531,7 @@ export function ProtocolsModule({
             {/* Etapa 3 (se flutuação ou sem flutuação) */}
             {(presentation === 'flutuacao' || presentation === 'sem-flutuacao') && (
               <div>
-                <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   {presentation === 'flutuacao' ? '3.' : '2.'} Sinais Sistêmicos ou Fatores de Risco
                 </p>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -541,7 +541,7 @@ export function ProtocolsModule({
                     className={optionBtnClass(systemicRisk === 'ausente')}
                   >
                     <span className="block">Ausentes (Hígido / Localizado)</span>
-                    <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                    <span className="mt-0.5 block text-xs font-normal opacity-75">
                       Afebril, imunocompetente, celulite &lt; 5 cm
                     </span>
                   </button>
@@ -551,7 +551,7 @@ export function ProtocolsModule({
                     className={optionBtnClass(systemicRisk === 'presente')}
                   >
                     <span className="block">Presentes (Gravidade / Risco)</span>
-                    <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                    <span className="mt-0.5 block text-xs font-normal opacity-75">
                       Febre/SIRS, celulite &gt; 5 cm, DM, imunossupressão, recidiva
                     </span>
                   </button>
@@ -586,7 +586,7 @@ export function ProtocolsModule({
           <div className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-900/60">
             {/* Etapa 1: Animal */}
             <div>
-              <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 1. Tipo de Animal / Condição
               </p>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -596,7 +596,7 @@ export function ProtocolsModule({
                   className={optionBtnClass(biteAnimal === 'cao-observavel')}
                 >
                   <span className="block">Cão Observável (10 dias)</span>
-                  <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                  <span className="mt-0.5 block text-xs font-normal opacity-75">
                     Sadio, domiciliado, possível acompanhar
                   </span>
                 </button>
@@ -606,7 +606,7 @@ export function ProtocolsModule({
                   className={optionBtnClass(biteAnimal === 'cao-nao-observavel')}
                 >
                   <span className="block">Cão Não Observável / Suspeito</span>
-                  <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                  <span className="mt-0.5 block text-xs font-normal opacity-75">
                     Desconhecido, fugiu, morreu ou sinais de raiva
                   </span>
                 </button>
@@ -616,7 +616,7 @@ export function ProtocolsModule({
                   className={optionBtnClass(biteAnimal === 'gato')}
                 >
                   <span className="block">Gato</span>
-                  <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                  <span className="mt-0.5 block text-xs font-normal opacity-75">
                     Ferida puntiforme — alto risco de Pasteurella
                   </span>
                 </button>
@@ -626,7 +626,7 @@ export function ProtocolsModule({
                   className={optionBtnClass(biteAnimal === 'morcego-silvestre')}
                 >
                   <span className="block">Morcego ou Animal Silvestre</span>
-                  <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                  <span className="mt-0.5 block text-xs font-normal opacity-75">
                     SEMPRE acidente grave (vacina + SAR/IGHAR)
                   </span>
                 </button>
@@ -636,7 +636,7 @@ export function ProtocolsModule({
                   className={`${optionBtnClass(biteAnimal === 'humana')} sm:col-span-2`}
                 >
                   <span className="block">Mordedura Humana ("Fight Bite")</span>
-                  <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                  <span className="mt-0.5 block text-xs font-normal opacity-75">
                     Flora polimicrobiana / Eikenella · Sem profilaxia para raiva
                   </span>
                 </button>
@@ -647,7 +647,7 @@ export function ProtocolsModule({
             {biteAnimal && biteAnimal !== 'morcego-silvestre' && biteAnimal !== 'humana' && (
               <>
                 <div>
-                  <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     2. Localização da Mordedura
                   </p>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -657,7 +657,7 @@ export function ProtocolsModule({
                       className={optionBtnClass(biteLocation === 'face')}
                     >
                       <span className="block">Face / Couro Cabeludo</span>
-                      <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                      <span className="mt-0.5 block text-xs font-normal opacity-75">
                         Classifica acidente como GRAVE (MS)
                       </span>
                     </button>
@@ -667,7 +667,7 @@ export function ProtocolsModule({
                       className={optionBtnClass(biteLocation === 'pescoco-mao-pe')}
                     >
                       <span className="block">Pescoço, Mão, Dedos ou Pé</span>
-                      <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                      <span className="mt-0.5 block text-xs font-normal opacity-75">
                         Classifica acidente como GRAVE (MS)
                       </span>
                     </button>
@@ -677,7 +677,7 @@ export function ProtocolsModule({
                       className={optionBtnClass(biteLocation === 'tronco-membros')}
                     >
                       <span className="block">Tronco, Braço ou Perna</span>
-                      <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                      <span className="mt-0.5 block text-xs font-normal opacity-75">
                         Fora de áreas nobres/terminações nervosas
                       </span>
                     </button>
@@ -685,7 +685,7 @@ export function ProtocolsModule({
                 </div>
 
                 <div>
-                  <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     3. Características do Ferimento
                   </p>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -695,7 +695,7 @@ export function ProtocolsModule({
                       className={optionBtnClass(biteDepth === 'superficial')}
                     >
                       <span className="block">Superficial / Único</span>
-                      <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                      <span className="mt-0.5 block text-xs font-normal opacity-75">
                         Sem dilaceração ou perfuração profunda
                       </span>
                     </button>
@@ -705,7 +705,7 @@ export function ProtocolsModule({
                       className={optionBtnClass(biteDepth === 'profunda-multipla')}
                     >
                       <span className="block">Profundo, Múltiplo ou Extenso</span>
-                      <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                      <span className="mt-0.5 block text-xs font-normal opacity-75">
                         Classifica acidente como GRAVE (MS)
                       </span>
                     </button>

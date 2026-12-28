@@ -73,11 +73,11 @@ export function PersonalNoteBox({
           if (hasChanges) handleSave();
         }}
         placeholder="Ex: Protocolo do meu hospital, preferência do chefe de plantão, agulha disponível na sala..."
-        className="w-full resize-none rounded-lg border border-slate-200 bg-white p-2.5 text-xs leading-relaxed text-slate-800 placeholder:text-slate-400 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500"
+        className="w-full resize-none rounded-lg border border-slate-200 bg-white p-2.5 text-base leading-relaxed sm:text-[13px] text-slate-800 placeholder:text-slate-400 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500"
       />
 
       <div className="mt-2 flex items-center justify-between gap-2">
-        <span className="text-[11px] text-slate-500 dark:text-slate-400">
+        <span className="text-xs text-slate-500 dark:text-slate-400">
           {justSaved ? (
             <span className="inline-flex items-center gap-1 font-medium text-emerald-600 dark:text-emerald-400">
               <Check className="h-3.5 w-3.5" /> Nota salva no dispositivo
@@ -97,7 +97,7 @@ export function PersonalNoteBox({
               type="button"
               onClick={handleClear}
               aria-label="Apagar nota"
-              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium text-slate-500 hover:bg-red-500/10 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400"
+              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-slate-500 hover:bg-red-500/10 hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400"
             >
               <Trash2 className="h-3 w-3" />
               Limpar
@@ -107,7 +107,7 @@ export function PersonalNoteBox({
             type="button"
             onClick={handleSave}
             disabled={!hasChanges}
-            className="rounded-lg bg-cyan-600 px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-cyan-500 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400"
+            className="rounded-lg bg-cyan-600 px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-cyan-500 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400"
           >
             Salvar nota
           </button>

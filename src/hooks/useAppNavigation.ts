@@ -1,0 +1,105 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { ModuleTab } from '../data/types';
+
+/**
+ * Navegação ligada ao histórico do navegador: o botão/gesto "voltar" do celular
+ * fecha a ficha aberta, depois volta ao início, em vez de sair do app.
+ * Profundidade: início = 0, módulo = 1, ficha/fontes = +1.
+ */
+export interface AppNavState {
+  view: 'home' | 'help-sutura';
+  tab: ModuleTab;
+  regionId: string | null;
+  referencesOpen: boolean;
+  updatesOpen: boolean;
+  depth: number;
+}
+
+const HISTORY_KEY = 'vmNav';
+
+const HOME_STATE: AppNavState = {
+  view: 'home',
+  tab: 'suturas',
+  regionId: null,
+  referencesOpen: false,
+  updatesOpen: false,
+  depth: 0,
+};
+
+function readHistory(): AppNavState {
+  const saved = (window.history.state as Record<string, unknown> | null)?.[HISTORY_KEY];
+  return saved ? { ...HOME_STATE, ...(saved as Partial<AppNavState>) } : HOME_STATE;
+}
+
+export function useAppNavigation() {
+  const [nav, setNav] = useState<AppNavState>(readHistory);
+  const navRef = useRef(nav);
+  const goingBack = useRef(false);
+
+  const apply = useCallback((next: AppNavState) => {
+    navRef.current = next;
+    setNav(next);
+  }, []);
+
+  useEffect(() => {
+    window.history.scrollRestoration = 'manual';
+    window.history.replaceState({ [HISTORY_KEY]: navRef.current }, '');
+    const onPopState = () => {
+      goingBack.current = false;
+      apply(readHistory());
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [apply]);
+
+  const write = useCallback(
+    (mode: 'push' | 'replace', changes: Partial<AppNavState>) => {
+      const current = navRef.current;
+      const next = { ...current, ...changes, depth: current.depth + (mode === 'push' ? 1 : 0) };
+      const state = { [HISTORY_KEY]: next };
+      if (mode === 'push') window.history.pushState(state, '');
+      else window.history.replaceState(state, '');
+      apply(next);
+    },
+    [apply]
+  );
+
+  // Evita voltar duas telas em toques repetidos antes do popstate
+  const goBack = useCallback((steps: number) => {
+    if (goingBack.current || steps <= 0) return;
+    goingBack.current = true;
+    window.history.go(-steps);
+  }, []);
+
+  const hasOverlay = () => {
+    const { referencesOpen, updatesOpen, regionId } = navRef.current;
+    return referencesOpen || updatesOpen || regionId !== null;
+  };
+
+  const openModule = useCallback(
+    (tab: ModuleTab) => write('push', { view: 'help-sutura', tab, regionId: null }),
+    [write]
+  );
+  const changeTab = useCallback(
+    (tab: ModuleTab) => write('replace', { tab, regionId: null }),
+    [write]
+  );
+  const openRegion = useCallback(
+    (regionId: string) => write(hasOverlay() ? 'replace' : 'push', { tab: 'suturas', regionId }),
+    [write]
+  );
+  const openReferences = useCallback(
+    () => write(hasOverlay() ? 'replace' : 'push', { referencesOpen: true }),
+    [write]
+  );
+  const openUpdates = useCallback(
+    () => write(hasOverlay() ? 'replace' : 'push', { updatesOpen: true }),
+    [write]
+  );
+  const closeOverlay = useCallback(() => {
+    if (hasOverlay()) goBack(1);
+  }, [goBack]);
+  const goHome = useCallback(() => goBack(navRef.current.depth), [goBack]);
+
+  return { nav, openModule, changeTab, openRegion, openReferences, openUpdates, closeOverlay, goHome };
+}
