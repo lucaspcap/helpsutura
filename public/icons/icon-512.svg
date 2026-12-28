@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="hs-bg" x1="48" y1="32" x2="464" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="hs-accent" x1="80" y1="80" x2="432" y2="432" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="118" fill="url(#hs-bg)"/>
+  <rect x="12" y="12" width="488" height="488" rx="106" stroke="url(#hs-accent)" stroke-opacity="0.6" stroke-width="18"/>
+  <rect x="208" y="104" width="96" height="304" rx="32" fill="url(#hs-accent)" fill-opacity="0.24"/>
+  <rect x="104" y="208" width="304" height="96" rx="32" fill="url(#hs-accent)" fill-opacity="0.24"/>
+  <path d="M168 344L344 168" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="17" stroke-linecap="round" stroke-dasharray="16 32"/>
+  <path d="M176 264L248 336" stroke="url(#hs-accent)" stroke-width="29" stroke-linecap="round"/>
+  <path d="M220 220L292 292" stroke="#ffffff" stroke-width="29" stroke-linecap="round"/>
+  <path d="M264 176L336 248" stroke="url(#hs-accent)" stroke-width="29" stroke-linecap="round"/>
+  <path d="M312 116C364 128 396 168 396 220" stroke="#34d399" stroke-width="21" stroke-linecap="round"/>
+  <circle cx="308" cy="116" r="17" fill="#22d3ee"/>
+</svg>
