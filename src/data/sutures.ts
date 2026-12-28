@@ -278,7 +278,7 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
         level: 'critical',
         title: 'Alto Risco de Sangramento Volumoso',
         description:
-          'Couro cabeludo sangra intensamente e pode causar choque hipovolêmico (especialmente em crianças/idosos). Comprima de imediato e prefira lidocaína COM vasoconstritor se sem contraindicação.',
+          'Couro cabeludo sangra intensamente e pode causar choque hipovolêmico (especialmente em crianças/idosos). Comprima de imediato e prefira lidocaína COM vasoconstritor se sem contraindicação. Evite o vasoconstritor se a ferida estiver contaminada, esmagada ou mal perfundida.',
       },
       {
         level: 'critical',

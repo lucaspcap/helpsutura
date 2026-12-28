@@ -12,7 +12,7 @@
 ## Módulos
 1. **Suturas (Seletor Anatômico):** 9 regiões (Face, Couro Cabeludo, Pescoço, Tronco/Dorso, Braço/Antebraço, Mão/Dedos, Perna/Coxa, Pé/Planta e Mucosas) com fio/calibre, pontos recomendados, dias de retirada, alertas clínicos, favoritos e notas pessoais.
 2. **Fios Cirúrgicos:** Comparativo filtrável (*Todos*, *Absorvíveis*, *Inabsorvíveis*, *Monofilamentar*, *Multifilamentar*, *Favoritos*) cobrindo Nylon, Prolene, Vicryl, Monocryl, PDS, Categute e Algodão/Seda.
-3. **Condutas ("O que fazer"):** Árvores de decisão rápidas para **Fechamento de Ferimentos** e **Abscessos Cutâneos**.
+3. **Condutas ("O que fazer"):** Árvores de decisão rápidas para **Fechamento de Ferimentos**, **Abscessos Cutâneos**, **Mordeduras** e **Queimaduras** (com calculadora de hidratação).
 4. **Calculadoras de Plantão:** **Dose Máxima de Anestésico Local** (Lidocaína e Bupivacaína c/ e s/ vaso, mg e mL com teto absoluto) e **Profilaxia Antitetânica** (protocolo MS/PNI Brasil).
 
 ## Como rodar localmente

@@ -7,16 +7,25 @@ aprovar, remova de lá.
 ## 1. Decisões clínicas (aguardando aprovação do médico responsável)
 
 - [x] **Bupivacaína:** aprovado pelo Dr. Lucas em 28/12/2026. Limite de 2 mg/kg em 4h, até 150 mg em adultos, com ou sem vasoconstritor (bula brasileira da Neocaína). Antes: 175 mg sem vaso; 3 mg/kg e 225 mg com vaso.
-- [ ] **Mordedura de cão na face:** o app admite avaliar fechamento primário até 8–12h, inclusive em laceração profunda. A favor: RCBC 2016 (146 crianças) e 2000 (42 pacientes), sem infecção. Contra: o Guia do MS (2024) não recomenda suturar; se indispensável, pontos isolados. O Caderno 30 abre exceção para ferida extensa com necessidade estética ou funcional.
-- [ ] **Soro antirrábico antes da sutura:** o Guia do MS (2024) manda infiltrar 1 hora antes. O app diz só "antes". Sugestão: incluir o intervalo.
+- [x] **Queimaduras (conduta nova, `src/data/burns.ts`):** aprovado pelo Dr. Lucas em 28/12/2026. Decisões:
+  - **Hidratação no adulto:** RESOLVIDO, aprovado pelo Dr. Lucas em 28/12/2026. Iniciar com 2 mL/kg/% e mostrar 4 como "Alternativa: Parkland".
+  - **Criança:** RESOLVIDO, aprovado pelo Dr. Lucas em 28/12/2026. Metade em 8 horas e metade em 16 horas, com o aviso de definir a manutenção com o centro de queimados. O comitê de pediatria da SBQ (2026) fala em 16 horas.
+  - **Chegada tardia:** RESOLVIDO, aprovado pelo Dr. Lucas em 28/12/2026. A calculadora não corrige o atraso; avisa para individualizar e descontar o volume já recebido.
+  - **Transferência:** RESOLVIDO, aprovado pelo Dr. Lucas em 28/12/2026. Contato com o centro a partir de 10% em qualquer idade (ABA), com os critérios de transferência do MS na tela.
+  - **Curativo:** RESOLVIDO, aprovado pelo Dr. Lucas em 28/12/2026. Gaze não aderente com vaselina como opção simples (manual da SBQ, 2021); sulfadiazina de prata segue como alternativa.
+  - **Bolhas:** RESOLVIDO, aprovado pelo Dr. Lucas em 28/12/2026. Mantido não romper no primeiro atendimento. A SBQ orienta não romper no primeiro atendimento; a AAFP aceita desbridar as maiores que 6 mm ou sobre articulação.
+  - **Prática geral, ainda sem fonte:** textos mantidos, aprovado pelo Dr. Lucas em 28/12/2026. Clorexidina longe de olhos e ouvidos, e hipotensão precoce como sinal de outro trauma. Fontes encontradas para as outras duas: não neutralizar produto químico (manual da SBQ, 2021, que registra controvérsia) e limite da oximetria no monóxido de carbono (SBQ, 2026).
+  - **Irrigação na queimadura química:** RESOLVIDO, aprovado pelo Dr. Lucas em 28/12/2026. Irrigar por 30 minutos ou mais em todos os casos, com aviso para ligar à toxicologia, sem atrasar a irrigação, em caso de fenol, cal, ácido sulfúrico concentrado ou ácido muriático (manual da SBQ, 2021).
+  - **Analgesia:** publicar sem doses, aprovado pelo Dr. Lucas em 28/12/2026. Avaliar em outra versão; o MS e a SBQ trazem doses de dipirona e morfina com valores diferentes.
+- [x] **Mordedura de cão na face:** aprovado pelo Dr. Lucas em 28/12/2026. Mantida a opção de fechar até 8–12h, com aviso de que o MS não recomenda suturar e, se indispensável, orienta pontos isolados.
+- [x] **Soro antirrábico antes da sutura:** aprovado pelo Dr. Lucas em 28/12/2026. Infiltrar 1 hora antes, conforme o Guia do MS (2024).
 - [ ] **Teto do soro antirrábico (SAR 3.000 UI, IGHAR 1.500 UI):** não aparece no Guia do MS (2024), que traz só 40 e 20 UI/kg. Decidir se mantém.
-- [ ] **Face/couro cabeludo contaminado entre 8 e 24h:** passou de "não suturar" para decisão individualizada.
-- [ ] **Intoxicação por anestésico local (LAST):** emulsão lipídica 20%, bolus 1,5 mL/kg, infusão 0,25 mL/kg/min, máximo 12 mL/kg. O artigo brasileiro (ABCD, 2012) traz o mesmo bolus e infusão, com limite de 10 mL/kg em 30 minutos.
-- [ ] **Animal silvestre:** o app trata todo acidente como grave. Confirmado pela regra nacional: o Guia do MS (2024, vol. 3) classifica sempre como grave. Falta só o ok do médico.
-- [ ] **Antibiótico em abscesso pequeno drenado:** o app diz que geralmente não precisa abaixo de 2–3 cm. O Caderno 30 do MS (2011) apoia drenagem isolada no abscesso simples. O UpToDate (2026) sugere antibiótico após toda drenagem e aceita não usar em pessoa saudável com abscesso < 2 cm.
-- [ ] **Ferida contaminada na face entre 12 e 24h:** o app permite individualizar. O UpToDate (2025) aceita cabeça/pescoço até 24h, mas orienta evitar fechar feridas contaminadas depois de 12h.
+- [x] **Face/couro cabeludo contaminado:** aprovado pelo Dr. Lucas em 28/12/2026. Entre 8 e 12h, individualizar. Depois de 12h, evitar fechar e programar fechamento retardado.
+- [x] **Intoxicação por anestésico local (LAST):** aprovado pelo Dr. Lucas em 28/12/2026. Mantido o máximo de 12 mL/kg de emulsão lipídica 20%.
+- [x] **Animal silvestre:** aprovado pelo Dr. Lucas em 28/12/2026. Sempre acidente grave, conforme o Guia do MS (2024).
+- [x] **Antibiótico em abscesso pequeno drenado:** aprovado pelo Dr. Lucas em 28/12/2026. Dispensado de rotina só abaixo de 2 cm, em pessoa saudável.
 - [ ] **Retirada de pontos:** o app usa 12–14 dias (dorso), 10–14 (mão, coxa, joelho) e 14 (pré-tibial), perto da AAFP (10–14). O UpToDate (2025) indica 7–10 no tronco, 8–10 no membro inferior e 10–14 na palma. O Caderno 30 do MS (2011) indica 5 na face, 10–12 em membros inferiores e articulações e 7 nas outras regiões.
-- [ ] **Vasoconstritor em ferida traumática:** o Caderno 30 do MS (2011) orienta evitar. O app permite lidocaína com vaso. Conferir.
+- [x] **Vasoconstritor em ferida traumática:** aprovado pelo Dr. Lucas em 28/12/2026. Aviso para evitar em ferida contaminada, esmagada ou mal perfundida; ferida limpa segue igual.
 - [ ] **Caderno 30 e lidocaína:** o texto cita 7–10 mg/kg, acima da bula (4,5 sem vaso e 7 com vaso). O app segue a bula; não adotar o valor do Caderno.
 - [ ] **Sabiston (22ª ed.):** os capítulos vieram do sumário da editora; o texto não foi lido. Conferir no livro.
 - [ ] **UpToDate:** só cinco tópicos estavam abertos por inteiro (sutura de pele, avaliação de feridas, abscesso, tétano e grampos). Dos demais, foram vistos título, data e sumário. Conferir com assinatura.
@@ -33,5 +42,5 @@ aprovar, remova de lá.
 
 - [ ] Contador de favoritos clicável.
 - [ ] Backup/exportação das notas pessoais.
-- [ ] Conteúdo novo: cola cirúrgica e queimaduras.
+- [ ] Conteúdo novo: cola cirúrgica.
 - [ ] Doses pediátricas de antibióticos (hoje há só o aviso de dose para adultos).

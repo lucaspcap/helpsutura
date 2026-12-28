@@ -38,42 +38,22 @@ interface HomeAppTile {
   targetTab?: ModuleTab;
 }
 
+const HELP_SUTURA_SECTIONS: { tab: ModuleTab; label: string; icon: typeof Scissors }[] = [
+  { tab: 'suturas', label: 'Suturas', icon: Scissors },
+  { tab: 'fios', label: 'Fios', icon: Layers },
+  { tab: 'condutas', label: 'Condutas', icon: GitBranch },
+  { tab: 'calculadoras', label: 'Calculadoras', icon: Calculator },
+];
+
 const HOME_APPS: HomeAppTile[] = [
   {
     id: 'help-sutura',
     label: 'Help Sutura',
-    subtitle: '15 regiões anatômicas',
+    subtitle: 'Suturas, fios e condutas',
     gradient: 'from-cyan-400 via-cyan-500 to-emerald-500',
     icon: Scissors,
     status: 'active',
     targetTab: 'suturas',
-  },
-  {
-    id: 'fios',
-    label: 'Guia de Fios',
-    subtitle: 'Absorção e planos',
-    gradient: 'from-emerald-400 to-teal-600',
-    icon: Layers,
-    status: 'active',
-    targetTab: 'fios',
-  },
-  {
-    id: 'condutas',
-    label: 'Condutas PS',
-    subtitle: 'Feridas · Abscesso · Raiva',
-    gradient: 'from-amber-400 to-orange-500',
-    icon: GitBranch,
-    status: 'active',
-    targetTab: 'condutas',
-  },
-  {
-    id: 'calculadoras',
-    label: 'Calculadoras',
-    subtitle: 'Anestésico · Tétano',
-    gradient: 'from-sky-400 to-blue-600',
-    icon: Calculator,
-    status: 'active',
-    targetTab: 'calculadoras',
   },
   {
     id: 'prescricoes',
@@ -167,34 +147,41 @@ export function VeteranoHomeScreen({
           </div>
         </div>
 
-        {/* Widget destaque estilo iOS — Acesso rápido ao Help Sutura */}
-        <button
-          type="button"
-          onClick={() => onOpenHelpSutura('suturas')}
-          className="group mb-7 flex w-full items-center justify-between gap-3 rounded-3xl border border-cyan-500/30 bg-white/85 p-4 text-left shadow-lg shadow-slate-900/5 backdrop-blur-xl transition hover:border-cyan-400/60 active:scale-[0.98] dark:border-cyan-500/25 dark:bg-slate-900/80 dark:shadow-black/30"
+        {/* Help Sutura: um único app com suturas, fios, condutas e calculadoras */}
+        <section
+          aria-label="Help Sutura"
+          className="mb-7 rounded-3xl border border-cyan-500/30 bg-white/85 p-4 shadow-lg shadow-slate-900/5 backdrop-blur-xl dark:border-cyan-500/25 dark:bg-slate-900/80 dark:shadow-black/30"
         >
-          <div className="flex items-center gap-3.5">
+          <button
+            type="button"
+            onClick={() => onOpenHelpSutura('suturas')}
+            className="flex w-full items-center gap-3.5 text-left transition active:scale-[0.98]"
+          >
             <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 via-cyan-500 to-emerald-500 text-slate-950 shadow-md shadow-cyan-500/30">
               <Scissors className="h-6.5 w-6.5 stroke-[2.4]" />
             </div>
             <div>
-              <div className="flex items-center gap-1.5">
-                <span className="text-sm font-extrabold text-slate-900 dark:text-white">
-                  Help Sutura
-                </span>
-                <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
-                  Disponível
-                </span>
-              </div>
+              <span className="text-base font-extrabold text-slate-900 dark:text-white">Help Sutura</span>
               <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                15 regiões · Fios · Condutas · Mordeduras · Doses
+                Feridas, abscessos, mordeduras e queimaduras
               </p>
             </div>
+          </button>
+
+          <div className="mt-3.5 grid grid-cols-2 gap-2">
+            {HELP_SUTURA_SECTIONS.map(({ tab, label, icon: Icon }) => (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => onOpenHelpSutura(tab)}
+                className="flex min-h-11 items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2 text-left text-xs min-[360px]:px-3 min-[360px]:text-[13px] font-bold text-slate-800 transition active:scale-[0.97] dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100"
+              >
+                <Icon className="h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400" />
+                {label}
+              </button>
+            ))}
           </div>
-          <span className="hidden shrink-0 rounded-xl bg-cyan-500/15 px-3 py-1.5 text-xs font-bold text-cyan-700 transition min-[360px]:inline group-hover:bg-cyan-500 group-hover:text-slate-950 dark:text-cyan-300">
-            Abrir
-          </span>
-        </button>
+        </section>
 
         {/* Grade de Apps estilo iPhone (4 colunas) */}
         <div className="mb-3 flex items-center justify-between px-1">
@@ -276,7 +263,7 @@ export function VeteranoHomeScreen({
 
       {/* Dock flutuante estilo iPhone */}
       <div className="fixed bottom-4 left-1/2 z-40 w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 pb-safe">
-        <div className="grid grid-cols-4 gap-2 rounded-[26px] border border-slate-200/80 bg-white/80 p-2.5 shadow-2xl shadow-slate-900/15 backdrop-blur-xl dark:border-slate-700/70 dark:bg-slate-900/80 dark:shadow-black/50">
+        <div className="grid grid-cols-3 gap-2 rounded-[26px] border border-slate-200/80 bg-white/80 p-2.5 shadow-2xl shadow-slate-900/15 backdrop-blur-xl dark:border-slate-700/70 dark:bg-slate-900/80 dark:shadow-black/50">
           <button
             type="button"
             onClick={() => onOpenHelpSutura('suturas')}
@@ -285,17 +272,6 @@ export function VeteranoHomeScreen({
           >
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 to-emerald-500 text-slate-950 shadow-sm">
               <Scissors className="h-5.5 w-5.5 stroke-[2.3]" />
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onOpenHelpSutura('condutas')}
-            aria-label="Abrir Condutas"
-            className="flex flex-col items-center justify-center gap-1 transition active:scale-90"
-          >
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-sm">
-              <GitBranch className="h-5.5 w-5.5 stroke-[2.2]" />
             </div>
           </button>
 

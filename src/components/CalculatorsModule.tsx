@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import {
   ANESTHETIC_DRUGS,
+  VASOCONSTRICTOR_WARNING,
   evaluateTetanusProphylaxis,
   floorTo,
   type TetanusLastDose,
@@ -338,6 +339,13 @@ export function CalculatorsModule({
                 <p className="leading-relaxed text-slate-600 dark:text-slate-300">
                   {selectedDrug.clinicalNote}
                 </p>
+
+                {selectedDrug.hasVasoconstrictor && (
+                  <p className="flex items-start gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-[13px] leading-relaxed text-amber-950 dark:text-amber-100">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                    <span>{VASOCONSTRICTOR_WARNING}</span>
+                  </p>
+                )}
 
                 {/* Alerta LAST */}
                 <div className="flex items-start gap-2 rounded-xl border border-red-500/35 bg-red-500/8 p-3 text-red-950 dark:bg-red-950/35 dark:text-red-100">

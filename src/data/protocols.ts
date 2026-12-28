@@ -7,13 +7,16 @@ import type { AnestheticDrug, ClinicalReference, ProtocolConduct } from './types
 // Mordeduras têm fluxo próprio (evaluateAnimalBite): uma única fonte de conduta evita contradições.
 export type WoundContamination = 'limpo' | 'contaminado';
 export type WoundLocation = 'face-couro' | 'outras-areas';
-export type WoundTime = 'lt-8h' | '8-24h' | 'gt-24h';
+export type WoundTime = 'lt-8h' | '8-12h' | '12-24h' | 'gt-24h';
 
 export interface WoundDecisionInput {
   contamination: WoundContamination;
   location: WoundLocation;
   time: WoundTime;
 }
+
+export const VASOCONSTRICTOR_WARNING =
+  'Anestésico COM vasoconstritor: evitar em ferida contaminada, esmagada ou mal perfundida. A isquemia local favorece infecção.';
 
 const WOUND_REFS_BASE: ClinicalReference[] = [
   {
@@ -67,7 +70,7 @@ export function evaluateWoundClosure(input: WoundDecisionInput): ProtocolConduct
       };
     }
 
-    if (time === '8-24h') {
+    if (time === '8-12h' || time === '12-24h') {
       if (isFace) {
         return {
           title: 'Fechamento Primário (Janela Estendida Facial)',
@@ -149,6 +152,7 @@ export function evaluateWoundClosure(input: WoundDecisionInput): ProtocolConduct
           'Profilaxia antitetânica obrigatória (ferimento de ALTO RISCO).',
         ],
         redFlags: [
+          VASOCONSTRICTOR_WARNING,
           'Atenção a corpos estranhos retidos (vidro, madeira, asfalto).',
           'Vigilância precoce de sinais flogísticos em 24–48h.',
         ],
@@ -171,6 +175,7 @@ export function evaluateWoundClosure(input: WoundDecisionInput): ProtocolConduct
         'Profilaxia antitetânica OBRIGATÓRIA (ferimento de ALTO RISCO — checar dT + SAT/IGHAT).',
       ],
       redFlags: [
+        VASOCONSTRICTOR_WARNING,
         'Fratura exposta, exposição tendínea/articular ou esmagamento grave: ortopedia/cirurgia + ATB EV imediato.',
         'Dor desproporcional, crepitação ou necrose rápida: suspeitar infecção necrosante!',
       ],
@@ -179,13 +184,13 @@ export function evaluateWoundClosure(input: WoundDecisionInput): ProtocolConduct
     };
   }
 
-  // Contaminado 8–24h em face/couro cabeludo: decisão individualizada
-  if (isFace && time === '8-24h') {
+  // Contaminado 8–12h em face/couro cabeludo: decisão individualizada
+  if (isFace && time === '8-12h') {
     return {
       title: 'Individualizar: Fechamento Criterioso ou Primário Retardado',
       severity: 'attention',
       primaryAction:
-        'Na face/couro cabeludo entre 8–24h, a contaminação aumenta o risco, mas a vascularização rica permite individualizar. Considerar fechamento SOMENTE se, após irrigação e desbridamento, a ferida ficar limpa, viável e sem sinais de infecção. Caso contrário, manter aberta e programar fechamento primário retardado. Na dúvida, discutir com Cirurgia Plástica/Geral.',
+        'Na face/couro cabeludo entre 8–12h, a contaminação aumenta o risco, mas a vascularização rica permite individualizar. Considerar fechamento SOMENTE se, após irrigação e desbridamento, a ferida ficar limpa, viável e sem sinais de infecção. Caso contrário, manter aberta e programar fechamento primário retardado. Na dúvida, discutir com Cirurgia Plástica/Geral.',
       antibioticRecommendation:
         'Considerar ATB por 5 dias se contaminação pesada (terra/fezes/cavidade oral) ou comorbidades: Amoxicilina-Clavulanato 875/125 mg 12/12h ou Cefalexina 500 mg 6/6h.',
       steps: [
@@ -196,10 +201,32 @@ export function evaluateWoundClosure(input: WoundDecisionInput): ProtocolConduct
         'Checar profilaxia antitetânica (ferimento de ALTO RISCO).',
       ],
       redFlags: [
+        VASOCONSTRICTOR_WARNING,
         'Secreção purulenta, celulite, tecido desvitalizado ou detrito residual: NÃO fechar.',
         'Paciente diabético, imunossuprimido ou sem garantia de retorno: preferir não fechar.',
       ],
       followUp: 'Reavaliação obrigatória em 24–48h, com ou sem sutura.',
+      references: WOUND_REFS_BASE,
+    };
+  }
+
+  // Contaminado 12–24h em face/couro cabeludo: não fechar agora
+  if (isFace && time === '12-24h') {
+    return {
+      title: 'Evitar Fechar Agora — Manter Aberta e Programar Fechamento Retardado',
+      severity: 'urgent',
+      primaryAction:
+        'Ferida contaminada com mais de 12h, mesmo na face/couro cabeludo: evitar o fechamento primário. Irrigar, desbridar, manter aberta e reavaliar em 3–5 dias para fechamento primário retardado. Se houver prejuízo estético ou funcional importante, discutir com Cirurgia Plástica/Geral.',
+      antibioticRecommendation:
+        'Considerar ATB por 5 dias se contaminação pesada (terra/fezes/cavidade oral) ou comorbidades: Amoxicilina-Clavulanato 875/125 mg 12/12h ou Cefalexina 500 mg 6/6h.',
+      steps: [
+        'Irrigação de alto volume com SF 0,9% (mínimo 500 mL) + remoção de todos os detritos.',
+        'Desbridamento econômico de tecido inviável.',
+        'Curativo estéril e reavaliação em 3–5 dias para fechamento retardado, se a ferida estiver limpa.',
+        'Checar profilaxia antitetânica (ferimento de ALTO RISCO).',
+      ],
+      redFlags: [VASOCONSTRICTOR_WARNING, 'Secreção purulenta, celulite, febre ou dor crescente: tratar infecção e NÃO fechar.'],
+      followUp: 'Reavaliação obrigatória em 24–48h.',
       references: WOUND_REFS_BASE,
     };
   }
@@ -209,7 +236,7 @@ export function evaluateWoundClosure(input: WoundDecisionInput): ProtocolConduct
     title: 'NÃO Suturar — Segunda Intenção + Desbridamento + Avaliar ATB',
     severity: 'urgent',
     primaryAction:
-      'Não realizar fechamento primário. Ferimento contaminado com evolução prolongada (> 8h; na face/couro cabeludo, > 24h) apresenta alto risco de abscesso, deiscência e celulite se fechado.',
+      'Não realizar fechamento primário. Ferimento contaminado com evolução prolongada (> 8h; na face/couro cabeludo, > 12h) apresenta alto risco de abscesso, deiscência e celulite se fechado.',
     antibioticRecommendation:
       'ATB altamente recomendado se sinais flogísticos, contaminação grosseira, extremidades (mão/pé) ou comorbidades: Amoxicilina-Clavulanato 875/125 mg 12/12h (ou Cefalexina + Metronidazol se anaeróbios) por 5–7 dias.',
     steps: [
@@ -218,6 +245,7 @@ export function evaluateWoundClosure(input: WoundDecisionInput): ProtocolConduct
       'Profilaxia antitetânica OBRIGATÓRIA (ferimento de ALTO RISCO).',
     ],
     redFlags: [
+      VASOCONSTRICTOR_WARNING,
       'Febre, linfangite, dor intensa progressiva ou flutuação -> drenagem cirúrgica / ATB EV.',
     ],
     followUp: 'Reavaliação em 24–48h para vigiar progressão de celulite.',
@@ -331,19 +359,19 @@ export function evaluateAbscess(input: AbscessDecisionInput): ProtocolConduct {
     title: hasRisk
       ? 'Incisão e Drenagem (I&D) + ATB Sistêmico Obrigatório'
       : isLarge
-        ? 'Incisão e Drenagem (I&D) + Dreno/Mecha + Avaliar ATB'
+        ? 'Incisão e Drenagem (I&D) + Avaliar ATB e Dreno/Mecha'
         : 'Incisão e Drenagem (I&D) Simples (Padrão-Ouro)',
     severity: hasRisk ? 'urgent' : 'routine',
     primaryAction:
       'Tratamento definitivo é INCISÃO E DRENAGEM (I&D) ampla no ponto de maior flutuação, com quebra de todas as loculações internas.',
     drainOrPacking: isLarge
-      ? 'Cavidade > 3–5 cm ou profunda: indicar DRENO DE PENROSE (fixado com ponto na borda da pele) ou MECHA FROUXA de gaze estéril apenas para impedir fechamento precoce do óstio cutâneo (não socar com pressão excessiva). Retirar/reavaliar em 24–48h.'
-      : 'Abscesso pequeno (< 2–3 cm) bem drenado: NÃO há necessidade rotineira de tamponar com gaze (mais dor sem reduzir recidiva). Manter curativo absorvente e banhos/lavagem local.',
+      ? 'Cavidade > 3–5 cm ou profunda: indicar DRENO DE PENROSE (fixado com ponto na borda da pele) ou MECHA FROUXA de gaze estéril apenas para impedir fechamento precoce do óstio cutâneo (não socar com pressão excessiva). Retirar/reavaliar em 24–48h. Cavidade menor e rasa: sem necessidade rotineira de tamponar.'
+      : 'Abscesso pequeno (< 2 cm) bem drenado: NÃO há necessidade rotineira de tamponar com gaze (mais dor sem reduzir recidiva). Manter curativo absorvente e banhos/lavagem local.',
     antibioticRecommendation: hasRisk
       ? 'ATB OBRIGATÓRIO (5–7 dias) cobrindo CA-MRSA: Sulfametoxazol-Trimetoprima 800/160 mg VO 12/12h OU Clindamicina 300–600 mg VO 8/8h OU Doxiciclina 100 mg VO 12/12h. Se febre alta/taquicardia/SIRS ou celulite muito extensa: internar para ATB EV.'
       : isLarge
-        ? 'Em imunocompetente sem sinais sistêmicos, drenagem eficaz é a base; porém em abscessos > 2–3 cm (especialmente em alta prevalência de CA-MRSA), muitos protocolos associam curso curto (5 dias) de SMX-TMP 800/160 mg 12/12h ou Clindamicina 300 mg 8/8h para reduzir recidiva.'
-        : 'Imunocompetente, abscesso simples pequeno (< 2–3 cm), sem celulite extensa nem febre: geralmente NÃO necessita antibiótico sistêmico após drenagem adequada.',
+        ? 'Em imunocompetente sem sinais sistêmicos, drenagem eficaz é a base; porém em abscessos a partir de 2 cm (especialmente em alta prevalência de CA-MRSA), muitos protocolos associam curso curto (5 dias) de SMX-TMP 800/160 mg 12/12h ou Clindamicina 300 mg 8/8h para reduzir recidiva.'
+        : 'Pessoa saudável, com abscesso simples pequeno (< 2 cm), sem celulite extensa nem febre: geralmente NÃO necessita antibiótico sistêmico após drenagem adequada.',
     steps: [
       'Anestesia local em "bloqueio de campo" ao redor do abscesso + infiltração suave no teto (meio ácido reduz ação da lidocaína — respeitar dose máxima).',
       'Incisão linear ou elíptica generosa (lâmina 11 ou 15) seguindo as linhas de tensão da pele (evitar punção minúscula que fecha em horas).',
@@ -356,7 +384,7 @@ export function evaluateAbscess(input: AbscessDecisionInput): ProtocolConduct {
       'Suspeita de pseudoaneurisma (massa pulsátil em região inguinal/cervical ou usuário de droga EV): JAMAIS incisar sem USG Doppler!',
     ],
     followUp: isLarge
-      ? 'Retorno obrigatório em 24–48h para revisão do dreno de Penrose / retirada de mecha.'
+      ? 'Retorno obrigatório em 24–48h para revisar a cavidade e o dreno/mecha, se usados.'
       : 'Reavaliação em 48–72h (ou antes se piora). Orientar higiene local com água e sabonete neutro.',
     references: ABSCESS_REFS,
   };
@@ -421,7 +449,7 @@ const ANIMAL_BITE_REFS: ClinicalReference[] = [
 
 // Mordedura de cão em face: mesma regra para cão observável e não observável
 const DOG_FACE_CLOSURE =
-  'Em FACE/couro cabeludo (até 8–12h, sem sinais de infecção): após irrigação exaustiva e desbridamento cuidadoso, o fechamento primário pode ser considerado, inclusive em lacerações profundas. Laceração extensa, perda de tecido, lesão de pálpebra, nariz, orelha, lábio, nervo facial ou ducto parotídeo: avaliação da Cirurgia Plástica/Bucomaxilofacial. Perfuração puntiforme, tecido esmagado, infecção ou evolução mais longa: não fechar sem avaliação especializada.';
+  'Em FACE/couro cabeludo (até 8–12h, sem sinais de infecção): após irrigação exaustiva e desbridamento cuidadoso, o fechamento primário pode ser considerado, inclusive em lacerações profundas. Laceração extensa, perda de tecido, lesão de pálpebra, nariz, orelha, lábio, nervo facial ou ducto parotídeo: avaliação da Cirurgia Plástica/Bucomaxilofacial. Perfuração puntiforme, tecido esmagado, infecção ou evolução mais longa: não fechar sem avaliação especializada. ATENÇÃO: o Ministério da Saúde não recomenda suturar mordeduras; se for indispensável, apenas aproximar as bordas com pontos isolados.';
 
 export function evaluateAnimalBite(input: AnimalBiteInput): ProtocolConduct {
   const { animal, location, depth } = input;
@@ -542,7 +570,7 @@ export function evaluateAnimalBite(input: AnimalBiteInput): ProtocolConduct {
       : 'Cão Não Observável (LEVE) — Vacina Antirrábica (4 Doses) + Limpeza',
     severity: 'urgent',
     primaryAction: isFace
-      ? 'Lavar imediatamente com água e sabão. Infiltrar SAR/IGHAR na ferida ANTES de qualquer sutura. ' + DOG_FACE_CLOSURE
+      ? 'Lavar imediatamente com água e sabão. Se a sutura for indispensável, infiltrar SAR/IGHAR na ferida 1 HORA ANTES de suturar. ' + DOG_FACE_CLOSURE
       : 'Lavar imediatamente com água e sabão + irrigação copiosa com SF 0,9%. Evitar fechamento primário.',
     drainOrPacking: isSevereAccident
       ? 'RAIVA (MS 2022 — Acidente GRAVE): Iniciar IMEDIATAMENTE Vacina antirrábica 4 doses (dias 0, 3, 7 e 14) + SAR (40 UI/kg, máx. 3.000 UI) ou IGHAR (20 UI/kg, máx. 1.500 UI) infiltrado dentro e ao redor da ferida. Notificação compulsória SINAN.'
@@ -553,7 +581,7 @@ export function evaluateAnimalBite(input: AnimalBiteInput): ProtocolConduct {
     steps: [
       'Lavagem exaustiva com água e sabão + irrigação sob pressão com SF 0,9%.',
       isSevereAccident
-        ? 'Infiltrar SAR/IGHAR nas bordas da ferida antes de qualquer aproximação; aplicar vacina em grupo muscular diferente.'
+        ? 'Infiltrar SAR/IGHAR nas bordas da ferida, 1 hora antes de qualquer sutura; aplicar vacina em grupo muscular diferente.'
         : 'Aplicar 1ª dose da vacina antirrábica (dia 0) e agendar dias 3, 7 e 14.',
       'Checar Profilaxia Antitetânica (ferimento de alto risco).',
       'Preencher ficha de notificação compulsória (SINAN).',

@@ -31,6 +31,18 @@ const MASTER_REFERENCES = [
         detail: 'Emulsão lipídica na intoxicação por anestésico local.',
       },
       {
+        title: 'Sociedade Brasileira de Queimaduras — Recomendações para o tratamento de queimaduras (2026)',
+        detail: 'Primeiras 72 horas: resfriamento, hidratação, antibiótico e via aérea.',
+      },
+      {
+        title: 'Sociedade Brasileira de Queimaduras e ESCS — Manual de Queimaduras para Estudantes (2021)',
+        detail: 'Curativo conforme a profundidade e cuidados na queimadura química.',
+      },
+      {
+        title: 'Ministério da Saúde e CFM — Cartilha para tratamento de emergência das queimaduras (2012)',
+        detail: 'Classificação, hidratação e critérios de transferência.',
+      },
+      {
         title: 'Medicina, Ribeirão Preto (USP, 2011) e Vittalle (FURG, 2021)',
         detail: 'Fios, materiais e técnicas de sutura.',
       },

@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   ClipboardList,
   Droplets,
+  Flame,
   OctagonAlert,
   PawPrint,
   Pill,
@@ -25,11 +26,17 @@ import {
   type WoundLocation,
   type WoundTime,
 } from '../data/protocols';
+import type { BurnInput } from '../data/burns';
 import type { PersistableItemType, ProtocolConduct } from '../data/types';
+import { BurnFlow, EMPTY_BURN } from './BurnFlow';
 import { PersonalNoteBox } from './PersonalNoteBox';
 import { ReferencesBox } from './ReferencesBox';
 
-export type ActiveProtocolId = 'fechamento-ferimentos' | 'abscessos-cutaneos' | 'mordeduras-animais';
+export type ActiveProtocolId =
+  | 'fechamento-ferimentos'
+  | 'abscessos-cutaneos'
+  | 'mordeduras-animais'
+  | 'queimaduras';
 
 interface ProtocolsModuleProps {
   activeProtocol: ActiveProtocolId;
@@ -95,7 +102,7 @@ function ConductResultCard({ conduct }: { conduct: ProtocolConduct }) {
           <div className="rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-3 text-[13px] leading-relaxed text-slate-800 dark:text-slate-100">
             <div className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">
               <Droplets className="h-3.5 w-3.5" />
-              Conduta Específica (Dreno / Raiva)
+              {conduct.specificLabel ?? 'Conduta Específica (Dreno / Raiva)'}
             </div>
             <p>{conduct.drainOrPacking}</p>
           </div>
@@ -108,10 +115,12 @@ function ConductResultCard({ conduct }: { conduct: ProtocolConduct }) {
             Antibioticoterapia
           </div>
           <p>{conduct.antibioticRecommendation}</p>
-          <p className="mt-2 border-t border-slate-200 pt-2 font-semibold text-amber-800 dark:border-slate-800 dark:text-amber-300">
-            Doses para ADULTOS. Em crianças, calcular por peso conforme protocolo pediátrico. Conferir
-            alergias, gestação/lactação e função renal antes de prescrever.
-          </p>
+          {!conduct.noAntibioticDose && (
+            <p className="mt-2 border-t border-slate-200 pt-2 font-semibold text-amber-800 dark:border-slate-800 dark:text-amber-300">
+              Doses para ADULTOS. Em crianças, calcular por peso conforme protocolo pediátrico. Conferir
+              alergias, gestação/lactação e função renal antes de prescrever.
+            </p>
+          )}
         </div>
 
         {/* Passo a passo */}
@@ -189,6 +198,9 @@ export function ProtocolsModule({
   const [biteLocation, setBiteLocation] = useState<BiteLocation | null>(null);
   const [biteDepth, setBiteDepth] = useState<BiteDepth | null>(null);
 
+  // Estado do fluxo 4: Queimaduras
+  const [burn, setBurn] = useState<BurnInput>(EMPTY_BURN);
+
   useEffect(() => {
     // Limpa seleções incompatíveis quando muda a apresentação do abscesso
     if (presentation === 'local-alto-risco') {
@@ -255,6 +267,8 @@ export function ProtocolsModule({
       setPresentation(null);
       setAbscessSize(null);
       setSystemicRisk(null);
+    } else if (activeProtocol === 'queimaduras') {
+      setBurn(EMPTY_BURN);
     } else {
       setBiteAnimal(null);
       setBiteLocation(null);
@@ -277,7 +291,7 @@ export function ProtocolsModule({
             Árvore de Decisão ("O que fazer")
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Responda em até 3 toques para obter a conduta imediata de plantão.
+            Responda em poucos toques para obter a conduta imediata de plantão.
           </p>
         </div>
 
@@ -291,8 +305,8 @@ export function ProtocolsModule({
         </button>
       </div>
 
-      {/* Seletor entre os 3 fluxos */}
-      <div className="mb-4 grid grid-cols-3 gap-1.5 rounded-2xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-slate-900">
+      {/* Seletor entre os 4 fluxos */}
+      <div className="mb-4 grid grid-cols-2 sm:grid-cols-4 gap-1.5 rounded-2xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-slate-900">
         <button
           type="button"
           onClick={() => onChangeProtocol('fechamento-ferimentos')}
@@ -328,6 +342,18 @@ export function ProtocolsModule({
         >
           <PawPrint className="h-3.5 w-3.5 shrink-0" />
           <span className="truncate">Mordeduras</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => onChangeProtocol('queimaduras')}
+          className={`flex items-center justify-center gap-1 rounded-xl px-2 py-2 text-xs font-bold transition ${
+            activeProtocol === 'queimaduras'
+              ? 'bg-cyan-600 text-white shadow-xs dark:bg-cyan-500 dark:text-slate-950'
+              : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+          }`}
+        >
+          <Flame className="h-3.5 w-3.5 shrink-0" />
+          <span className="truncate">Queimaduras</span>
         </button>
       </div>
 
@@ -408,7 +434,7 @@ export function ProtocolsModule({
               <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 3. Tempo de Evolução
               </p>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 <button
                   type="button"
                   onClick={() => setTime('lt-8h')}
@@ -418,10 +444,17 @@ export function ProtocolsModule({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setTime('8-24h')}
-                  className={optionBtnClass(time === '8-24h')}
+                  onClick={() => setTime('8-12h')}
+                  className={optionBtnClass(time === '8-12h')}
                 >
-                  <span className="block text-center">8 a 24h</span>
+                  <span className="block text-center">8 a 12h</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTime('12-24h')}
+                  className={optionBtnClass(time === '12-24h')}
+                >
+                  <span className="block text-center">12 a 24h</span>
                 </button>
                 <button
                   type="button"
@@ -509,7 +542,7 @@ export function ProtocolsModule({
                     onClick={() => setAbscessSize('pequeno')}
                     className={optionBtnClass(abscessSize === 'pequeno')}
                   >
-                    <span className="block">Pequeno (&lt; 2–3 cm)</span>
+                    <span className="block">Pequeno (&lt; 2 cm)</span>
                     <span className="mt-0.5 block text-xs font-normal opacity-75">
                       Superficial, cavidade única simples
                     </span>
@@ -519,9 +552,9 @@ export function ProtocolsModule({
                     onClick={() => setAbscessSize('grande')}
                     className={optionBtnClass(abscessSize === 'grande')}
                   >
-                    <span className="block">Moderado / Grande (&gt; 3–5 cm)</span>
+                    <span className="block">Moderado / Grande (≥ 2 cm)</span>
                     <span className="mt-0.5 block text-xs font-normal opacity-75">
-                      Cavidade profunda, multiloculado ou extensa
+                      Ou cavidade profunda, multiloculada ou extensa
                     </span>
                   </button>
                 </div>
@@ -730,6 +763,28 @@ export function ProtocolsModule({
             note={getNote('protocol', 'mordeduras-animais')}
             onToggleFavorite={() => toggleFavorite('protocol', 'mordeduras-animais')}
             onSaveNote={(content) => saveNote('protocol', 'mordeduras-animais', content)}
+            compact
+          />
+        </div>
+      )}
+
+      {/* FLUXO 4: QUEIMADURAS */}
+      {activeProtocol === 'queimaduras' && (
+        <div className="space-y-4">
+          <BurnFlow
+            value={burn}
+            onChange={setBurn}
+            optionClass={optionBtnClass}
+            renderConduct={(conduct) => <ConductResultCard conduct={conduct} />}
+          />
+
+          <PersonalNoteBox
+            itemType="protocol"
+            itemId="queimaduras"
+            isFavorite={isFavorite('protocol', 'queimaduras')}
+            note={getNote('protocol', 'queimaduras')}
+            onToggleFavorite={() => toggleFavorite('protocol', 'queimaduras')}
+            onSaveNote={(content) => saveNote('protocol', 'queimaduras', content)}
             compact
           />
         </div>

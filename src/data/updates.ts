@@ -8,6 +8,23 @@ export interface AppRelease {
 /** Mais recente primeiro. A versão exibida no app é a do primeiro item. */
 export const APP_RELEASES: AppRelease[] = [
   {
+    version: '1.2.0',
+    date: 'Dezembro de 2026',
+    clinical: [
+      'Nova conduta de queimaduras: térmica, química e elétrica, com critérios para contatar o centro de queimados.',
+      'Nova calculadora de hidratação do queimado, para adultos e crianças.',
+      'Ferida contaminada na face ou no couro cabeludo: evitar o fechamento primário depois de 12h. Antes, a decisão era individualizada até 24h.',
+      'Abscesso drenado: antibiótico dispensado de rotina só abaixo de 2 cm, em pessoa saudável. Antes, o limite era de 2 a 3 cm.',
+      'Mordedura de cão na face: incluído o aviso de que o Ministério da Saúde não recomenda suturar e, se for indispensável, orienta pontos isolados.',
+      'Soro ou imunoglobulina antirrábica: infiltrar 1 hora antes da sutura, quando ela for indispensável.',
+      'Novo aviso: evitar anestésico com vasoconstritor em ferida contaminada, esmagada ou mal perfundida.',
+      'Novas fontes: Sociedade Brasileira de Queimaduras (2021 e 2026), Ministério da Saúde e CFM, American Burn Association e AAFP.',
+    ],
+    usability: [
+      'Suturas, fios, condutas e calculadoras agora ficam juntos no Help Sutura, com acesso direto pela tela inicial.',
+    ],
+  },
+  {
     version: '1.1.0',
     date: 'Dezembro de 2026',
     clinical: [
@@ -34,9 +51,4 @@ export const APP_RELEASES: AppRelease[] = [
 export const APP_VERSION = APP_RELEASES[0].version;
 
 /** Pontos ainda sem aprovação clínica final. Remover quando aprovados (ver PENDENCIAS.md). */
-export const CONTENT_UNDER_REVIEW: string[] = [
-  'Fechamento de mordedura de cão na face',
-  'Ferida contaminada na face entre 8 e 24h',
-  'Tratamento da intoxicação por anestésico local',
-  'Classificação de acidentes com animais silvestres',
-];
+export const CONTENT_UNDER_REVIEW: string[] = [];

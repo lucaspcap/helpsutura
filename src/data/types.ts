@@ -87,6 +87,10 @@ export interface ProtocolConduct {
   primaryAction: string;
   antibioticRecommendation: string;
   drainOrPacking?: string;
+  /** Título do quadro acima; padrão: dreno / raiva */
+  specificLabel?: string;
+  /** Conduta sem dose de antibiótico: dispensa o aviso de dose para adultos */
+  noAntibioticDose?: boolean;
   steps: string[];
   redFlags: string[];
   followUp: string;
