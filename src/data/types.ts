@@ -1,4 +1,4 @@
-export type ModuleTab = 'suturas' | 'fios' | 'condutas' | 'calculadoras';
+export type ModuleTab = 'suturas' | 'fios' | 'condutas' | 'calculadoras' | 'medicacoes';
 
 export type PersistableItemType = 'suture' | 'thread' | 'protocol';
 

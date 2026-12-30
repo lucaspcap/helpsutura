@@ -8,6 +8,14 @@ export interface AppRelease {
 /** Mais recente primeiro. A versão exibida no app é a do primeiro item. */
 export const APP_RELEASES: AppRelease[] = [
   {
+    version: '1.3.0',
+    date: 'Dezembro de 2026',
+    clinical: [
+      'Nova lista de medicações do SUS (RENAME 2024), com as apresentações e um botão para buscar a bula na Anvisa. Ainda não traz doses.',
+    ],
+    usability: ['A busca do topo também encontra as medicações do SUS.'],
+  },
+  {
     version: '1.2.0',
     date: 'Dezembro de 2026',
     clinical: [

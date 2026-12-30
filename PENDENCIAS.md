@@ -27,6 +27,8 @@ aprovar, remova de lá.
 - [ ] **Retirada de pontos:** o app usa 12–14 dias (dorso), 10–14 (mão, coxa, joelho) e 14 (pré-tibial), perto da AAFP (10–14). O UpToDate (2025) indica 7–10 no tronco, 8–10 no membro inferior e 10–14 na palma. O Caderno 30 do MS (2011) indica 5 na face, 10–12 em membros inferiores e articulações e 7 nas outras regiões.
 - [x] **Vasoconstritor em ferida traumática:** aprovado pelo Dr. Lucas em 28/12/2026. Aviso para evitar em ferida contaminada, esmagada ou mal perfundida; ferida limpa segue igual.
 - [ ] **Caderno 30 e lidocaína:** o texto cita 7–10 mg/kg, acima da bula (4,5 sem vaso e 7 com vaso). O app segue a bula; não adotar o valor do Caderno.
+- [ ] **Medicações do SUS (`src/data/medications.ts`):** lista montada sem doses, da RENAME 2024 (2ª ed.). Falta o Dr. Lucas avaliar a lista e depois as doses, medicação por medicação.
+- [ ] **RENAME 2026:** estabelecida pela Portaria GM/MS nº 12.741, de 14/12/2026. Em 30/12/2026 a página do MS ainda mostrava só a de 2024. Trocar a lista quando sair a relação completa.
 - [ ] **Sabiston (22ª ed.):** os capítulos vieram do sumário da editora; o texto não foi lido. Conferir no livro.
 - [ ] **UpToDate:** só cinco tópicos estavam abertos por inteiro (sutura de pele, avaliação de feridas, abscesso, tétano e grampos). Dos demais, foram vistos título, data e sumário. Conferir com assinatura.
 - [ ] **Tintinalli (9ª ed.):** confirmar os números dos capítulos citados nas fontes.

@@ -5,6 +5,7 @@ import {
   ChevronLeft,
   GitBranch,
   Moon,
+  Pill,
   Scissors,
   Search,
   Sparkles,
@@ -19,6 +20,7 @@ import { BrandLogo } from './BrandLogo';
 interface HeaderSearchProps {
   theme: ThemeMode;
   onToggleTheme: () => void;
+  section: 'help-sutura' | 'medicacoes';
   onBackHome: () => void;
   onOpenReferences: () => void;
   onSelectResult: (result: GlobalSearchResult) => void;
@@ -30,6 +32,7 @@ const QUICK_HINTS = ['mão', 'donatti', 'nylon', 'lido', 'tétano', 'abscesso'];
 export function HeaderSearch({
   theme,
   onToggleTheme,
+  section,
   onBackHome,
   onOpenReferences,
   onSelectResult,
@@ -92,6 +95,8 @@ export function HeaderSearch({
         return <GitBranch className="h-4 w-4 text-amber-500 dark:text-amber-400" />;
       case 'Calculadora':
         return <Calculator className="h-4 w-4 text-sky-500 dark:text-sky-400" />;
+      case 'Medicação':
+        return <Pill className="h-4 w-4 text-pink-500 dark:text-pink-400" />;
     }
   };
 
@@ -121,7 +126,13 @@ export function HeaderSearch({
             <div className="leading-tight">
               <div className="flex items-center gap-1.5">
                 <h1 className="text-sm font-extrabold tracking-tight text-slate-900 sm:text-base dark:text-white">
-                  Help <span className="text-cyan-600 dark:text-cyan-400">Sutura</span>
+                  {section === 'medicacoes' ? (
+                    'Medicações'
+                  ) : (
+                    <>
+                      Help <span className="text-cyan-600 dark:text-cyan-400">Sutura</span>
+                    </>
+                  )}
                 </h1>
               </div>
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">

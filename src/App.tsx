@@ -10,6 +10,7 @@ import { SuturesModule } from './components/SuturesModule';
 import { ThreadsModule } from './components/ThreadsModule';
 import { ProtocolsModule, type ActiveProtocolId } from './components/ProtocolsModule';
 import { CalculatorsModule, type ActiveCalculatorId } from './components/CalculatorsModule';
+import { MedicationsModule } from './components/MedicationsModule';
 import { DisclaimerFooter } from './components/DisclaimerFooter';
 import { ReferencesModal } from './components/ReferencesModal';
 import { UpdatesPage } from './components/UpdatesPage';
@@ -35,6 +36,7 @@ export function App() {
     goHome,
   } = useAppNavigation();
   const [highlightedThreadId, setHighlightedThreadId] = useState<string | null>(null);
+  const [selectedMedication, setSelectedMedication] = useState<string | null>(null);
   const [activeProtocol, setActiveProtocol] = useState<ActiveProtocolId>('fechamento-ferimentos');
   const [activeCalculator, setActiveCalculator] = useState<ActiveCalculatorId>('anesthetic');
 
@@ -79,6 +81,8 @@ export function App() {
       setActiveProtocol(result.targetEntityId as ActiveProtocolId);
     } else if (result.targetTab === 'calculadoras') {
       setActiveCalculator(result.targetEntityId as ActiveCalculatorId);
+    } else if (result.targetTab === 'medicacoes') {
+      setSelectedMedication(result.targetEntityId);
     }
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -94,7 +98,10 @@ export function App() {
         <VeteranoHomeScreen
           theme={theme}
           onToggleTheme={toggleTheme}
-          onOpenHelpSutura={(tab) => openModule(tab ?? 'suturas')}
+          onOpenHelpSutura={(tab) => {
+            setSelectedMedication(null);
+            openModule(tab ?? 'suturas');
+          }}
           onOpenReferences={openReferences}
           onOpenUpdates={openUpdates}
           favoriteCount={favoriteCount}
@@ -111,6 +118,7 @@ export function App() {
       <HeaderSearch
         theme={theme}
         onToggleTheme={toggleTheme}
+        section={nav.tab === 'medicacoes' ? 'medicacoes' : 'help-sutura'}
         onBackHome={goHome}
         onOpenReferences={openReferences}
         onSelectResult={handleSelectSearchResult}
@@ -188,6 +196,8 @@ export function App() {
             onChangeCalculator={setActiveCalculator}
           />
         )}
+
+        {nav.tab === 'medicacoes' && <MedicationsModule selectedName={selectedMedication} />}
 
         {/* Rodapé clínico discreto em todas as telas */}
         <DisclaimerFooter onOpenUpdates={openUpdates} />

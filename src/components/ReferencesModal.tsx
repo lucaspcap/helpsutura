@@ -43,6 +43,10 @@ const MASTER_REFERENCES = [
         detail: 'Classificação, hidratação e critérios de transferência.',
       },
       {
+        title: 'Ministério da Saúde — Relação Nacional de Medicamentos Essenciais, RENAME 2024 (2ª ed., 2025)',
+        detail: 'Lista de medicações do SUS e apresentações. Bulas: Bulário Eletrônico da Anvisa.',
+      },
+      {
         title: 'Medicina, Ribeirão Preto (USP, 2011) e Vittalle (FURG, 2021)',
         detail: 'Fios, materiais e técnicas de sutura.',
       },

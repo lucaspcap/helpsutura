@@ -64,12 +64,13 @@ const HOME_APPS: HomeAppTile[] = [
     status: 'soon',
   },
   {
-    id: 'posologias',
-    label: 'Posologias',
-    subtitle: 'Doses e diluições',
+    id: 'medicacoes',
+    label: 'Medicações',
+    subtitle: 'Lista do SUS e bulas',
     gradient: 'from-pink-500 to-rose-600',
     icon: Pill,
-    status: 'soon',
+    status: 'active',
+    targetTab: 'medicacoes',
   },
   {
     id: 'emergencia',
