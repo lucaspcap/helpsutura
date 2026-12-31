@@ -14,6 +14,7 @@ import { ThreadsModule } from './components/ThreadsModule';
 import { ProtocolsModule, type ActiveProtocolId } from './components/ProtocolsModule';
 import { CalculatorsModule, type ActiveCalculatorId } from './components/CalculatorsModule';
 import { MedicationsModule } from './components/MedicationsModule';
+import { EmergencyModule } from './components/EmergencyModule';
 import { DisclaimerFooter } from './components/DisclaimerFooter';
 import { ReferencesModal } from './components/ReferencesModal';
 import { UpdatesPage } from './components/UpdatesPage';
@@ -35,6 +36,7 @@ export function App() {
     openModule,
     changeTab,
     openRegion,
+    openEmergency,
     openReferences,
     openUpdates,
     closeOverlay,
@@ -91,6 +93,11 @@ export function App() {
       openRegion(result.targetEntityId);
       return;
     }
+    if (result.targetTab === 'emergencia') {
+      if (isHome) openModule('emergencia');
+      openEmergency(result.targetEntityId);
+      return;
+    }
 
     showTab(result.targetTab);
     if (result.targetTab === 'fios') {
@@ -104,7 +111,7 @@ export function App() {
     }
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [isHome, openModule, showTab, openRegion]);
+  }, [isHome, openModule, showTab, openRegion, openEmergency]);
 
   const handleClearHighlight = useCallback(() => {
     setHighlightedThreadId(null);
@@ -143,7 +150,13 @@ export function App() {
       <HeaderSearch
         theme={theme}
         onToggleTheme={toggleTheme}
-        section={isHome ? 'inicio' : nav.tab === 'medicacoes' ? 'medicacoes' : 'help-sutura'}
+        section={
+          isHome
+            ? 'inicio'
+            : nav.tab === 'medicacoes' || nav.tab === 'emergencia'
+              ? nav.tab
+              : 'help-sutura'
+        }
         onBackHome={goHome}
         onOpenReferences={openReferences}
         onSelectResult={handleSelectSearchResult}
@@ -237,6 +250,18 @@ export function App() {
         )}
 
         {!isHome && nav.tab === 'medicacoes' && <MedicationsModule selectedName={selectedMedication} />}
+
+        {!isHome && nav.tab === 'emergencia' && (
+          <EmergencyModule
+            selectedId={nav.emergencyId}
+            onSelect={openEmergency}
+            onClose={closeOverlay}
+            isFavorite={isFavorite}
+            toggleFavorite={toggleFavorite}
+            getNote={getNote}
+            saveNote={saveNote}
+          />
+        )}
 
         {/* Rodapé clínico discreto em todas as telas */}
         <DisclaimerFooter onOpenUpdates={openUpdates} />

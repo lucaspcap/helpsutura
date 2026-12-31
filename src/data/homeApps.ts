@@ -57,10 +57,11 @@ export const HOME_APPS: HomeAppTile[] = [
   {
     id: 'emergencia',
     label: 'Emergência',
-    subtitle: 'IOT · ACLS · DVA',
+    subtitle: 'Condutas da sala vermelha',
     gradient: 'from-red-500 to-rose-700',
     icon: Activity,
-    status: 'soon',
+    status: 'active',
+    targetTab: 'emergencia',
   },
   {
     id: 'exames',

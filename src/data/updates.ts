@@ -8,6 +8,15 @@ export interface AppRelease {
 /** Mais recente primeiro. A versão exibida no app é a do primeiro item. */
 export const APP_RELEASES: AppRelease[] = [
   {
+    version: '1.6.0',
+    date: 'Dezembro de 2026',
+    clinical: [
+      'Novo módulo Emergência, com 8 fichas: intubação, parada cardiorrespiratória, choque, sepse, anafilaxia, infarto com supra de ST, hipercalemia e cetoacidose.',
+      'Doses e condutas resumidas do livro Medicina de Emergência: Abordagem Prática (FMUSP, 13ª ed., 2019), com a página de cada informação.',
+    ],
+    usability: ['A busca do topo também encontra as fichas de emergência.'],
+  },
+  {
     version: '1.5.0',
     date: 'Dezembro de 2026',
     clinical: [],

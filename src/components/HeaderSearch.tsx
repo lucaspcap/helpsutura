@@ -7,6 +7,7 @@ import {
   Moon,
   Pill,
   Scissors,
+  Siren,
   Search,
   Sparkles,
   Sun,
@@ -20,7 +21,7 @@ import { BrandLogo } from './BrandLogo';
 interface HeaderSearchProps {
   theme: ThemeMode;
   onToggleTheme: () => void;
-  section: 'inicio' | 'help-sutura' | 'medicacoes';
+  section: 'inicio' | 'help-sutura' | 'medicacoes' | 'emergencia';
   onBackHome: () => void;
   onOpenReferences: () => void;
   onSelectResult: (result: GlobalSearchResult) => void;
@@ -94,6 +95,8 @@ export function HeaderSearch({
         return <Sparkles className="h-4 w-4 text-emerald-500 dark:text-emerald-400" />;
       case 'Conduta':
         return <GitBranch className="h-4 w-4 text-amber-500 dark:text-amber-400" />;
+      case 'Emergência':
+        return <Siren className="h-4 w-4 text-red-500 dark:text-red-400" />;
       case 'Calculadora':
         return <Calculator className="h-4 w-4 text-sky-500 dark:text-sky-400" />;
       case 'Medicação':
@@ -131,6 +134,8 @@ export function HeaderSearch({
                     'Início'
                   ) : section === 'medicacoes' ? (
                     'Medicações'
+                  ) : section === 'emergencia' ? (
+                    'Emergência'
                   ) : (
                     <>
                       Help <span className="text-cyan-600 dark:text-cyan-400">Sutura</span>
