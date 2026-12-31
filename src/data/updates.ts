@@ -8,6 +8,18 @@ export interface AppRelease {
 /** Mais recente primeiro. A versão exibida no app é a do primeiro item. */
 export const APP_RELEASES: AppRelease[] = [
   {
+    version: '1.4.0',
+    date: 'Dezembro de 2026',
+    clinical: [
+      'Doses para adulto e criança em 9 medicações usadas em feridas: dipirona, paracetamol, ibuprofeno, cefalexina, amoxicilina + clavulanato, clindamicina, sulfametoxazol + trimetoprima, doxiciclina e metronidazol.',
+      'Amoxicilina + clavulanato no adulto: a dose principal passou a ser 500/125 mg de 8/8h, disponível no SUS. A de 875/125 mg de 12/12h ficou como alternativa.',
+      'Mordedura ainda sem infecção: o antibiótico passou de 5–7 para 3–5 dias. Com infecção, continua 5–7 dias.',
+      'Celulite: incluída a informação de que o guia da Anvisa indica cefalexina 1 g de 6/6h. A dose principal continua 500 mg de 6/6h.',
+      'Nova fonte: guia de antimicrobianos da Anvisa para a atenção primária.',
+    ],
+    usability: ['Novo filtro "Com dose" na lista de medicações.'],
+  },
+  {
     version: '1.3.0',
     date: 'Dezembro de 2026',
     clinical: [

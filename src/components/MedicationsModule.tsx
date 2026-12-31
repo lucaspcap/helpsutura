@@ -8,6 +8,7 @@ import {
   type SusComponent,
   type SusMedication,
 } from '../data/medications';
+import { DOSES } from '../data/doses';
 import { normalizeText } from '../lib/search';
 
 interface MedicationsModuleProps {
@@ -15,6 +16,7 @@ interface MedicationsModuleProps {
   selectedName: string | null;
 }
 
+const DOSE_COUNT = Object.keys(DOSES).length;
 const COMPONENT_IDS = Object.keys(SUS_COMPONENTS) as SusComponent[];
 
 const firstLetter = (med: SusMedication) => normalizeText(med.sortName ?? med.name).charAt(0).toUpperCase();
@@ -29,23 +31,26 @@ const chipClass = (active: boolean) =>
 export function MedicationsModule({ selectedName }: MedicationsModuleProps) {
   const [query, setQuery] = useState(selectedName ?? '');
   const [component, setComponent] = useState<SusComponent | null>(null);
+  const [onlyDoses, setOnlyDoses] = useState(false);
   const [openName, setOpenName] = useState<string | null>(selectedName);
 
   useEffect(() => {
     if (!selectedName) return;
     setQuery(selectedName);
     setComponent(null);
+    setOnlyDoses(false);
     setOpenName(selectedName);
   }, [selectedName]);
 
   const visible = useMemo(() => {
     const words = normalizeText(query).split(/\s+/).filter(Boolean);
     return SUS_MEDICATIONS.filter((med) => {
+      if (onlyDoses && !DOSES[med.name]) return false;
       if (component && !med.groups.some((group) => group.component === component)) return false;
       const name = normalizeText(med.name);
       return words.every((word) => name.includes(word));
     });
-  }, [query, component]);
+  }, [query, component, onlyDoses]);
 
   return (
     <div className="space-y-4">
@@ -59,8 +64,9 @@ export function MedicationsModule({ selectedName }: MedicationsModuleProps) {
       <div className="flex gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-[13px] leading-relaxed text-amber-950 dark:text-amber-100">
         <Info className="mt-0.5 h-4 w-4 shrink-0" />
         <p>
-          <strong>Esta lista não traz doses.</strong> Os valores em mg ou mL são as apresentações do
-          produto, não a posologia. A oferta varia conforme o município e o hospital.
+          <strong>Só {DOSE_COUNT} medicações têm dose revisada</strong> (filtro "Com dose"). Nas outras, os
+          valores em mg ou mL são as apresentações do produto, não a posologia. A oferta varia conforme o
+          município e o hospital.
         </p>
       </div>
 
@@ -77,21 +83,38 @@ export function MedicationsModule({ selectedName }: MedicationsModuleProps) {
       </div>
 
       <div>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por componente do SUS">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar a lista">
           <button
             type="button"
-            aria-pressed={component === null}
-            onClick={() => setComponent(null)}
-            className={chipClass(component === null)}
+            aria-pressed={component === null && !onlyDoses}
+            onClick={() => {
+              setComponent(null);
+              setOnlyDoses(false);
+            }}
+            className={chipClass(component === null && !onlyDoses)}
           >
             Todas
+          </button>
+          <button
+            type="button"
+            aria-pressed={onlyDoses}
+            onClick={() => {
+              setComponent(null);
+              setOnlyDoses(true);
+            }}
+            className={chipClass(onlyDoses)}
+          >
+            Com dose
           </button>
           {COMPONENT_IDS.map((id) => (
             <button
               key={id}
               type="button"
               aria-pressed={component === id}
-              onClick={() => setComponent(id)}
+              onClick={() => {
+                setComponent(id);
+                setOnlyDoses(false);
+              }}
               className={chipClass(component === id)}
             >
               {SUS_COMPONENTS[id].label}
@@ -136,6 +159,7 @@ export function MedicationsModule({ selectedName }: MedicationsModuleProps) {
                     </span>
                     <span className="block text-xs text-slate-500 dark:text-slate-400">
                       {med.groups.map((group) => SUS_COMPONENTS[group.component].label).join(' · ')}
+                      {DOSES[med.name] && ' · Com dose'}
                     </span>
                   </span>
                   <ChevronDown
@@ -144,6 +168,25 @@ export function MedicationsModule({ selectedName }: MedicationsModuleProps) {
                 </button>
                 {isOpen && (
                   <div className="space-y-3 border-t border-slate-100 px-3.5 py-3 text-[13px] leading-relaxed text-slate-700 dark:border-slate-800 dark:text-slate-300">
+                    {DOSES[med.name] && (
+                      <div className="space-y-2.5">
+                        <p className="font-bold text-cyan-800 dark:text-cyan-300">{DOSES[med.name].use}</p>
+                        {([['Adulto', DOSES[med.name].adult], ['Criança', DOSES[med.name].child], ['Cuidados', DOSES[med.name].care]] as const).map(([label, items]) => (
+                          <div key={label}>
+                            <p className="font-bold text-slate-900 dark:text-slate-100">{label}</p>
+                            <ul className="mt-0.5 space-y-0.5">
+                              {items.map((item) => (<li key={item} className="flex gap-1.5"><span aria-hidden>•</span><span>{item}</span></li>))}
+                            </ul>
+                          </div>
+                        ))}
+                        {DOSES[med.name].renal && (
+                          <p><strong className="text-slate-900 dark:text-slate-100">Função renal (adulto):</strong> {DOSES[med.name].renal}</p>
+                        )}
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                          Fontes: {DOSES[med.name].sources}. Confira a bula e o protocolo local antes de prescrever.
+                        </p>
+                      </div>
+                    )}
                     {med.groups.map((group) => (
                       <div key={group.component}>
                         <p className="font-bold text-slate-900 dark:text-slate-100">

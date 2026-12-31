@@ -166,7 +166,7 @@ export const ANATOMICAL_SUTURES: AnatomicalSutureGuide[] = [
         level: 'warning',
         title: 'Ferimento Transfixante (Through-and-Through)',
         description:
-          'Comunicação com cavidade oral aumenta risco de infecção — irrigação vigorosa e considerar Amoxicilina-Clavulanato 875/125 mg 12/12h por 5 dias.',
+          'Comunicação com cavidade oral aumenta risco de infecção — irrigação vigorosa e considerar Amoxicilina-Clavulanato 500/125 mg 8/8h (alternativa: 875/125 mg 12/12h) por 5 dias.',
       },
     ],
     quickPearl: 'Se a laceração for apenas no vermelhão seco/úmido (sem pegar pele), Vicryl 5-0 ou Vicryl Rapide 5-0 evita desconforto na retirada.',

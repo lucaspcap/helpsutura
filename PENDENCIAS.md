@@ -28,6 +28,14 @@ aprovar, remova de lá.
 - [x] **Vasoconstritor em ferida traumática:** aprovado pelo Dr. Lucas em 28/12/2026. Aviso para evitar em ferida contaminada, esmagada ou mal perfundida; ferida limpa segue igual.
 - [ ] **Caderno 30 e lidocaína:** o texto cita 7–10 mg/kg, acima da bula (4,5 sem vaso e 7 com vaso). O app segue a bula; não adotar o valor do Caderno.
 - [ ] **Medicações do SUS (`src/data/medications.ts`):** lista montada sem doses, da RENAME 2024 (2ª ed.). Falta o Dr. Lucas avaliar a lista e depois as doses, medicação por medicação.
+- [x] **Doses para uso na sutura (`src/data/doses.ts`):** 9 medicações, cinco divergências decididas pelo Dr. Lucas em 30/12/2026:
+  1. Amoxicilina + clavulanato no adulto: 500/125 mg 8/8h principal; 875/125 mg 12/12h alternativa.
+  2. Mordedura: 3–5 dias sem infecção; 5–7 dias com infecção.
+  3. Cefalexina: 500 mg 6/6h, citando 1 g 6/6h da Anvisa na celulite.
+  4. Amoxicilina + clavulanato na criança: 50 mg/kg/dia, 8/8h.
+  5. Sulfametoxazol + trimetoprima na criança: 8–12 mg/kg/dia de trimetoprima, 12/12h, com aviso de que passa da bula.
+- [ ] **Conferir as 9 bulas no Bulário da Anvisa:** foram lidas em sites de bulas; o manual de dengue do MS (6ª ed.), só pelo resumo da busca.
+- [ ] **Clindamicina no abscesso:** a conduta traz 300–600 mg 8/8h; a ficha, 300–450 mg 8/8h ou 6/6h (Anvisa). Ambas até 1.800 mg/dia. Decidir se unifica.
 - [ ] **RENAME 2026:** estabelecida pela Portaria GM/MS nº 12.741, de 14/12/2026. Em 30/12/2026 a página do MS ainda mostrava só a de 2024. Trocar a lista quando sair a relação completa.
 - [ ] **Sabiston (22ª ed.):** os capítulos vieram do sumário da editora; o texto não foi lido. Conferir no livro.
 - [ ] **UpToDate:** só cinco tópicos estavam abertos por inteiro (sutura de pele, avaliação de feridas, abscesso, tétano e grampos). Dos demais, foram vistos título, data e sumário. Conferir com assinatura.
@@ -45,4 +53,4 @@ aprovar, remova de lá.
 - [ ] Contador de favoritos clicável.
 - [ ] Backup/exportação das notas pessoais.
 - [ ] Conteúdo novo: cola cirúrgica.
-- [ ] Doses pediátricas de antibióticos (hoje há só o aviso de dose para adultos).
+- [x] Doses pediátricas de antibióticos: incluídas nas fichas de medicações (1.4.0).

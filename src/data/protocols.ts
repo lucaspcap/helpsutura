@@ -144,7 +144,7 @@ export function evaluateWoundClosure(input: WoundDecisionInput): ProtocolConduct
         primaryAction:
           'Na face/couro cabeludo < 8h: após irrigação abundante e remoção completa de detritos/corpos estranhos, fechamento primário com pontos simples é frequentemente viável pela alta vascularização. Se contaminação grosseira persistente, deixar para fechamento retardado.',
         antibioticRecommendation:
-          'Considerar ATB profilático por 5 dias se contaminação pesada (terra/fezes/cavidade oral) ou comorbidades: Amoxicilina-Clavulanato 875/125 mg 12/12h ou Cefalexina 500 mg 6/6h.',
+          'Considerar ATB profilático por 5 dias se contaminação pesada (terra/fezes/cavidade oral) ou comorbidades: Amoxicilina-Clavulanato 500/125 mg 8/8h (alternativa: 875/125 mg 12/12h) ou Cefalexina 500 mg 6/6h.',
         steps: [
           'Irrigação de alto volume com SF 0,9% (mínimo 500 mL) + remoção cuidadosa de resíduos (evitar tatuagem traumática por asfalto!).',
           'Desbridar tecidos claramente inviáveis preservando ao máximo estruturas nobres.',
@@ -167,7 +167,7 @@ export function evaluateWoundClosure(input: WoundDecisionInput): ProtocolConduct
       primaryAction:
         'Evitar fechamento hermético em ferida contaminada fora da face. Realizar lavagem exaustiva + desbridamento e manter aberta para Fechamento Primário Retardado (em 3–5 dias) ou Segunda Intenção.',
       antibioticRecommendation:
-        'Indicar ATB conforme mecanismo: contaminação comum -> Cefalexina 500 mg 6/6h ou Amoxicilina-Clavulanato 875/125 mg 12/12h por 5–7 dias. Água doce/salobra ou solo pesado -> ampliar cobertura conforme protocolo institucional.',
+        'Indicar ATB conforme mecanismo: contaminação comum -> Cefalexina 500 mg 6/6h ou Amoxicilina-Clavulanato 500/125 mg 8/8h (alternativa: 875/125 mg 12/12h) por 5–7 dias. Água doce/salobra ou solo pesado -> ampliar cobertura conforme protocolo institucional.',
       steps: [
         'Irrigação abundante com SF 0,9% sob pressão + remoção de todos os detritos.',
         'Desbridar bordas esmagadas/desvitalizadas.',
@@ -192,7 +192,7 @@ export function evaluateWoundClosure(input: WoundDecisionInput): ProtocolConduct
       primaryAction:
         'Na face/couro cabeludo entre 8–12h, a contaminação aumenta o risco, mas a vascularização rica permite individualizar. Considerar fechamento SOMENTE se, após irrigação e desbridamento, a ferida ficar limpa, viável e sem sinais de infecção. Caso contrário, manter aberta e programar fechamento primário retardado. Na dúvida, discutir com Cirurgia Plástica/Geral.',
       antibioticRecommendation:
-        'Considerar ATB por 5 dias se contaminação pesada (terra/fezes/cavidade oral) ou comorbidades: Amoxicilina-Clavulanato 875/125 mg 12/12h ou Cefalexina 500 mg 6/6h.',
+        'Considerar ATB por 5 dias se contaminação pesada (terra/fezes/cavidade oral) ou comorbidades: Amoxicilina-Clavulanato 500/125 mg 8/8h (alternativa: 875/125 mg 12/12h) ou Cefalexina 500 mg 6/6h.',
       steps: [
         'Irrigação de alto volume com SF 0,9% (mínimo 500 mL) + remoção de todos os detritos.',
         'Desbridamento econômico de tecido inviável e nova avaliação da ferida antes de decidir.',
@@ -218,7 +218,7 @@ export function evaluateWoundClosure(input: WoundDecisionInput): ProtocolConduct
       primaryAction:
         'Ferida contaminada com mais de 12h, mesmo na face/couro cabeludo: evitar o fechamento primário. Irrigar, desbridar, manter aberta e reavaliar em 3–5 dias para fechamento primário retardado. Se houver prejuízo estético ou funcional importante, discutir com Cirurgia Plástica/Geral.',
       antibioticRecommendation:
-        'Considerar ATB por 5 dias se contaminação pesada (terra/fezes/cavidade oral) ou comorbidades: Amoxicilina-Clavulanato 875/125 mg 12/12h ou Cefalexina 500 mg 6/6h.',
+        'Considerar ATB por 5 dias se contaminação pesada (terra/fezes/cavidade oral) ou comorbidades: Amoxicilina-Clavulanato 500/125 mg 8/8h (alternativa: 875/125 mg 12/12h) ou Cefalexina 500 mg 6/6h.',
       steps: [
         'Irrigação de alto volume com SF 0,9% (mínimo 500 mL) + remoção de todos os detritos.',
         'Desbridamento econômico de tecido inviável.',
@@ -238,7 +238,7 @@ export function evaluateWoundClosure(input: WoundDecisionInput): ProtocolConduct
     primaryAction:
       'Não realizar fechamento primário. Ferimento contaminado com evolução prolongada (> 8h; na face/couro cabeludo, > 12h) apresenta alto risco de abscesso, deiscência e celulite se fechado.',
     antibioticRecommendation:
-      'ATB altamente recomendado se sinais flogísticos, contaminação grosseira, extremidades (mão/pé) ou comorbidades: Amoxicilina-Clavulanato 875/125 mg 12/12h (ou Cefalexina + Metronidazol se anaeróbios) por 5–7 dias.',
+      'ATB altamente recomendado se sinais flogísticos, contaminação grosseira, extremidades (mão/pé) ou comorbidades: Amoxicilina-Clavulanato 500/125 mg 8/8h (alternativa: 875/125 mg 12/12h) (ou Cefalexina + Metronidazol se anaeróbios) por 5–7 dias.',
     steps: [
       'Irrigação copiosa com SF 0,9% e desbridamento de tecido desvitalizado.',
       'Manter ferida aberta com curativo diário (cicatrização por segunda intenção).',
@@ -272,6 +272,10 @@ const ABSCESS_REFS: ClinicalReference[] = [
     source: 'Ministério da Saúde — Cadernos de Atenção Primária nº 30: Procedimentos',
     detail: 'Drenagem isolada é adequada no abscesso subcutâneo simples; face e região perianal exigem atenção especial.',
     year: '2011',
+  },
+  {
+    source: 'Anvisa — Antimicrobianos na Prática Clínica: guia para profissionais da atenção primária',
+    detail: 'Doses para celulite no adulto e na criança.',
   },
   {
     source: 'IDSA Practice Guidelines — Skin and Soft Tissue Infections (Stevens et al., CID)',
@@ -336,7 +340,7 @@ export function evaluateAbscess(input: AbscessDecisionInput): ProtocolConduct {
       antibioticRecommendation:
         systemicRisk === 'presente'
           ? 'ATB sistêmico imediato com cobertura para S. aureus (incluindo CA-MRSA se purulência/fatores de risco): Sulfametoxazol-Trimetoprima (800/160 mg 12/12h) ou Clindamicina (300–600 mg 8/8h) ou Cefalexina + SMX-TMP por 5–7 dias. Avaliar via EV se sinais sistêmicos.'
-          : 'Cefalexina 500 mg VO 6/6h por 5–7 dias (para celulite não purulenta típica). Associar cobertura anti-MRSA (SMX-TMP ou Clindamicina) se área purulenta ou falha prévia.',
+          : 'Cefalexina 500 mg VO 6/6h por 5–7 dias (para celulite não purulenta típica; o guia da Anvisa indica 1 g 6/6h). Associar cobertura anti-MRSA (SMX-TMP ou Clindamicina) se área purulenta ou falha prévia.',
       drainOrPacking: 'Sem indicação de incisão ou dreno neste momento.',
       steps: [
         'Se disponível, realizar USG à beira-leito (POCUS) — detecta coleções profundas não palpáveis e evita drenagem às cegas.',
@@ -431,6 +435,10 @@ const ANIMAL_BITE_REFS: ClinicalReference[] = [
     year: '2018',
   },
   {
+    source: 'Anvisa — Antimicrobianos na Prática Clínica: guia para profissionais da atenção primária',
+    detail: 'Mordedura: 3 dias na profilaxia e 5–7 no tratamento; doses e opções na alergia.',
+  },
+  {
     source: 'IDSA Guidelines — Skin and Soft Tissue Infections (Animal & Human Bites)',
     detail: 'Amoxicilina-Clavulanato de 1ª linha (Pasteurella, Capnocytophaga, Eikenella, anaeróbios) e critérios de não fechamento.',
     year: '2014',
@@ -467,7 +475,7 @@ export function evaluateAnimalBite(input: AnimalBiteInput): ProtocolConduct {
       drainOrPacking:
         'PROFILAXIA ANTIRRÁBICA (MS 2022): Vacina antirrábica 4 doses (dias 0, 3, 7 e 14) + Soro Antirrábico (SAR 40 UI/kg, máx. 3.000 UI) ou Imunoglobulina Humana Antirrábica (IGHAR 20 UI/kg, máx. 1.500 UI) — infiltrar o máximo possível ao redor da ferida! Notificação compulsória SINAN.',
       antibioticRecommendation:
-        'Amoxicilina-Clavulanato 875/125 mg VO 12/12h por 5–7 dias (alergia: Doxiciclina 100 mg 12/12h + Metronidazol 400 mg 8/8h). Checar Profilaxia Antitetânica (ferimento de alto risco).',
+        'Amoxicilina-Clavulanato 500/125 mg VO 8/8h (alternativa: 875/125 mg 12/12h) por 3–5 dias se ainda não houver infecção, ou 5–7 dias se houver (alergia: Doxiciclina 100 mg 12/12h + Metronidazol 400 mg 8/8h). Checar Profilaxia Antitetânica (ferimento de alto risco).',
       steps: [
         'Lavar imediatamente e exaustivamente com água corrente e sabão/detergente neutro por vários minutos (medida mais eficaz contra o vírus rábico).',
         'Irrigar com SF 0,9% e deixar ferida aberta (segunda intenção).',
@@ -493,7 +501,7 @@ export function evaluateAnimalBite(input: AnimalBiteInput): ProtocolConduct {
       drainOrPacking:
         'RAIVA: Não há indicação de profilaxia antirrábica em mordedura humana. AVALIAR risco de Hepatite B (vacina/IGHAHB se não imunizado) e HIV (PEP se exposição a sangue visível) + Profilaxia Antitetânica.',
       antibioticRecommendation:
-        'ATB OBRIGATÓRIO: Amoxicilina-Clavulanato 875/125 mg VO 12/12h por 5–7 dias (alérgicos: Clindamicina + Ciprofloxacino ou Doxiciclina + Metronidazol).',
+        'ATB OBRIGATÓRIO: Amoxicilina-Clavulanato 500/125 mg VO 8/8h (alternativa: 875/125 mg 12/12h) por 3–5 dias se ainda não houver infecção, ou 5–7 dias se houver (alérgicos: Clindamicina + Ciprofloxacino ou Doxiciclina + Metronidazol).',
       steps: [
         'Irrigação copiosa com SF 0,9% sob pressão e desbridamento de tecido desvitalizado.',
         'Em "fight bite" (dorso da mão/MCF): solicitar RX para descartar fratura ou fragmento dentário e avaliar lesão de cápsula articular/tendão extensor.',
@@ -519,7 +527,7 @@ export function evaluateAnimalBite(input: AnimalBiteInput): ProtocolConduct {
         ? 'RAIVA (MS 2022 — Acidente GRAVE): Se gato passível de observação por 10 dias (sadio, domiciliado) → observar 10 dias (se adoecer/morrer/sumir, iniciar vacina 4 doses + SAR/IGHAR). Se gato NÃO observável/desconhecido → iniciar IMEDIATAMENTE Vacina (dias 0, 3, 7 e 14) + SAR/IGHAR!'
         : 'RAIVA (MS 2022 — Acidente LEVE): Se gato observável por 10 dias → apenas observar 10 dias. Se gato desaparecido/morto/não observável → Vacina antirrábica 4 doses (dias 0, 3, 7 e 14), sem necessidade de soro.',
       antibioticRecommendation:
-        'ATB OBRIGATÓRIO: Amoxicilina-Clavulanato 875/125 mg VO 12/12h por 5–7 dias (cobre Pasteurella multocida; NUNCA usar Cefalexina ou Clindamicina isoladas pois NÃO cobrem Pasteurella!). Alergia: Doxiciclina 100 mg 12/12h.',
+        'ATB OBRIGATÓRIO: Amoxicilina-Clavulanato 500/125 mg VO 8/8h (alternativa: 875/125 mg 12/12h) por 3–5 dias se ainda não houver infecção, ou 5–7 dias se houver (cobre Pasteurella multocida; NUNCA usar Cefalexina ou Clindamicina isoladas pois NÃO cobrem Pasteurella!). Alergia: Doxiciclina 100 mg 12/12h.',
       steps: [
         'Lavar exaustivamente com água e sabão + irrigação sob pressão com SF 0,9%.',
         'Manter ferida aberta (segunda intenção) e elevar o membro se mão/braço.',
@@ -547,7 +555,7 @@ export function evaluateAnimalBite(input: AnimalBiteInput): ProtocolConduct {
       drainOrPacking:
         'RAIVA (MS 2022): Cão sadio e passível de observação por 10 dias → NÃO iniciar vacina/soro agora; observar o animal por 10 dias. Se o animal morrer, desaparecer ou apresentar sinais de raiva, iniciar imediatamente esquema antirrábico (vacina + SAR/IGHAR se acidente grave). Notificar SINAN.',
       antibioticRecommendation: isSevereAccident
-        ? 'ATB RECOMENDADO (face, mão, pé ou ferimento profundo/esmagado): Amoxicilina-Clavulanato 875/125 mg VO 12/12h por 5–7 dias (alergia: Doxiciclina + Metronidazol).'
+        ? 'ATB RECOMENDADO (face, mão, pé ou ferimento profundo/esmagado): Amoxicilina-Clavulanato 500/125 mg VO 8/8h (alternativa: 875/125 mg 12/12h) por 3–5 dias se ainda não houver infecção, ou 5–7 dias se houver (alergia: Doxiciclina + Metronidazol).'
         : 'Ferimento superficial em tronco/membros em paciente imunocompetente: ATB profilático não é obrigatório de rotina; indicar Amoxicilina-Clavulanato se DM, imunossupressão, edema ou sinais inflamatórios.',
       steps: [
         'Lavar imediatamente com água e sabão + irrigação com SF 0,9% sob pressão (mínimo 250–500 mL).',
@@ -576,8 +584,8 @@ export function evaluateAnimalBite(input: AnimalBiteInput): ProtocolConduct {
       ? 'RAIVA (MS 2022 — Acidente GRAVE): Iniciar IMEDIATAMENTE Vacina antirrábica 4 doses (dias 0, 3, 7 e 14) + SAR (40 UI/kg, máx. 3.000 UI) ou IGHAR (20 UI/kg, máx. 1.500 UI) infiltrado dentro e ao redor da ferida. Notificação compulsória SINAN.'
       : 'RAIVA (MS 2022 — Acidente LEVE): Iniciar Vacina antirrábica 4 doses (dias 0, 3, 7 e 14), sem necessidade de soro. Notificação compulsória SINAN.',
     antibioticRecommendation: isSevereAccident
-      ? 'ATB OBRIGATÓRIO: Amoxicilina-Clavulanato 875/125 mg VO 12/12h por 5–7 dias (alergia: Doxiciclina + Metronidazol).'
-      : 'Considerar Amoxicilina-Clavulanato 875/125 mg 12/12h por 5 dias se comorbidades (DM, imunossupressão) ou contaminação moderada.',
+      ? 'ATB OBRIGATÓRIO: Amoxicilina-Clavulanato 500/125 mg VO 8/8h (alternativa: 875/125 mg 12/12h) por 3–5 dias se ainda não houver infecção, ou 5–7 dias se houver (alergia: Doxiciclina + Metronidazol).'
+      : 'Considerar Amoxicilina-Clavulanato 500/125 mg 8/8h (alternativa: 875/125 mg 12/12h) por 3–5 dias se comorbidades (DM, imunossupressão) ou contaminação moderada.',
     steps: [
       'Lavagem exaustiva com água e sabão + irrigação sob pressão com SF 0,9%.',
       isSevereAccident

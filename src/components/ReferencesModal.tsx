@@ -43,6 +43,10 @@ const MASTER_REFERENCES = [
         detail: 'Classificação, hidratação e critérios de transferência.',
       },
       {
+        title: 'Anvisa — Antimicrobianos na Prática Clínica: um guia para profissionais da atenção primária',
+        detail: 'Doses de antibiótico no adulto e na criança, mordeduras, celulite e ajuste renal.',
+      },
+      {
         title: 'Ministério da Saúde — Relação Nacional de Medicamentos Essenciais, RENAME 2024 (2ª ed., 2025)',
         detail: 'Lista de medicações do SUS e apresentações. Bulas: Bulário Eletrônico da Anvisa.',
       },

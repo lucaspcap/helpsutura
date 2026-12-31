@@ -117,7 +117,7 @@ function ConductResultCard({ conduct }: { conduct: ProtocolConduct }) {
           <p>{conduct.antibioticRecommendation}</p>
           {!conduct.noAntibioticDose && (
             <p className="mt-2 border-t border-slate-200 pt-2 font-semibold text-amber-800 dark:border-slate-800 dark:text-amber-300">
-              Doses para ADULTOS. Em crianças, calcular por peso conforme protocolo pediátrico. Conferir
+              Doses para ADULTOS. Em crianças, ver a dose por peso em Medicações. Conferir
               alergias, gestação/lactação e função renal antes de prescrever.
             </p>
           )}
