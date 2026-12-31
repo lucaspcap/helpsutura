@@ -39,6 +39,15 @@ export const HOME_APPS: HomeAppTile[] = [
     targetTab: 'emergencia',
   },
   {
+    id: 'exames',
+    label: 'Exames & Lab',
+    subtitle: 'Referências e alterações',
+    gradient: 'from-amber-500 to-orange-600',
+    icon: FlaskConical,
+    status: 'active',
+    targetTab: 'exames',
+  },
+  {
     id: 'help-sutura',
     label: 'Help Sutura',
     subtitle: 'Suturas, fios e condutas',
@@ -55,14 +64,6 @@ export const HOME_APPS: HomeAppTile[] = [
     icon: Pill,
     status: 'active',
     targetTab: 'medicacoes',
-  },
-  {
-    id: 'exames',
-    label: 'Exames & Lab',
-    subtitle: 'Gasometria · Lab',
-    gradient: 'from-slate-500 to-slate-700',
-    icon: FlaskConical,
-    status: 'soon',
   },
   {
     id: 'prescricoes',

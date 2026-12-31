@@ -1,13 +1,14 @@
 import { ANATOMICAL_SUTURES } from '../data/sutures';
 import { SURGICAL_THREADS } from '../data/threads';
 import { EMERGENCY_PROTOCOLS } from '../data/emergency';
+import { EXAMS } from '../data/exams';
 import { ANESTHETIC_DRUGS } from '../data/protocols';
 import { SUS_COMPONENTS, SUS_MEDICATIONS } from '../data/medications';
 import type { ModuleTab } from '../data/types';
 
 export interface GlobalSearchResult {
   id: string;
-  category: 'Sutura' | 'Fio' | 'Conduta' | 'Calculadora' | 'Emergência' | 'Medicação';
+  category: 'Sutura' | 'Fio' | 'Conduta' | 'Calculadora' | 'Emergência' | 'Exame' | 'Medicação';
   targetTab: ModuleTab;
   targetEntityId: string;
   title: string;
@@ -369,7 +370,24 @@ function searchAll(rawQuery: string, allowTypo: boolean): GlobalSearchResult[] {
     }
   }
 
-  // 6. Medicações do SUS: sempre depois do conteúdo clínico, e no máximo 5
+  // 6. Exames
+  for (const exam of EXAMS) {
+    const score = scoreText(exam.name, exam.group, exam.keywords);
+    if (score > 0) {
+      results.push({
+        id: `exam-${exam.id}`,
+        category: 'Exame',
+        targetTab: 'exames',
+        targetEntityId: exam.id,
+        title: exam.name,
+        subtitle: exam.purpose,
+        highlightTag: 'Exame',
+        score,
+      });
+    }
+  }
+
+  // 7. Medicações do SUS: sempre depois do conteúdo clínico, e no máximo 5
   const medications: GlobalSearchResult[] = [];
   for (const med of SUS_MEDICATIONS) {
     const score = scoreText(med.sortName ?? med.name, med.name, []);

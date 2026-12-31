@@ -8,6 +8,15 @@ export interface AppRelease {
 /** Mais recente primeiro. A versão exibida no app é a do primeiro item. */
 export const APP_RELEASES: AppRelease[] = [
   {
+    version: '1.7.0',
+    date: 'Dezembro de 2026',
+    clinical: [
+      'Novo app Exames & Lab, com 36 fichas dos exames mais pedidos no pronto-socorro: para que serve, valor de referência para adultos e o que pode aumentar ou diminuir o resultado.',
+      'Referência principal da ABIM (janeiro de 2026). No hemograma, a faixa da população brasileira (PNS) aparece junto.',
+    ],
+    usability: ['A busca do topo também encontra os exames.'],
+  },
+  {
     version: '1.6.1',
     date: 'Dezembro de 2026',
     clinical: [],

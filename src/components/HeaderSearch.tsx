@@ -3,6 +3,7 @@ import {
   BookOpen,
   Calculator,
   ChevronLeft,
+  FlaskConical,
   GitBranch,
   Moon,
   Pill,
@@ -21,7 +22,7 @@ import { BrandLogo } from './BrandLogo';
 interface HeaderSearchProps {
   theme: ThemeMode;
   onToggleTheme: () => void;
-  section: 'inicio' | 'help-sutura' | 'medicacoes' | 'emergencia';
+  section: 'inicio' | 'help-sutura' | 'medicacoes' | 'emergencia' | 'exames';
   onBackHome: () => void;
   onOpenReferences: () => void;
   onSelectResult: (result: GlobalSearchResult) => void;
@@ -97,6 +98,8 @@ export function HeaderSearch({
         return <GitBranch className="h-4 w-4 text-amber-500 dark:text-amber-400" />;
       case 'Emergência':
         return <Siren className="h-4 w-4 text-red-500 dark:text-red-400" />;
+      case 'Exame':
+        return <FlaskConical className="h-4 w-4 text-orange-500 dark:text-orange-400" />;
       case 'Calculadora':
         return <Calculator className="h-4 w-4 text-sky-500 dark:text-sky-400" />;
       case 'Medicação':
@@ -136,6 +139,8 @@ export function HeaderSearch({
                     'Medicações'
                   ) : section === 'emergencia' ? (
                     'Emergência'
+                  ) : section === 'exames' ? (
+                    'Exames & Lab'
                   ) : (
                     <>
                       Help <span className="text-cyan-600 dark:text-cyan-400">Sutura</span>
@@ -202,7 +207,7 @@ export function HeaderSearch({
               value={query}
               onFocus={() => setIsFocused(true)}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Buscar conduta ou medicação"
+              placeholder="Buscar em todo o app"
               aria-label="Busca global instantânea"
               className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-10 pr-10 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-cyan-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-cyan-400 dark:focus:bg-slate-900"
             />

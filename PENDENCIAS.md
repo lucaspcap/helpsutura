@@ -42,7 +42,10 @@ aprovar, remova de lá.
 - [ ] **Tintinalli (9ª ed.):** confirmar os números dos capítulos citados nas fontes.
 - [ ] **Módulo Emergência (`src/data/emergency.ts`):** fichas refeitas em 30/12/2026 pelo livro da FMUSP (13ª ed., 2019), com a página em cada item. Publicação autorizada pelo Dr. Lucas em 30/12/2026 (v1.6.0). Em aberto:
   - **Estado hiperosmolar:** o livro (p. 958) define com pH < 7,3, igual à cetoacidose; parece erro de impressão. A ficha omite o pH. Decidir se inclui "pH > 7,3" com outra fonte.
-  - **Livro de 2019:** as fichas ainda não foram comparadas com diretrizes mais novas (parada, sepse, infarto).
+  - **Livro de 2019:** comparado com diretrizes mais novas em 30/12/2026 (55 pontos). As fichas seguem o livro até o Dr. Lucas aprovar as mudanças.
+- [ ] **Exames (`src/data/exams.ts`):** 36 fichas para adultos. Falta o Dr. Lucas conferir as listas de causas, que são resumos (páginas longas do Manual MSD lidas só em parte). Publicação autorizada pelo Dr. Lucas em 30/12/2026 (v1.7.0).
+  - Usada a ABIM quando o Manual MSD traz outro limite: potássio até 5,0 (MSD 5,5), magnésio a partir de 1,6 (MSD 1,8), cálcio 8,6–10,2 (MSD 8,8–10,4), fósforo a partir de 3,0 (MSD 2,5), TGP até 40 (MSD 25 na mulher e 33 no homem).
+  - Faltam: INR, base excess, NT-proBNP, cloro, proteína e hemácias na urina; causas de neutrófilos e linfócitos altos; valores para crianças, gestantes e idosos.
 
 ## 2. Antes de divulgar
 

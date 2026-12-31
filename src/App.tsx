@@ -15,6 +15,7 @@ import { ProtocolsModule, type ActiveProtocolId } from './components/ProtocolsMo
 import { CalculatorsModule, type ActiveCalculatorId } from './components/CalculatorsModule';
 import { MedicationsModule } from './components/MedicationsModule';
 import { EmergencyModule } from './components/EmergencyModule';
+import { ExamsModule } from './components/ExamsModule';
 import { DisclaimerFooter } from './components/DisclaimerFooter';
 import { ReferencesModal } from './components/ReferencesModal';
 import { UpdatesPage } from './components/UpdatesPage';
@@ -45,6 +46,7 @@ export function App() {
   } = useAppNavigation();
   const [highlightedThreadId, setHighlightedThreadId] = useState<string | null>(null);
   const [selectedMedication, setSelectedMedication] = useState<string | null>(null);
+  const [selectedExam, setSelectedExam] = useState<{ id: string } | null>(null);
   const [activeProtocol, setActiveProtocol] = useState<ActiveProtocolId>('fechamento-ferimentos');
   const [activeCalculator, setActiveCalculator] = useState<ActiveCalculatorId>('anesthetic');
 
@@ -84,6 +86,7 @@ export function App() {
   );
   const openTab = (tab: ModuleTab) => {
     setSelectedMedication(null);
+    setSelectedExam(null);
     showTab(tab);
   };
 
@@ -109,6 +112,9 @@ export function App() {
       setActiveCalculator(result.targetEntityId as ActiveCalculatorId);
     } else if (result.targetTab === 'medicacoes') {
       setSelectedMedication(result.targetEntityId);
+    } else if (result.targetTab === 'exames') {
+      setSelectedExam({ id: result.targetEntityId });
+      return;
     }
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -154,7 +160,7 @@ export function App() {
         section={
           isHome
             ? 'inicio'
-            : nav.tab === 'medicacoes' || nav.tab === 'emergencia'
+            : nav.tab === 'medicacoes' || nav.tab === 'emergencia' || nav.tab === 'exames'
               ? nav.tab
               : 'help-sutura'
         }
@@ -255,6 +261,8 @@ export function App() {
         )}
 
         {!isHome && nav.tab === 'medicacoes' && <MedicationsModule selectedName={selectedMedication} />}
+
+        {!isHome && nav.tab === 'exames' && <ExamsModule selected={selectedExam} />}
 
         {!isHome && nav.tab === 'emergencia' && (
           <EmergencyModule
