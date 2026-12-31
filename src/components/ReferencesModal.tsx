@@ -152,7 +152,7 @@ export function ReferencesModal({ open, onClose }: ReferencesModalProps) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl sm:rounded-2xl dark:border-slate-800 dark:bg-slate-900"
+        className="flex max-h-[90dvh] w-full max-w-2xl lg:max-w-4xl flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl sm:rounded-2xl dark:border-slate-800 dark:bg-slate-900"
       >
         <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3.5 dark:border-slate-800">
           <div className="flex items-center gap-2">

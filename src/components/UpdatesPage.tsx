@@ -137,7 +137,7 @@ export function UpdatesPage({ open, onClose }: UpdatesPageProps) {
       className="fixed inset-0 z-50 overflow-y-auto bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100"
     >
       <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/95 pt-safe backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/95">
-        <div className="mx-auto flex max-w-2xl items-center gap-3 px-4 py-3">
+        <div className="mx-auto flex max-w-2xl lg:max-w-4xl items-center gap-3 px-4 py-3">
           <button
             ref={backRef}
             type="button"
@@ -153,7 +153,7 @@ export function UpdatesPage({ open, onClose }: UpdatesPageProps) {
         </div>
       </header>
 
-      <div className="mx-auto max-w-2xl space-y-4 px-4 pt-4 pb-10 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+      <div className="mx-auto max-w-2xl lg:max-w-4xl space-y-4 px-4 pt-4 pb-10 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
         <div className="rounded-2xl border border-cyan-500/40 bg-cyan-500/10 p-4">
           <p className="text-base font-bold text-slate-900 dark:text-white">
             Sua versão: {APP_VERSION}
@@ -210,9 +210,13 @@ export function UpdatesPage({ open, onClose }: UpdatesPageProps) {
             title={`O que mudou na versão ${release.version}`}
           >
             <p className="mb-3 text-slate-500 dark:text-slate-400">{release.date}</p>
-            <h3 className="mb-1.5 font-bold text-slate-900 dark:text-slate-100">Conteúdo clínico</h3>
-            <BulletList items={release.clinical} />
-            <h3 className="mt-4 mb-1.5 font-bold text-slate-900 dark:text-slate-100">Uso do app</h3>
+            {release.clinical.length > 0 && (
+              <div className="mb-4">
+                <h3 className="mb-1.5 font-bold text-slate-900 dark:text-slate-100">Conteúdo clínico</h3>
+                <BulletList items={release.clinical} />
+              </div>
+            )}
+            <h3 className="mb-1.5 font-bold text-slate-900 dark:text-slate-100">Uso do app</h3>
             <BulletList items={release.usability} />
           </Section>
         ))}

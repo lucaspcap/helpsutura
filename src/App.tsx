@@ -4,6 +4,9 @@ import type { GlobalSearchResult } from './lib/search';
 import { useClinicalStore } from './hooks/useClinicalStore';
 import { useTheme } from './hooks/useTheme';
 import { useAppNavigation } from './hooks/useAppNavigation';
+import { useIsDesktop } from './hooks/useIsDesktop';
+import { DesktopHome } from './components/DesktopHome';
+import { DesktopSidebar } from './components/DesktopSidebar';
 import { HeaderSearch } from './components/HeaderSearch';
 import { BottomNav } from './components/BottomNav';
 import { SuturesModule } from './components/SuturesModule';
@@ -15,6 +18,7 @@ import { DisclaimerFooter } from './components/DisclaimerFooter';
 import { ReferencesModal } from './components/ReferencesModal';
 import { UpdatesPage } from './components/UpdatesPage';
 import { VeteranoHomeScreen } from './components/VeteranoHomeScreen';
+import type { ModuleTab } from './data/types';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -22,6 +26,7 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 export function App() {
+  const isDesktop = useIsDesktop();
   const { theme, toggleTheme } = useTheme();
   const { isFavorite, toggleFavorite, getNote, saveNote, favoriteCount } = useClinicalStore();
 
@@ -67,14 +72,27 @@ export function App() {
     }
   };
 
+  const isHome = nav.view === 'home';
+
+  // Do início, abre uma nova tela no histórico; dentro do app, só troca de aba
+  const showTab = useCallback(
+    (tab: ModuleTab) => (isHome ? openModule(tab) : changeTab(tab)),
+    [isHome, openModule, changeTab]
+  );
+  const openTab = (tab: ModuleTab) => {
+    setSelectedMedication(null);
+    showTab(tab);
+  };
+
   // Navegação direta em 1 clique a partir da busca global instantânea
   const handleSelectSearchResult = useCallback((result: GlobalSearchResult) => {
     if (result.targetTab === 'suturas') {
+      if (isHome) openModule('suturas');
       openRegion(result.targetEntityId);
       return;
     }
 
-    changeTab(result.targetTab);
+    showTab(result.targetTab);
     if (result.targetTab === 'fios') {
       setHighlightedThreadId(result.targetEntityId);
     } else if (result.targetTab === 'condutas') {
@@ -86,22 +104,19 @@ export function App() {
     }
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [changeTab, openRegion]);
+  }, [isHome, openModule, showTab, openRegion]);
 
   const handleClearHighlight = useCallback(() => {
     setHighlightedThreadId(null);
   }, []);
 
-  if (nav.view === 'home') {
+  if (isHome && !isDesktop) {
     return (
       <>
         <VeteranoHomeScreen
           theme={theme}
           onToggleTheme={toggleTheme}
-          onOpenHelpSutura={(tab) => {
-            setSelectedMedication(null);
-            openModule(tab ?? 'suturas');
-          }}
+          onOpenHelpSutura={(tab) => openTab(tab ?? 'suturas')}
           onOpenReferences={openReferences}
           onOpenUpdates={openUpdates}
           favoriteCount={favoriteCount}
@@ -113,12 +128,22 @@ export function App() {
   }
 
   return (
-    <div className="min-h-dvh bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
+    <div className="min-h-dvh bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100 lg:pl-64">
+      {isDesktop && (
+        <DesktopSidebar
+          activeTab={isHome ? null : nav.tab}
+          onHome={goHome}
+          onOpenTab={openTab}
+          onOpenReferences={openReferences}
+          onOpenUpdates={openUpdates}
+        />
+      )}
+
       {/* Cabeçalho fixo + Busca Global Instantânea */}
       <HeaderSearch
         theme={theme}
         onToggleTheme={toggleTheme}
-        section={nav.tab === 'medicacoes' ? 'medicacoes' : 'help-sutura'}
+        section={isHome ? 'inicio' : nav.tab === 'medicacoes' ? 'medicacoes' : 'help-sutura'}
         onBackHome={goHome}
         onOpenReferences={openReferences}
         onSelectResult={handleSelectSearchResult}
@@ -127,7 +152,7 @@ export function App() {
 
       {/* Banner discreto de instalação PWA quando disponível */}
       {installPrompt && !installDismissed && (
-        <div className="mx-auto max-w-4xl px-3.5 pt-3 sm:px-5">
+        <div className="mx-auto max-w-4xl px-3.5 pt-3 sm:px-5 lg:max-w-6xl lg:px-8">
           <div className="flex items-center justify-between gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3 py-2 text-xs text-cyan-900 dark:text-cyan-100">
             <div className="flex items-center gap-2">
               <Download className="h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400" />
@@ -155,8 +180,22 @@ export function App() {
       )}
 
       {/* Conteúdo principal */}
-      <main className="mx-auto max-w-4xl px-3.5 pt-4 sm:px-5">
-        {nav.tab === 'suturas' && (
+      <main className="mx-auto max-w-4xl px-3.5 pt-4 sm:px-5 lg:max-w-6xl lg:px-8 lg:pt-6">
+        {isHome && (
+          <DesktopHome
+            onOpenTab={openTab}
+            onOpenProtocol={(id) => {
+              setActiveProtocol(id);
+              openTab('condutas');
+            }}
+            onOpenCalculator={(id) => {
+              setActiveCalculator(id);
+              openTab('calculadoras');
+            }}
+          />
+        )}
+
+        {!isHome && nav.tab === 'suturas' && (
           <SuturesModule
             selectedRegionId={nav.regionId}
             onSelectRegion={openRegion}
@@ -168,7 +207,7 @@ export function App() {
           />
         )}
 
-        {nav.tab === 'fios' && (
+        {!isHome && nav.tab === 'fios' && (
           <ThreadsModule
             highlightedThreadId={highlightedThreadId}
             onClearHighlight={handleClearHighlight}
@@ -179,7 +218,7 @@ export function App() {
           />
         )}
 
-        {nav.tab === 'condutas' && (
+        {!isHome && nav.tab === 'condutas' && (
           <ProtocolsModule
             activeProtocol={activeProtocol}
             onChangeProtocol={setActiveProtocol}
@@ -190,21 +229,21 @@ export function App() {
           />
         )}
 
-        {nav.tab === 'calculadoras' && (
+        {!isHome && nav.tab === 'calculadoras' && (
           <CalculatorsModule
             activeCalculator={activeCalculator}
             onChangeCalculator={setActiveCalculator}
           />
         )}
 
-        {nav.tab === 'medicacoes' && <MedicationsModule selectedName={selectedMedication} />}
+        {!isHome && nav.tab === 'medicacoes' && <MedicationsModule selectedName={selectedMedication} />}
 
         {/* Rodapé clínico discreto em todas as telas */}
         <DisclaimerFooter onOpenUpdates={openUpdates} />
       </main>
 
       {/* Bottom Navigation Bar Mobile-First */}
-      <BottomNav activeTab={nav.tab} onChangeTab={changeTab} />
+      {!isDesktop && <BottomNav activeTab={nav.tab} onChangeTab={changeTab} />}
 
       {/* Modal geral de Referências Médicas */}
       <ReferencesModal open={nav.referencesOpen} onClose={closeOverlay} />

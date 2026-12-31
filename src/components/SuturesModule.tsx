@@ -109,7 +109,7 @@ export function SuturesModule({
       </div>
 
       {/* Filtros rápidos por segmento corporal */}
-      <div className="mb-4 flex gap-1.5 overflow-x-auto pb-1">
+      <div className="mb-4 flex gap-1.5 overflow-x-auto pb-1 lg:flex-wrap">
         {SEGMENT_FILTERS.map((opt) => {
           const active = segmentFilter === opt.id;
           return (

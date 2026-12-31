@@ -359,7 +359,7 @@ export function ProtocolsModule({
 
       {/* FLUXO 1: FECHAMENTO DE FERIMENTOS */}
       {activeProtocol === 'fechamento-ferimentos' && (
-        <div className="space-y-4">
+        <div className="flow-grid space-y-4">
           <div className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-900/60">
             {/* Etapa 1 */}
             <div>
@@ -471,7 +471,7 @@ export function ProtocolsModule({
             <ConductResultCard conduct={woundConduct} />
           ) : (
             <div className="rounded-2xl border border-dashed border-slate-300 bg-white/60 p-5 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-400">
-              Selecione as 3 opções acima para gerar a conduta de fechamento e antibioticoterapia.
+              Selecione as 3 opções para gerar a conduta de fechamento e antibioticoterapia.
             </div>
           )}
 
@@ -489,7 +489,7 @@ export function ProtocolsModule({
 
       {/* FLUXO 2: ABSCESSOS CUTÂNEOS */}
       {activeProtocol === 'abscessos-cutaneos' && (
-        <div className="space-y-4">
+        <div className="flow-grid space-y-4">
           <div className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-900/60">
             {/* Etapa 1 */}
             <div>
@@ -597,7 +597,7 @@ export function ProtocolsModule({
             <ConductResultCard conduct={abscessConduct} />
           ) : (
             <div className="rounded-2xl border border-dashed border-slate-300 bg-white/60 p-5 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-400">
-              Complete as etapas acima para visualizar a conduta de drenagem, dreno/gaze e ATB.
+              Complete as etapas para visualizar a conduta de drenagem, dreno/gaze e ATB.
             </div>
           )}
 
@@ -615,7 +615,7 @@ export function ProtocolsModule({
 
       {/* FLUXO 3: MORDEDURAS DE ANIMAIS & HUMANA */}
       {activeProtocol === 'mordeduras-animais' && (
-        <div className="space-y-4">
+        <div className="flow-grid space-y-4">
           <div className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-900/60">
             {/* Etapa 1: Animal */}
             <div>
@@ -770,7 +770,7 @@ export function ProtocolsModule({
 
       {/* FLUXO 4: QUEIMADURAS */}
       {activeProtocol === 'queimaduras' && (
-        <div className="space-y-4">
+        <div className="flow-grid space-y-4">
           <BurnFlow
             value={burn}
             onChange={setBurn}

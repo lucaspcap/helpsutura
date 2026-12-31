@@ -4,7 +4,7 @@ import { APP_VERSION } from '../data/updates';
 
 export function DisclaimerFooter({ onOpenUpdates }: { onOpenUpdates: () => void }) {
   return (
-    <footer className="mt-8 border-t border-slate-200/80 pt-4 pb-24 text-center dark:border-slate-800/80">
+    <footer className="mt-8 border-t border-slate-200/80 pt-4 pb-24 lg:pb-8 text-center dark:border-slate-800/80">
       <div className="mx-auto flex max-w-xl items-center justify-center gap-2 px-4 text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
         <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-slate-400 dark:text-slate-500" />
         <p>

@@ -145,7 +145,7 @@ export function CalculatorsModule({
 
       {/* CALCULADORA 1: ANESTÉSICO LOCAL */}
       {activeCalculator === 'anesthetic' && (
-        <div className="space-y-4">
+        <div className="flow-grid space-y-4">
           <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-900/70">
             {/* Peso */}
             <div>
@@ -384,7 +384,7 @@ export function CalculatorsModule({
 
       {/* CALCULADORA 2: PROFILAXIA ANTITETÂNICA */}
       {activeCalculator === 'tetanus' && (
-        <div className="space-y-4">
+        <div className="flow-grid space-y-4">
           <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-900/70">
             {/* 1. Histórico Vacinal */}
             <div>
@@ -477,95 +477,97 @@ export function CalculatorsModule({
             </div>
           </div>
 
-          {/* Resultado Antitetânico */}
-          <p className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-[13px] leading-relaxed text-amber-950 dark:bg-amber-950/35 dark:text-amber-100">
-            <strong>Menores de 7 anos:</strong> a dT não é a vacina indicada. Usar a vacina com componente
-            tetânico do calendário infantil (Penta/DTP), conforme idade e orientação do PNI.
-          </p>
-          {tetanusResult ? (
-          <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {/* Card Vacina dT */}
-              <div
-                className={`rounded-xl border p-3.5 ${
-                  tetanusResult.vaccineNeeded
-                    ? 'border-amber-500/50 bg-amber-500/12 dark:bg-amber-950/35'
-                    : 'border-emerald-500/40 bg-emerald-500/10 dark:bg-emerald-950/30'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                    Vacina (dT)
-                  </span>
-                  <span
-                    className={`rounded-lg px-2.5 py-0.5 text-xs font-black uppercase ${
-                      tetanusResult.vaccineNeeded
-                        ? 'bg-amber-500 text-slate-950'
-                        : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
-                    }`}
-                  >
-                    {tetanusResult.vaccineNeeded ? 'SIM · Aplicar' : 'NÃO'}
-                  </span>
+          <div className="space-y-4">
+            {/* Resultado Antitetânico */}
+            <p className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-[13px] leading-relaxed text-amber-950 dark:bg-amber-950/35 dark:text-amber-100">
+              <strong>Menores de 7 anos:</strong> a dT não é a vacina indicada. Usar a vacina com componente
+              tetânico do calendário infantil (Penta/DTP), conforme idade e orientação do PNI.
+            </p>
+            {tetanusResult ? (
+            <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {/* Card Vacina dT */}
+                <div
+                  className={`rounded-xl border p-3.5 ${
+                    tetanusResult.vaccineNeeded
+                      ? 'border-amber-500/50 bg-amber-500/12 dark:bg-amber-950/35'
+                      : 'border-emerald-500/40 bg-emerald-500/10 dark:bg-emerald-950/30'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                      Vacina (dT)
+                    </span>
+                    <span
+                      className={`rounded-lg px-2.5 py-0.5 text-xs font-black uppercase ${
+                        tetanusResult.vaccineNeeded
+                          ? 'bg-amber-500 text-slate-950'
+                          : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+                      }`}
+                    >
+                      {tetanusResult.vaccineNeeded ? 'SIM · Aplicar' : 'NÃO'}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-[13px] leading-relaxed text-slate-800 dark:text-slate-100">
+                    {tetanusResult.vaccineAction}
+                  </p>
                 </div>
-                <p className="mt-2 text-[13px] leading-relaxed text-slate-800 dark:text-slate-100">
-                  {tetanusResult.vaccineAction}
-                </p>
+
+                {/* Card SAT / IGHAT */}
+                <div
+                  className={`rounded-xl border p-3.5 ${
+                    tetanusResult.immunoglobulinNeeded
+                      ? 'border-red-500/50 bg-red-500/12 dark:bg-red-950/40'
+                      : 'border-emerald-500/40 bg-emerald-500/10 dark:bg-emerald-950/30'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                      SAT / IGHAT
+                    </span>
+                    <span
+                      className={`rounded-lg px-2.5 py-0.5 text-xs font-black uppercase ${
+                        tetanusResult.immunoglobulinNeeded
+                          ? 'bg-red-500 text-white'
+                          : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+                      }`}
+                    >
+                      {tetanusResult.immunoglobulinNeeded ? 'SIM · Aplicar' : 'NÃO'}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-[13px] leading-relaxed text-slate-800 dark:text-slate-100">
+                    {tetanusResult.immunoglobulinAction}
+                  </p>
+                </div>
               </div>
 
-              {/* Card SAT / IGHAT */}
-              <div
-                className={`rounded-xl border p-3.5 ${
-                  tetanusResult.immunoglobulinNeeded
-                    ? 'border-red-500/50 bg-red-500/12 dark:bg-red-950/40'
-                    : 'border-emerald-500/40 bg-emerald-500/10 dark:bg-emerald-950/30'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                    SAT / IGHAT
-                  </span>
-                  <span
-                    className={`rounded-lg px-2.5 py-0.5 text-xs font-black uppercase ${
-                      tetanusResult.immunoglobulinNeeded
-                        ? 'bg-red-500 text-white'
-                        : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
-                    }`}
-                  >
-                    {tetanusResult.immunoglobulinNeeded ? 'SIM · Aplicar' : 'NÃO'}
-                  </span>
-                </div>
-                <p className="mt-2 text-[13px] leading-relaxed text-slate-800 dark:text-slate-100">
-                  {tetanusResult.immunoglobulinAction}
+              {/* Observações do MS/PNI */}
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/60">
+                <p className="mb-1.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  Orientações Práticas (MS / PNI Brasil)
                 </p>
+                <ul className="space-y-1">
+                  {tetanusResult.clinicalNotes.map((note) => (
+                    <li
+                      key={note}
+                      className="text-[13px] leading-relaxed text-slate-700 dark:text-slate-300"
+                    >
+                      • {note}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
 
-            {/* Observações do MS/PNI */}
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/60">
-              <p className="mb-1.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">
-                <CheckCircle2 className="h-3.5 w-3.5" />
-                Orientações Práticas (MS / PNI Brasil)
-              </p>
-              <ul className="space-y-1">
-                {tetanusResult.clinicalNotes.map((note) => (
-                  <li
-                    key={note}
-                    className="text-[13px] leading-relaxed text-slate-700 dark:text-slate-300"
-                  >
-                    • {note}
-                  </li>
-                ))}
-              </ul>
+              {/* Referências médicas do tétano */}
+              <ReferencesBox references={tetanusResult.references} />
             </div>
-
-            {/* Referências médicas do tétano */}
-            <ReferencesBox references={tetanusResult.references} />
+            ) : (
+              <div className="rounded-2xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                Responda todas as etapas para ver a conduta antitetânica.
+              </div>
+            )}
           </div>
-          ) : (
-            <div className="rounded-2xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-              Responda todas as etapas acima para ver a conduta antitetânica.
-            </div>
-          )}
         </div>
       )}
     </section>
