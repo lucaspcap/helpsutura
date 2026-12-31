@@ -99,15 +99,17 @@ export function BurnFlow({ value, onChange, optionClass, renderConduct }: BurnFl
         {needsRisk && step('5. Local ou paciente de risco?', 'risk', RISKS)}
       </div>
 
-      {conduct ? (
-        renderConduct(conduct)
-      ) : (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white/60 p-5 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-400">
-          Responda as etapas acima para ver a conduta na queimadura.
-        </div>
-      )}
+      <div className="space-y-4">
+        {conduct ? (
+          renderConduct(conduct)
+        ) : (
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-white/60 p-5 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-400">
+            Responda as etapas para ver a conduta na queimadura.
+          </div>
+        )}
 
-      {showFluids && <BurnFluidCalculator />}
+        {showFluids && <BurnFluidCalculator />}
+      </div>
     </>
   );
 }

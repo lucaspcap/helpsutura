@@ -11,6 +11,11 @@ const MASTER_REFERENCES = [
     category: 'Fontes Brasileiras',
     items: [
       {
+        title: 'Medicina de Emergência: Abordagem Prática — FMUSP / HC-FMUSP (13ª ed., Editora Manole, 2019)',
+        detail:
+          'Velasco IT, Brandão Neto RA, Souza HP, Marino LO, Marchini JFM, Alencar JCG. Caps. 2 (Via Aérea/SRI), 3 (PCR), 10 (Choque/DVA), 11 (Sepse), 13 (Anafilaxia), 34 (IAMCSST), 89 (Hipercalemia) e 94 (Hiperglicemias/CAD).',
+      },
+      {
         title: 'Ministério da Saúde — Guia de Vigilância em Saúde (6ª ed. revisada, 2024)',
         detail: 'Profilaxia do tétano (vol. 1) e da raiva (vol. 3).',
       },
@@ -152,7 +157,7 @@ export function ReferencesModal({ open, onClose }: ReferencesModalProps) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl sm:rounded-2xl dark:border-slate-800 dark:bg-slate-900"
+        className="flex max-h-[90dvh] w-full max-w-2xl lg:max-w-4xl flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl sm:rounded-2xl dark:border-slate-800 dark:bg-slate-900"
       >
         <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3.5 dark:border-slate-800">
           <div className="flex items-center gap-2">

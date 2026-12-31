@@ -87,7 +87,7 @@ export function ThreadsModule({
       </div>
 
       {/* Filtros rápidos no topo */}
-      <div className="mb-4 flex gap-1.5 overflow-x-auto pb-1">
+      <div className="mb-4 flex gap-1.5 overflow-x-auto pb-1 lg:flex-wrap">
         {FILTER_OPTIONS.map((opt) => {
           const active = filter === opt.id;
           return (
@@ -113,7 +113,7 @@ export function ThreadsModule({
           Nenhum fio encontrado neste filtro.
         </div>
       ) : (
-        <div className="space-y-2.5">
+        <div className="space-y-2.5 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0">
           {filteredThreads.map((thread) => {
             const isExpanded = expandedId === thread.id;
             const fav = isFavorite('thread', thread.id);

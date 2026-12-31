@@ -8,6 +8,15 @@ export interface AppRelease {
 /** Mais recente primeiro. A versão exibida no app é a do primeiro item. */
 export const APP_RELEASES: AppRelease[] = [
   {
+    version: '1.5.0',
+    date: 'Dezembro de 2026',
+    clinical: [],
+    usability: [
+      'Nova versão para computador: menu lateral, atalhos para as condutas na tela inicial e conteúdo em duas colunas.',
+      'No computador, a ficha da medicação abre ao lado da lista. No celular, nada muda.',
+    ],
+  },
+  {
     version: '1.4.0',
     date: 'Dezembro de 2026',
     clinical: [
