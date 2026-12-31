@@ -13,7 +13,11 @@ const MASTER_REFERENCES = [
       {
         title: 'Medicina de Emergência: Abordagem Prática — FMUSP / HC-FMUSP (13ª ed., Editora Manole, 2019)',
         detail:
-          'Velasco IT, Brandão Neto RA, Souza HP, Marino LO, Marchini JFM, Alencar JCG. Caps. 2 (Via Aérea/SRI), 3 (PCR), 10 (Choque/DVA), 11 (Sepse), 13 (Anafilaxia), 34 (IAMCSST), 89 (Hipercalemia) e 94 (Hiperglicemias), e anexo de drogas.',
+          'Velasco IT, Brandão Neto RA, Souza HP, Marino LO, Marchini JFM, Alencar JCG. Caps. 2 (Via Aérea/SRI), 3 (PCR), 4 (Pós-parada), 10 (Choque/DVA), 11 (Sepse), 13 (Anafilaxia), 34 (IAMCSST), 89 (Hipercalemia) e 94 (Hiperglicemias), e anexo de drogas.',
+      },
+      {
+        title: 'Sociedade Brasileira de Cardiologia — Atualização da Diretriz de Ressuscitação Cardiopulmonar (2019)',
+        detail: 'Segunda dose da lidocaína e confirmação da assistolia, no app PCR.',
       },
       {
         title: 'Ministério da Saúde — Guia de Vigilância em Saúde (6ª ed. revisada, 2024)',

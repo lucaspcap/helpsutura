@@ -4,6 +4,7 @@ import {
   ClipboardPlus,
   FlaskConical,
   GitBranch,
+  HeartPulse,
   Layers,
   Pill,
   Scissors,
@@ -64,6 +65,15 @@ export const HOME_APPS: HomeAppTile[] = [
     icon: Pill,
     status: 'active',
     targetTab: 'medicacoes',
+  },
+  {
+    id: 'pcr',
+    label: 'PCR',
+    subtitle: 'Condução com cronômetro',
+    gradient: 'from-red-600 to-red-800',
+    icon: HeartPulse,
+    status: 'active',
+    targetTab: 'pcr',
   },
   {
     id: 'prescricoes',

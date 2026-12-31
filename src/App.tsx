@@ -4,6 +4,7 @@ import type { GlobalSearchResult } from './lib/search';
 import { useClinicalStore } from './hooks/useClinicalStore';
 import { useTheme } from './hooks/useTheme';
 import { useAppNavigation } from './hooks/useAppNavigation';
+import { usePcrSession } from './hooks/usePcrSession';
 import { useIsDesktop } from './hooks/useIsDesktop';
 import { DesktopHome } from './components/DesktopHome';
 import { DesktopSidebar } from './components/DesktopSidebar';
@@ -16,6 +17,8 @@ import { CalculatorsModule, type ActiveCalculatorId } from './components/Calcula
 import { MedicationsModule } from './components/MedicationsModule';
 import { EmergencyModule } from './components/EmergencyModule';
 import { ExamsModule } from './components/ExamsModule';
+import { PcrModule } from './components/PcrModule';
+import { PcrReturnBar } from './components/PcrReturnBar';
 import { DisclaimerFooter } from './components/DisclaimerFooter';
 import { ReferencesModal } from './components/ReferencesModal';
 import { UpdatesPage } from './components/UpdatesPage';
@@ -32,6 +35,7 @@ export function App() {
   const isDesktop = useIsDesktop();
   const { theme, toggleTheme } = useTheme();
   const { isFavorite, toggleFavorite, getNote, saveNote, favoriteCount } = useClinicalStore();
+  const pcr = usePcrSession();
 
   const {
     nav,
@@ -135,6 +139,7 @@ export function App() {
           onOpenUpdates={openUpdates}
           favoriteCount={favoriteCount}
         />
+        <PcrReturnBar events={pcr.session.events} onOpen={() => openTab('pcr')} />
         <ReferencesModal open={nav.referencesOpen} onClose={closeOverlay} />
         <UpdatesPage open={nav.updatesOpen} onClose={closeOverlay} />
       </>
@@ -160,7 +165,7 @@ export function App() {
         section={
           isHome
             ? 'inicio'
-            : nav.tab === 'medicacoes' || nav.tab === 'emergencia' || nav.tab === 'exames'
+            : nav.tab === 'medicacoes' || nav.tab === 'emergencia' || nav.tab === 'exames' || nav.tab === 'pcr'
               ? nav.tab
               : 'help-sutura'
         }
@@ -264,6 +269,8 @@ export function App() {
 
         {!isHome && nav.tab === 'exames' && <ExamsModule selected={selectedExam} />}
 
+        {!isHome && nav.tab === 'pcr' && <PcrModule {...pcr} />}
+
         {!isHome && nav.tab === 'emergencia' && (
           <EmergencyModule
             selectedId={nav.emergencyId}
@@ -282,6 +289,10 @@ export function App() {
 
       {/* Barra inferior: seções do Help Sutura, só dentro dele */}
       {!isDesktop && isHelpSuturaTab(nav.tab) && <BottomNav activeTab={nav.tab} onChangeTab={changeTab} />}
+
+      {(isHome || nav.tab !== 'pcr') && (
+        <PcrReturnBar events={pcr.session.events} onOpen={() => openTab('pcr')} />
+      )}
 
       {/* Modal geral de Referências Médicas */}
       <ReferencesModal open={nav.referencesOpen} onClose={closeOverlay} />

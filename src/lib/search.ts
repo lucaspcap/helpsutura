@@ -370,6 +370,23 @@ function searchAll(rawQuery: string, allowTypo: boolean): GlobalSearchResult[] {
     }
   }
 
+  // Condução da PCR, com cronômetro
+  const pcrScore = scoreText('Condução da PCR', 'Cronômetro, choques, adrenalina e causas reversíveis', [
+    'parada', 'pcr', 'rcp', 'acls', 'cronometro', 'metronomo', 'rce', '5h5t',
+  ]);
+  if (pcrScore > 0) {
+    results.push({
+      id: 'pcr',
+      category: 'Emergência',
+      targetTab: 'pcr',
+      targetEntityId: 'pcr',
+      title: 'Condução da PCR',
+      subtitle: 'Cronômetro, choques, medicações e registro',
+      highlightTag: 'PCR',
+      score: pcrScore,
+    });
+  }
+
   // 6. Exames
   for (const exam of EXAMS) {
     const score = scoreText(exam.name, exam.group, exam.keywords);

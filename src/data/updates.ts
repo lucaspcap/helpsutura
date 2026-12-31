@@ -8,6 +8,17 @@ export interface AppRelease {
 /** Mais recente primeiro. A versão exibida no app é a do primeiro item. */
 export const APP_RELEASES: AppRelease[] = [
   {
+    version: '1.8.0',
+    date: 'Dezembro de 2026',
+    clinical: [
+      'Novo app PCR: conduz a parada do adulto passo a passo, com cronômetro, choques, medicações, causas reversíveis e cuidados pós-parada.',
+      'Base: livro Medicina de Emergência (FMUSP, 13ª ed., 2019), com a página de cada item, e diretriz da Sociedade Brasileira de Cardiologia (2019).',
+    ],
+    usability: [
+      'O registro da parada fica salvo no aparelho mesmo se você sair do app, e pode ser copiado.',
+    ],
+  },
+  {
     version: '1.7.0',
     date: 'Dezembro de 2026',
     clinical: [

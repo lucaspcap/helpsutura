@@ -22,7 +22,7 @@ import { BrandLogo } from './BrandLogo';
 interface HeaderSearchProps {
   theme: ThemeMode;
   onToggleTheme: () => void;
-  section: 'inicio' | 'help-sutura' | 'medicacoes' | 'emergencia' | 'exames';
+  section: 'inicio' | 'help-sutura' | 'medicacoes' | 'emergencia' | 'exames' | 'pcr';
   onBackHome: () => void;
   onOpenReferences: () => void;
   onSelectResult: (result: GlobalSearchResult) => void;
@@ -141,6 +141,8 @@ export function HeaderSearch({
                     'Emergência'
                   ) : section === 'exames' ? (
                     'Exames & Lab'
+                  ) : section === 'pcr' ? (
+                    'PCR'
                   ) : (
                     <>
                       Help <span className="text-cyan-600 dark:text-cyan-400">Sutura</span>
