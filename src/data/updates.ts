@@ -8,6 +8,14 @@ export interface AppRelease {
 /** Mais recente primeiro. A versão exibida no app é a do primeiro item. */
 export const APP_RELEASES: AppRelease[] = [
   {
+    version: '1.6.1',
+    date: 'Dezembro de 2026',
+    clinical: [],
+    usability: [
+      'O Help Sutura agora aparece como os outros aplicativos na tela inicial e no menu do computador. Suturas, fios, condutas e calculadoras continuam dentro dele.',
+    ],
+  },
+  {
     version: '1.6.0',
     date: 'Dezembro de 2026',
     clinical: [

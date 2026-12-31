@@ -19,6 +19,7 @@ import { DisclaimerFooter } from './components/DisclaimerFooter';
 import { ReferencesModal } from './components/ReferencesModal';
 import { UpdatesPage } from './components/UpdatesPage';
 import { VeteranoHomeScreen } from './components/VeteranoHomeScreen';
+import { isHelpSuturaTab } from './data/homeApps';
 import type { ModuleTab } from './data/types';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -123,7 +124,7 @@ export function App() {
         <VeteranoHomeScreen
           theme={theme}
           onToggleTheme={toggleTheme}
-          onOpenHelpSutura={(tab) => openTab(tab ?? 'suturas')}
+          onOpenTab={openTab}
           onOpenReferences={openReferences}
           onOpenUpdates={openUpdates}
           favoriteCount={favoriteCount}
@@ -201,6 +202,10 @@ export function App() {
               setActiveProtocol(id);
               openTab('condutas');
             }}
+            onOpenEmergency={(id) => {
+              openTab('emergencia');
+              openEmergency(id);
+            }}
             onOpenCalculator={(id) => {
               setActiveCalculator(id);
               openTab('calculadoras');
@@ -267,8 +272,8 @@ export function App() {
         <DisclaimerFooter onOpenUpdates={openUpdates} />
       </main>
 
-      {/* Bottom Navigation Bar Mobile-First */}
-      {!isDesktop && <BottomNav activeTab={nav.tab} onChangeTab={changeTab} />}
+      {/* Barra inferior: seções do Help Sutura, só dentro dele */}
+      {!isDesktop && isHelpSuturaTab(nav.tab) && <BottomNav activeTab={nav.tab} onChangeTab={changeTab} />}
 
       {/* Modal geral de Referências Médicas */}
       <ReferencesModal open={nav.referencesOpen} onClose={closeOverlay} />

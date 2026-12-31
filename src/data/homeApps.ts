@@ -27,7 +27,17 @@ export const HELP_SUTURA_SECTIONS: { tab: ModuleTab; label: string; icon: typeof
   { tab: 'calculadoras', label: 'Calculadoras', icon: Calculator },
 ];
 
+/** Disponíveis em ordem alfabética, depois os que ainda virão. Nenhum app tem destaque. */
 export const HOME_APPS: HomeAppTile[] = [
+  {
+    id: 'emergencia',
+    label: 'Emergência',
+    subtitle: 'Condutas da sala vermelha',
+    gradient: 'from-red-500 to-rose-700',
+    icon: Activity,
+    status: 'active',
+    targetTab: 'emergencia',
+  },
   {
     id: 'help-sutura',
     label: 'Help Sutura',
@@ -36,14 +46,6 @@ export const HOME_APPS: HomeAppTile[] = [
     icon: Scissors,
     status: 'active',
     targetTab: 'suturas',
-  },
-  {
-    id: 'prescricoes',
-    label: 'Prescrições',
-    subtitle: 'Modelos de PS',
-    gradient: 'from-violet-500 to-indigo-600',
-    icon: ClipboardPlus,
-    status: 'soon',
   },
   {
     id: 'medicacoes',
@@ -55,15 +57,6 @@ export const HOME_APPS: HomeAppTile[] = [
     targetTab: 'medicacoes',
   },
   {
-    id: 'emergencia',
-    label: 'Emergência',
-    subtitle: 'Condutas da sala vermelha',
-    gradient: 'from-red-500 to-rose-700',
-    icon: Activity,
-    status: 'active',
-    targetTab: 'emergencia',
-  },
-  {
     id: 'exames',
     label: 'Exames & Lab',
     subtitle: 'Gasometria · Lab',
@@ -71,4 +64,14 @@ export const HOME_APPS: HomeAppTile[] = [
     icon: FlaskConical,
     status: 'soon',
   },
+  {
+    id: 'prescricoes',
+    label: 'Prescrições',
+    subtitle: 'Modelos de PS',
+    gradient: 'from-violet-500 to-indigo-600',
+    icon: ClipboardPlus,
+    status: 'soon',
+  },
 ];
+
+export const isHelpSuturaTab = (tab: ModuleTab) => HELP_SUTURA_SECTIONS.some((section) => section.tab === tab);
