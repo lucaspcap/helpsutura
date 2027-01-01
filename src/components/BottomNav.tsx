@@ -1,4 +1,4 @@
-import { Calculator, GitBranch, Layers, Scissors } from 'lucide-react';
+import { HELP_SUTURA_SECTIONS } from '../data/homeApps';
 import type { ModuleTab } from '../data/types';
 
 interface BottomNavProps {
@@ -6,33 +6,22 @@ interface BottomNavProps {
   onChangeTab: (tab: ModuleTab) => void;
 }
 
-const NAV_ITEMS: {
-  id: ModuleTab;
-  label: string;
-  icon: typeof Scissors;
-}[] = [
-  { id: 'suturas', label: 'Suturas', icon: Scissors },
-  { id: 'fios', label: 'Fios', icon: Layers },
-  { id: 'condutas', label: 'Condutas', icon: GitBranch },
-  { id: 'calculadoras', label: 'Calculadoras', icon: Calculator },
-];
-
 export function BottomNav({ activeTab, onChangeTab }: BottomNavProps) {
   return (
     <nav
-      aria-label="Navegação principal"
+      aria-label="Seções do Help Sutura"
       className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200/90 bg-white/95 backdrop-blur-md dark:border-slate-800/90 dark:bg-slate-950/95 pb-safe"
     >
       <div className="mx-auto grid max-w-4xl grid-cols-4 px-1.5 pt-1.5">
-        {NAV_ITEMS.map((item) => {
+        {HELP_SUTURA_SECTIONS.map((item) => {
           const Icon = item.icon;
-          const isActive = activeTab === item.id;
+          const isActive = activeTab === item.tab;
 
           return (
             <button
-              key={item.id}
+              key={item.tab}
               type="button"
-              onClick={() => onChangeTab(item.id)}
+              onClick={() => onChangeTab(item.tab)}
               aria-current={isActive ? 'page' : undefined}
               className={`group relative flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 transition active:scale-95 ${
                 isActive

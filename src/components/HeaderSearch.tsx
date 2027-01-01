@@ -3,8 +3,10 @@ import {
   BookOpen,
   Calculator,
   ChevronLeft,
+  FlaskConical,
   GitBranch,
   Moon,
+  NotebookPen,
   Pill,
   Scissors,
   Siren,
@@ -202,7 +204,7 @@ export function HeaderSearch({
               value={query}
               onFocus={() => setIsFocused(true)}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder='Buscar região, fio, ponto ou dose ("mão", "donatti", "lido")...'
+              placeholder="Buscar em todo o app"
               aria-label="Busca global instantânea"
               className="w-full rounded-xl border border-slate-300 bg-slate-50 py-2.5 pl-10 pr-10 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-cyan-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-cyan-400 dark:focus:bg-slate-900"
             />
@@ -254,7 +256,7 @@ export function HeaderSearch({
                   Nenhum resultado para{' '}
                   <span className="font-semibold text-slate-700 dark:text-slate-200">"{query}"</span>.
                   <p className="mt-1 text-xs">
-                    Tente termos como "face", "donatti", "vicryl", "lido", "abscesso" ou "tétano".
+                    Tente termos como "sepse", "noradrenalina", "dipirona", "face", "lido" ou "tétano".
                   </p>
                 </div>
               ) : (

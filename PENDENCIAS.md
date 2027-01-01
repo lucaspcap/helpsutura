@@ -51,10 +51,15 @@ aprovar, remova de lá.
 - [ ] Verificar o enquadramento na Anvisa (RDC 657/2022, software como dispositivo médico).
 - [ ] Testar em iPhone real: ícone, botão/gesto voltar e atualização.
 
+- [ ] **Domínio próprio:** o Dr. Lucas vai registrar (sugestão: veteranomed.com.br). Depois:
+  1. Ligar o domínio ao projeto na Vercel, sem redirecionar o endereço antigo (redirecionar impede copiar as notas).
+  2. Testar o endereço novo no celular e no computador.
+  3. Preencher `OFFICIAL_URL` em `src/data/address.ts`: o aviso de mudança passa a aparecer no endereço antigo.
+
 ## 3. Melhorias
 
 - [ ] Contador de favoritos clicável.
-- [ ] Backup/exportação das notas pessoais.
+- [x] Backup/exportação das notas pessoais (1.10.0), em Atualizações.
 - [ ] Conteúdo novo: cola cirúrgica.
 - [x] Doses pediátricas de antibióticos: incluídas nas fichas de medicações (1.4.0).
 

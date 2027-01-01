@@ -62,6 +62,23 @@ const MASTER_REFERENCES = [
     ],
   },
   {
+    category: 'Exames',
+    items: [
+      {
+        title: 'American Board of Internal Medicine (ABIM) — Laboratory Test Reference Ranges (janeiro de 2026)',
+        detail: 'Faixa de referência principal das fichas de exames.',
+      },
+      {
+        title: 'Rosenfeld LG et al. — Valores de referência de hemograma da população adulta brasileira, Pesquisa Nacional de Saúde (Rev Bras Epidemiol, 2019)',
+        detail: 'Faixa brasileira de hemoglobina, hematócrito, leucócitos e plaquetas.',
+      },
+      {
+        title: 'Manual MSD, versão para profissionais & MedlinePlus Medical Tests',
+        detail: 'Uso de cada exame e causas de alteração. Consultados em dezembro de 2026.',
+      },
+    ],
+  },
+  {
     category: 'Suturas & Procedimentos de Pronto-Socorro',
     items: [
       {
