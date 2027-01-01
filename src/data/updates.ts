@@ -8,6 +8,74 @@ export interface AppRelease {
 /** Mais recente primeiro. A versão exibida no app é a do primeiro item. */
 export const APP_RELEASES: AppRelease[] = [
   {
+    version: '1.11.0',
+    date: 'Dezembro de 2026',
+    clinical: [],
+    usability: [
+      'Novo app Notas: um lugar para anotar o que quiser, com busca e notas fixadas. Salva sozinho enquanto você escreve e funciona sem internet.',
+      'A cópia de dados desta página também leva as anotações do app Notas.',
+    ],
+  },
+  {
+    version: '1.10.0',
+    date: 'Dezembro de 2026',
+    clinical: [],
+    usability: [
+      'Agora dá para copiar suas notas e favoritos, ou salvar em arquivo, e trazer para outro aparelho. Fica nesta página, em "Suas notas e favoritos".',
+      'App PCR: botões Parar e Reiniciar sempre à vista, logo abaixo dos relógios. Os dois pedem confirmação.',
+    ],
+  },
+  {
+    version: '1.9.1',
+    date: 'Dezembro de 2026',
+    clinical: [
+      'Infarto com supra: prasugrel não recomendado acima de 75 anos ou abaixo de 65 kg (SBC 2019).',
+      'Cetoacidose e estado hiperosmolar: no sódio corrigido, o fator passa de 1,6 para 2,4 quando a glicemia está acima de 400 mg/dL (SBD 2026).',
+    ],
+    usability: [],
+  },
+  {
+    version: '1.9.0',
+    date: 'Dezembro de 2026',
+    clinical: [
+      'Fichas de Emergência atualizadas com diretrizes brasileiras (SBC, ILAS, SBD, SBP, AMIB/SBPT). A fonte aparece ao lado de cada informação.',
+      'Cetoacidose e estado hiperosmolar: novos critérios, insulina sem bolus (0,1 U/kg/h na cetoacidose e 0,05 no hiperosmolar) e salina 0,45% só com sódio corrigido de 150 ou mais.',
+      'Infarto com supra: clopidogrel sem dose de ataque a partir de 75 anos com fibrinolítico; ticagrelor e prasugrel não devem ser usados com fibrinolítico; novos limites para nitrato.',
+      'Anafilaxia: observação de 6–8 horas no caso leve e 24–48 horas no grave, novo volume na criança e infusão contínua de adrenalina se não houver resposta à IM.',
+      'Sepse: hidrocortisona 200 mg/dia no choque séptico e vasopressor ainda na 1ª hora. Intubação: rocurônio 1,5 mg/kg e conduta na via aérea falha.',
+      'Parada: lidocaína como opção à amiodarona, cloreto de cálcio e bicarbonato de 1 mEq/kg, também no app PCR.',
+    ],
+    usability: [],
+  },
+  {
+    version: '1.8.0',
+    date: 'Dezembro de 2026',
+    clinical: [
+      'Novo app PCR: conduz a parada do adulto passo a passo, com cronômetro, choques, medicações, causas reversíveis e cuidados pós-parada.',
+      'Base: livro Medicina de Emergência (FMUSP, 13ª ed., 2019), com a página de cada item, e diretriz da Sociedade Brasileira de Cardiologia (2019).',
+    ],
+    usability: [
+      'O registro da parada fica salvo no aparelho mesmo se você sair do app, e pode ser copiado.',
+    ],
+  },
+  {
+    version: '1.7.0',
+    date: 'Dezembro de 2026',
+    clinical: [
+      'Novo app Exames & Lab, com 36 fichas dos exames mais pedidos no pronto-socorro: para que serve, valor de referência para adultos e o que pode aumentar ou diminuir o resultado.',
+      'Referência principal da ABIM (janeiro de 2026). No hemograma, a faixa da população brasileira (PNS) aparece junto.',
+    ],
+    usability: ['A busca do topo também encontra os exames.'],
+  },
+  {
+    version: '1.6.1',
+    date: 'Dezembro de 2026',
+    clinical: [],
+    usability: [
+      'O Help Sutura agora aparece como os outros aplicativos na tela inicial e no menu do computador. Suturas, fios, condutas e calculadoras continuam dentro dele.',
+    ],
+  },
+  {
     version: '1.6.0',
     date: 'Dezembro de 2026',
     clinical: [

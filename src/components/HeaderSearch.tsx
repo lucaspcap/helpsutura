@@ -23,7 +23,7 @@ import { BrandLogo } from './BrandLogo';
 interface HeaderSearchProps {
   theme: ThemeMode;
   onToggleTheme: () => void;
-  section: 'inicio' | 'help-sutura' | 'medicacoes' | 'emergencia';
+  section: 'inicio' | 'help-sutura' | 'medicacoes' | 'emergencia' | 'exames' | 'pcr' | 'notas';
   onBackHome: () => void;
   onOpenReferences: () => void;
   onSelectResult: (result: GlobalSearchResult) => void;
@@ -31,7 +31,7 @@ interface HeaderSearchProps {
 }
 
 const SHORTCUT_LABEL = /Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘K' : 'Ctrl K';
-const QUICK_HINTS = ['mão', 'donatti', 'nylon', 'lido', 'tétano', 'abscesso'];
+const QUICK_HINTS = ['sepse', 'noradrenalina', 'dipirona', 'mão', 'lido', 'tétano'];
 
 export function HeaderSearch({
   theme,
@@ -99,6 +99,10 @@ export function HeaderSearch({
         return <GitBranch className="h-4 w-4 text-amber-500 dark:text-amber-400" />;
       case 'Emergência':
         return <Siren className="h-4 w-4 text-red-500 dark:text-red-400" />;
+      case 'Notas':
+        return <NotebookPen className="h-3.5 w-3.5 text-sky-500" />;
+      case 'Exame':
+        return <FlaskConical className="h-4 w-4 text-orange-500 dark:text-orange-400" />;
       case 'Calculadora':
         return <Calculator className="h-4 w-4 text-sky-500 dark:text-sky-400" />;
       case 'Medicação':
@@ -138,6 +142,12 @@ export function HeaderSearch({
                     'Medicações'
                   ) : section === 'emergencia' ? (
                     'Emergência'
+                  ) : section === 'exames' ? (
+                    'Exames & Lab'
+                  ) : section === 'pcr' ? (
+                    'PCR'
+                  ) : section === 'notas' ? (
+                    'Notas'
                   ) : (
                     <>
                       Help <span className="text-cyan-600 dark:text-cyan-400">Sutura</span>

@@ -13,7 +13,31 @@ const MASTER_REFERENCES = [
       {
         title: 'Medicina de Emergência: Abordagem Prática — FMUSP / HC-FMUSP (13ª ed., Editora Manole, 2019)',
         detail:
-          'Velasco IT, Brandão Neto RA, Souza HP, Marino LO, Marchini JFM, Alencar JCG. Caps. 2 (Via Aérea/SRI), 3 (PCR), 10 (Choque/DVA), 11 (Sepse), 13 (Anafilaxia), 34 (IAMCSST), 89 (Hipercalemia) e 94 (Hiperglicemias), e anexo de drogas.',
+          'Velasco IT, Brandão Neto RA, Souza HP, Marino LO, Marchini JFM, Alencar JCG. Caps. 2 (Via Aérea/SRI), 3 (PCR), 4 (Pós-parada), 10 (Choque/DVA), 11 (Sepse), 13 (Anafilaxia), 34 (IAMCSST), 89 (Hipercalemia) e 94 (Hiperglicemias), e anexo de drogas.',
+      },
+      {
+        title: 'Sociedade Brasileira de Cardiologia — Atualização da Diretriz de Ressuscitação Cardiopulmonar (2019)',
+        detail: 'Parada, anafilaxia e síndromes coronarianas, na Emergência e no app PCR.',
+      },
+      {
+        title: 'Sociedade Brasileira de Cardiologia — V Diretriz de Infarto com Supradesnível do Segmento ST (2015)',
+        detail: 'Tempos de reperfusão, nitrato e antiagregantes.',
+      },
+      {
+        title: 'Instituto Latino Americano de Sepse (ILAS) — Protocolo de tratamento da sepse, adulto (julho de 2026)',
+        detail: 'Antibiótico, volume, vasopressor, corticoide e enchimento capilar.',
+      },
+      {
+        title: 'AMIB e SBPT — Orientações Práticas em Ventilação Mecânica (arquivo de 2026)',
+        detail: 'Pré-oxigenação, via aérea difícil, via aérea falha e doses da intubação.',
+      },
+      {
+        title: 'Sociedade Brasileira de Diabetes — Diretriz, edição 2026',
+        detail: 'Cetoacidose diabética e síndrome hiperglicêmica hiperosmolar.',
+      },
+      {
+        title: 'Sociedade Brasileira de Pediatria — Anafilaxia (2021) e Corticosteroides sistêmicos em doenças alérgicas (2025)',
+        detail: 'Doses, volume, tempo de observação e papel do corticoide.',
       },
       {
         title: 'Ministério da Saúde — Guia de Vigilância em Saúde (6ª ed. revisada, 2024)',

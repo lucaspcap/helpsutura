@@ -1,29 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <linearGradient id="vm-pro-bg" x1="64" y1="32" x2="448" y2="496" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#132238"/>
-      <stop offset="55%" stop-color="#09111f"/>
+    <linearGradient id="vm-bg" x1="48" y1="32" x2="464" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
       <stop offset="100%" stop-color="#020617"/>
     </linearGradient>
-    <linearGradient id="vm-pro-glow" x1="96" y1="64" x2="416" y2="432" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="50%" stop-color="#06b6d4"/>
+    <linearGradient id="vm-accent" x1="96" y1="80" x2="432" y2="432" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee"/>
       <stop offset="100%" stop-color="#10b981"/>
     </linearGradient>
-    <linearGradient id="vm-pro-v-left" x1="128" y1="144" x2="272" y2="384" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#f8fafc"/>
-      <stop offset="100%" stop-color="#cbd5e1"/>
-    </linearGradient>
-    <linearGradient id="vm-pro-v-right" x1="240" y1="384" x2="392" y2="128" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#06b6d4"/>
-      <stop offset="100%" stop-color="#34d399"/>
-    </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="118" fill="url(#vm-pro-bg)"/>
-  <ellipse cx="256" cy="64" rx="176" ry="80" fill="#22d3ee" fill-opacity="0.12"/>
-  <rect x="10" y="10" width="492" height="492" rx="108" stroke="url(#vm-pro-glow)" stroke-opacity="0.45" stroke-width="12"/>
-  <path d="M140 164L236.8 361.6C243.2 374.4 261.6 374.4 268 361.6L283.2 330.4L197.6 158.4C193.6 150.4 185.6 145.6 176.8 145.6H155.2C143.2 145.6 135.2 154.4 140 164Z" fill="url(#vm-pro-v-left)"/>
-  <path d="M252.8 371.2C261.6 371.2 269.6 366.4 273.6 358.4L372 164C376.8 154.4 368.8 145.6 356.8 145.6H334.4C325.6 145.6 317.6 150.4 313.6 158.4L234.4 318.4L252.8 371.2Z" fill="url(#vm-pro-v-right)"/>
-  <rect x="242" y="108" width="28" height="80" rx="11" fill="#34d399"/>
-  <rect x="216" y="134" width="80" height="28" rx="11" fill="#34d399"/>
+  <rect width="512" height="512" rx="118" fill="url(#vm-bg)"/>
+  <rect x="12" y="12" width="488" height="488" rx="106" stroke="url(#vm-accent)" stroke-opacity="0.55" stroke-width="18"/>
+  <path d="M256 80L392 132V252C392 340 334.4 406.4 256 436C177.6 406.4 120 340 120 252V132L256 80Z" fill="url(#vm-accent)" fill-opacity="0.14" stroke="url(#vm-accent)" stroke-opacity="0.45" stroke-width="14" stroke-linejoin="round"/>
+  <rect x="241.6" y="124" width="28.8" height="72" rx="11" fill="#34d399"/>
+  <rect x="220" y="145.6" width="72" height="28.8" rx="11" fill="#34d399"/>
+  <path d="M172 236L244 344L360 188" stroke="#ffffff" stroke-width="35" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M244 344L360 188" stroke="url(#vm-accent)" stroke-width="35" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

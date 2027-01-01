@@ -4,8 +4,9 @@ import type { BackupData, ImportSummary } from './lib/backup';
 import type { GlobalSearchResult } from './lib/search';
 import { useClinicalStore } from './hooks/useClinicalStore';
 import { useTheme } from './hooks/useTheme';
-import { useUserProfile } from './hooks/useUserProfile';
 import { useAppNavigation } from './hooks/useAppNavigation';
+import { usePersonalNotes } from './hooks/usePersonalNotes';
+import { usePcrSession } from './hooks/usePcrSession';
 import { useIsDesktop } from './hooks/useIsDesktop';
 import { DesktopHome } from './components/DesktopHome';
 import { DesktopSidebar } from './components/DesktopSidebar';
@@ -17,13 +18,15 @@ import { ProtocolsModule, type ActiveProtocolId } from './components/ProtocolsMo
 import { CalculatorsModule, type ActiveCalculatorId } from './components/CalculatorsModule';
 import { MedicationsModule } from './components/MedicationsModule';
 import { EmergencyModule } from './components/EmergencyModule';
+import { ExamsModule } from './components/ExamsModule';
 import { PcrModule } from './components/PcrModule';
-import { UserProfileModule } from './components/UserProfileModule';
-import { AboutUsPage } from './components/AboutUsPage';
+import { NotesModule } from './components/NotesModule';
+import { PcrReturnBar } from './components/PcrReturnBar';
 import { DisclaimerFooter } from './components/DisclaimerFooter';
 import { ReferencesModal } from './components/ReferencesModal';
 import { UpdatesPage } from './components/UpdatesPage';
 import { VeteranoHomeScreen } from './components/VeteranoHomeScreen';
+import { isHelpSuturaTab } from './data/homeApps';
 import type { ModuleTab } from './data/types';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -34,8 +37,9 @@ interface BeforeInstallPromptEvent extends Event {
 export function App() {
   const isDesktop = useIsDesktop();
   const { theme, toggleTheme } = useTheme();
-  const { store, isFavorite, toggleFavorite, getNote, saveNote, favoriteCount } = useClinicalStore();
-  const { profile, saveProfile, signOut } = useUserProfile();
+  const { store, isFavorite, toggleFavorite, getNote, saveNote, importStore, favoriteCount } = useClinicalStore();
+  const pcr = usePcrSession();
+  const personalNotes = usePersonalNotes();
 
   const {
     nav,
@@ -43,6 +47,7 @@ export function App() {
     changeTab,
     openRegion,
     openEmergency,
+    openNote,
     openReferences,
     openUpdates,
     closeOverlay,
@@ -83,6 +88,13 @@ export function App() {
 
   const isHome = nav.view === 'home';
 
+  const backup: BackupData = { store, personalNotes: personalNotes.notes };
+  const importBackup = (incoming: BackupData): ImportSummary | null => {
+    const summary = importStore(incoming.store);
+    const added = summary && personalNotes.importNotes(incoming.personalNotes);
+    return summary && added !== null ? { ...summary, personalNotes: added } : null;
+  };
+
   // Do início, abre uma nova tela no histórico; dentro do app, só troca de aba
   const showTab = useCallback(
     (tab: ModuleTab) => (isHome ? openModule(tab) : changeTab(tab)),
@@ -90,6 +102,7 @@ export function App() {
   );
   const openTab = (tab: ModuleTab) => {
     setSelectedMedication(null);
+    setSelectedExam(null);
     showTab(tab);
   };
 
@@ -133,11 +146,10 @@ export function App() {
         <VeteranoHomeScreen
           theme={theme}
           onToggleTheme={toggleTheme}
-          onOpenHelpSutura={(tab) => openTab(tab ?? 'suturas')}
+          onOpenTab={openTab}
           onOpenReferences={openReferences}
           onOpenUpdates={openUpdates}
           favoriteCount={favoriteCount}
-          userProfile={profile}
         />
         <PcrReturnBar events={pcr.session.events} onOpen={() => openTab('pcr')} />
         <ReferencesModal open={nav.referencesOpen} onClose={closeOverlay} />
@@ -165,7 +177,7 @@ export function App() {
         section={
           isHome
             ? 'inicio'
-            : nav.tab === 'medicacoes' || nav.tab === 'emergencia'
+            : nav.tab === 'medicacoes' || nav.tab === 'emergencia' || nav.tab === 'exames' || nav.tab === 'pcr' || nav.tab === 'notas'
               ? nav.tab
               : 'help-sutura'
         }
@@ -209,9 +221,14 @@ export function App() {
         {isHome && (
           <DesktopHome
             onOpenTab={openTab}
+            onOpenUpdates={openUpdates}
             onOpenProtocol={(id) => {
               setActiveProtocol(id);
               openTab('condutas');
+            }}
+            onOpenEmergency={(id) => {
+              openTab('emergencia');
+              openEmergency(id);
             }}
             onOpenCalculator={(id) => {
               setActiveCalculator(id);
@@ -263,6 +280,14 @@ export function App() {
 
         {!isHome && nav.tab === 'medicacoes' && <MedicationsModule selectedName={selectedMedication} />}
 
+        {!isHome && nav.tab === 'exames' && <ExamsModule selected={selectedExam} />}
+
+        {!isHome && nav.tab === 'pcr' && <PcrModule {...pcr} />}
+
+        {!isHome && nav.tab === 'notas' && (
+          <NotesModule {...personalNotes} selectedId={nav.noteId} onSelect={openNote} onClose={closeOverlay} />
+        )}
+
         {!isHome && nav.tab === 'emergencia' && (
           <EmergencyModule
             selectedId={nav.emergencyId}
@@ -275,28 +300,16 @@ export function App() {
           />
         )}
 
-        {!isHome && nav.tab === 'pcr' && <PcrModule />}
-
-        {!isHome && nav.tab === 'perfil' && (
-          <UserProfileModule
-            profile={profile}
-            onSaveProfile={saveProfile}
-            onSignOut={signOut}
-            store={store}
-            theme={theme}
-            onToggleTheme={toggleTheme}
-            onOpenTab={openTab}
-          />
-        )}
-
-        {!isHome && nav.tab === 'sobre' && <AboutUsPage />}
-
         {/* Rodapé clínico discreto em todas as telas */}
         <DisclaimerFooter onOpenUpdates={openUpdates} />
       </main>
 
-      {/* Bottom Navigation Bar Mobile-First */}
-      {!isDesktop && <BottomNav activeTab={nav.tab} onChangeTab={changeTab} />}
+      {/* Barra inferior: seções do Help Sutura, só dentro dele */}
+      {!isDesktop && isHelpSuturaTab(nav.tab) && <BottomNav activeTab={nav.tab} onChangeTab={changeTab} />}
+
+      {(isHome || nav.tab !== 'pcr') && (
+        <PcrReturnBar events={pcr.session.events} onOpen={() => openTab('pcr')} />
+      )}
 
       {/* Modal geral de Referências Médicas */}
       <ReferencesModal open={nav.referencesOpen} onClose={closeOverlay} />

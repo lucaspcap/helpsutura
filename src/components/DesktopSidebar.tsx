@@ -1,7 +1,7 @@
-import { BookOpen, Heart, House, RefreshCw, User } from 'lucide-react';
+import { BookOpen, House, RefreshCw } from 'lucide-react';
 import type { ModuleTab } from '../data/types';
 import { CONTENT_AUTHOR } from '../data/author';
-import { HELP_SUTURA_SECTIONS, HOME_APPS } from '../data/homeApps';
+import { HELP_SUTURA_SECTIONS, HOME_APPS, isHelpSuturaTab } from '../data/homeApps';
 import { APP_VERSION } from '../data/updates';
 import { BrandLogo } from './BrandLogo';
 
@@ -31,7 +31,7 @@ export function DesktopSidebar({
   onOpenReferences,
   onOpenUpdates,
 }: DesktopSidebarProps) {
-  const otherApps = HOME_APPS.filter((app) => app.id !== 'help-sutura');
+  const inHelpSutura = activeTab !== null && isHelpSuturaTab(activeTab);
 
   return (
     <aside className="fixed inset-y-0 left-0 z-40 flex w-64 flex-col overflow-y-auto border-r border-slate-200 bg-white px-3 py-4 dark:border-slate-800 dark:bg-slate-950">
@@ -56,64 +56,60 @@ export function DesktopSidebar({
           Início
         </button>
 
-        <p className={groupClass}>Help Sutura</p>
-        {HELP_SUTURA_SECTIONS.map(({ tab, label, icon: Icon }) => (
-          <button
-            key={tab}
-            type="button"
-            onClick={() => onOpenTab(tab)}
-            aria-current={activeTab === tab ? 'page' : undefined}
-            className={itemClass(activeTab === tab)}
-          >
-            <Icon className="h-4.5 w-4.5 shrink-0" />
-            {label}
-          </button>
-        ))}
+        <p className={groupClass}>Aplicativos</p>
+        {HOME_APPS.map(({ id, label, icon: Icon, targetTab }) => {
+          if (!targetTab) {
+            return (
+              <p
+                key={id}
+                className="flex min-h-10 items-center gap-3 px-3 text-sm font-medium text-slate-500 dark:text-slate-500"
+              >
+                <Icon className="h-4.5 w-4.5 shrink-0" />
+                <span className="flex-1">{label}</span>
+                <span className="text-xs">Em breve</span>
+              </p>
+            );
+          }
 
-        <p className={groupClass}>Outros aplicativos</p>
-        {otherApps.map(({ id, label, icon: Icon, targetTab }) =>
-          targetTab ? (
-            <button
-              key={id}
-              type="button"
-              onClick={() => onOpenTab(targetTab)}
-              aria-current={activeTab === targetTab ? 'page' : undefined}
-              className={itemClass(activeTab === targetTab)}
-            >
-              <Icon className="h-4.5 w-4.5 shrink-0" />
-              {label}
-            </button>
-          ) : (
-            <p
-              key={id}
-              className="flex min-h-10 items-center gap-3 px-3 text-sm font-medium text-slate-500 dark:text-slate-500"
-            >
-              <Icon className="h-4.5 w-4.5 shrink-0" />
-              <span className="flex-1">{label}</span>
-              <span className="text-xs">Em breve</span>
-            </p>
-          )
-        )}
+          const hasSections = isHelpSuturaTab(targetTab);
+          return (
+            <div key={id}>
+              <button
+                type="button"
+                onClick={() => onOpenTab(targetTab)}
+                aria-current={!hasSections && activeTab === targetTab ? 'page' : undefined}
+                aria-expanded={hasSections ? inHelpSutura : undefined}
+                className={
+                  hasSections && inHelpSutura
+                    ? `${itemClass(false)} !text-slate-900 dark:!text-white`
+                    : itemClass(activeTab === targetTab)
+                }
+              >
+                <Icon className="h-4.5 w-4.5 shrink-0" />
+                {label}
+              </button>
+
+              {/* Seções só aparecem com o app aberto */}
+              {hasSections && inHelpSutura && (
+                <div className="ml-5 border-l border-slate-200 pl-2 dark:border-slate-800">
+                  {HELP_SUTURA_SECTIONS.map((section) => (
+                    <button
+                      key={section.tab}
+                      type="button"
+                      onClick={() => onOpenTab(section.tab)}
+                      aria-current={activeTab === section.tab ? 'page' : undefined}
+                      className={itemClass(activeTab === section.tab)}
+                    >
+                      {section.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
 
         <p className={groupClass}>Sobre</p>
-        <button
-          type="button"
-          onClick={() => onOpenTab('sobre')}
-          aria-current={activeTab === 'sobre' ? 'page' : undefined}
-          className={itemClass(activeTab === 'sobre')}
-        >
-          <Heart className="h-4.5 w-4.5 shrink-0 text-rose-500" />
-          Sobre nós
-        </button>
-        <button
-          type="button"
-          onClick={() => onOpenTab('perfil')}
-          aria-current={activeTab === 'perfil' ? 'page' : undefined}
-          className={itemClass(activeTab === 'perfil')}
-        >
-          <User className="h-4.5 w-4.5 shrink-0" />
-          Área do Médico
-        </button>
         <button type="button" onClick={onOpenReferences} className={itemClass(false)}>
           <BookOpen className="h-4.5 w-4.5 shrink-0" />
           Fontes

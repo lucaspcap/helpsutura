@@ -41,8 +41,16 @@ aprovar, remova de lá.
 - [ ] **UpToDate:** só cinco tópicos estavam abertos por inteiro (sutura de pele, avaliação de feridas, abscesso, tétano e grampos). Dos demais, foram vistos título, data e sumário. Conferir com assinatura.
 - [ ] **Tintinalli (9ª ed.):** confirmar os números dos capítulos citados nas fontes.
 - [ ] **Módulo Emergência (`src/data/emergency.ts`):** fichas refeitas em 30/12/2026 pelo livro da FMUSP (13ª ed., 2019), com a página em cada item. Publicação autorizada pelo Dr. Lucas em 30/12/2026 (v1.6.0). Em aberto:
-  - **Estado hiperosmolar:** o livro (p. 958) define com pH < 7,3, igual à cetoacidose; parece erro de impressão. A ficha omite o pH. Decidir se inclui "pH > 7,3" com outra fonte.
-  - **Livro de 2019:** as fichas ainda não foram comparadas com diretrizes mais novas (parada, sepse, infarto).
+  - **Atualização com fontes brasileiras:** 48 pontos aprovados pelo Dr. Lucas em 31/12/2026 (v1.9.0). Depois ele decidiu não recomendar prasugrel acima de 75 anos ou abaixo de 65 kg (SBC 2019) e usar fator 2,4 no sódio corrigido com glicemia acima de 400 (SBD 2026) (v1.9.1). Mantidos do livro por decisão dele: adrenalina após o 2º choque, adrenalina IM 0,3–0,5 mg, 10 mL de gluconato e 50 g de glicose na hipercalemia.
+  - **Insulina no hiperosmolar:** a recomendação da SBD é 0,05 U/kg/h, mas o texto de apoio da mesma página cita 0,05–0,1.
+  - **Ciclossilicato de zircônio:** falta conferir a decisão final da Conitec.
+- [ ] **PCR (`src/data/pcr.ts`, `src/lib/pcrSession.ts`):** publicação autorizada pelo Dr. Lucas em 30/12/2026 (v1.8.0). Em aberto:
+  - **Hipocalemia:** sem dose; o trecho do livro (p. 38) está ilegível no texto extraído.
+  - **Nova parada após o RCE:** a contagem de choques recomeça e a de antiarrítmico continua. Regra do app, sem fonte.
+  - **iPhone real:** testar o som dos avisos e a tela acesa.
+- [ ] **Exames (`src/data/exams.ts`):** 36 fichas para adultos. Falta o Dr. Lucas conferir as listas de causas, que são resumos (páginas longas do Manual MSD lidas só em parte). Publicação autorizada pelo Dr. Lucas em 30/12/2026 (v1.7.0).
+  - Usada a ABIM quando o Manual MSD traz outro limite: potássio até 5,0 (MSD 5,5), magnésio a partir de 1,6 (MSD 1,8), cálcio 8,6–10,2 (MSD 8,8–10,4), fósforo a partir de 3,0 (MSD 2,5), TGP até 40 (MSD 25 na mulher e 33 no homem).
+  - Faltam: INR, base excess, NT-proBNP, cloro, proteína e hemácias na urina; causas de neutrófilos e linfócitos altos; valores para crianças, gestantes e idosos.
 
 ## 2. Antes de divulgar
 
@@ -63,14 +71,12 @@ aprovar, remova de lá.
 - [ ] Conteúdo novo: cola cirúrgica.
 - [x] Doses pediátricas de antibióticos: incluídas nas fichas de medicações (1.4.0).
 
-## 4. Para retomar (anotado em 31/12/2026, com a versão 1.10.0 no ar)
+## 4. Para retomar
 
-- [ ] **Atualizar esta pasta:** ela está mais antiga que o site. Guardar antes uma cópia do trabalho do Antigravity. Até lá, **não publicar direto desta pasta**: isso apagaria Exames, PCR corrigido, Emergência atualizada e cópia das notas. A lista de pendências mais completa é a da versão publicada; juntar as duas.
-- [ ] **Domínio próprio:** o Dr. Lucas vai registrar no Registro.br (sugestão: veteranomed.com.br, que em 31/12/2026 não tinha registro). Depois:
-  1. Ligar o domínio ao projeto na Vercel, sem redirecionar o endereço antigo (redirecionar impede copiar as notas).
-  2. Testar o endereço novo no celular e no computador.
-  3. Preencher `OFFICIAL_URL` em `src/data/address.ts` (versão publicada): o aviso de mudança passa a aparecer.
-- [ ] **Proteções do site:** os cabeçalhos de segurança do `vercel.json` só foram testados no computador. Falta testar, mostrar e publicar, com o aviso de privacidade.
-- [ ] **Testar em iPhone real:** no PCR, som dos avisos e tela acesa; em Atualizações, copiar, colar e salvar as notas em arquivo.
+- [ ] **Antes de publicar:** em 31/12/2026 um envio direto da pasta (merge com `-X ours`) desfez Exames, Notas, PCR e Emergência no GitHub. Voltou à 1.11.0. Sempre partir da `main` atual e nunca resolver conflito mantendo só um dos lados.
+- [ ] **Revisar o que o Antigravity fez na Emergência** (branch `antigravity/2026-12-31`): 10 fichas novas (ventilação mecânica, sedação em procedimentos, taquiarritmias e FA, bradicardias, edema agudo de pulmão, emergências hipertensivas, TEP, AVC e estado de mal, hemorragia digestiva alta, intoxicações). Conferir doses, páginas do livro e fontes brasileiras. As 8 fichas já no ar ficam como estão.
+- [ ] **Do mesmo branch, aguardando decisão:** Área do Médico (sair não apaga as notas), "Sobre nós" (confirmar "médico generalista" e "Responsável Técnico") e logo novo. As ideias de próximos apps estão na pasta `pendencias/` desse branch.
+- [ ] **Calculadora de plantão (app novo, pedido do Dr. Lucas em 31/12/2026):** definir se é para valores e horas de plantão ou para cálculos clínicos.
+- [ ] **Proteções do site:** os cabeçalhos do `vercel.json` (no mesmo branch) só foram testados no computador. Testar, mostrar e publicar com o aviso de privacidade.
 - [ ] **Texto de responsabilidade, aguardando aprovação:** "Uso exclusivo de profissionais de saúde habilitados. A responsabilidade por cada conduta é do profissional que atende o paciente."
-- [ ] **Do Antigravity, aguardando decisão:** Área do Médico (sair não apaga as notas), "Sobre nós" (confirmar "médico generalista" e "Responsável Técnico") e logo novo.
+- [ ] **iPhone real:** em Atualizações, copiar, colar e salvar as notas em arquivo.

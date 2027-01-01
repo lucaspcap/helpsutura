@@ -6,6 +6,7 @@ import {
   GitBranch,
   HeartPulse,
   Layers,
+  NotebookPen,
   Pill,
   Scissors,
 } from 'lucide-react';
@@ -28,7 +29,26 @@ export const HELP_SUTURA_SECTIONS: { tab: ModuleTab; label: string; icon: typeof
   { tab: 'calculadoras', label: 'Calculadoras', icon: Calculator },
 ];
 
+/** Disponíveis em ordem alfabética, depois os que ainda virão. Nenhum app tem destaque. */
 export const HOME_APPS: HomeAppTile[] = [
+  {
+    id: 'emergencia',
+    label: 'Emergência',
+    subtitle: 'Condutas da sala vermelha',
+    gradient: 'from-red-500 to-rose-700',
+    icon: Activity,
+    status: 'active',
+    targetTab: 'emergencia',
+  },
+  {
+    id: 'exames',
+    label: 'Exames & Lab',
+    subtitle: 'Referências e alterações',
+    gradient: 'from-amber-500 to-orange-600',
+    icon: FlaskConical,
+    status: 'active',
+    targetTab: 'exames',
+  },
   {
     id: 'help-sutura',
     label: 'Help Sutura',
@@ -37,14 +57,6 @@ export const HOME_APPS: HomeAppTile[] = [
     icon: Scissors,
     status: 'active',
     targetTab: 'suturas',
-  },
-  {
-    id: 'prescricoes',
-    label: 'Prescrições',
-    subtitle: 'Modelos de PS',
-    gradient: 'from-violet-500 to-indigo-600',
-    icon: ClipboardPlus,
-    status: 'soon',
   },
   {
     id: 'medicacoes',
@@ -56,29 +68,31 @@ export const HOME_APPS: HomeAppTile[] = [
     targetTab: 'medicacoes',
   },
   {
-    id: 'emergencia',
-    label: 'Emergência',
-    subtitle: 'Condutas da sala vermelha',
-    gradient: 'from-red-500 to-rose-700',
-    icon: Activity,
+    id: 'notas',
+    label: 'Notas',
+    subtitle: 'Suas anotações livres',
+    gradient: 'from-sky-500 to-blue-700',
+    icon: NotebookPen,
     status: 'active',
-    targetTab: 'emergencia',
+    targetTab: 'notas',
   },
   {
     id: 'pcr',
-    label: 'PCR / ACLS',
-    subtitle: 'Condução interativa + timer',
-    gradient: 'from-rose-500 via-red-600 to-red-800',
+    label: 'PCR',
+    subtitle: 'Condução com cronômetro',
+    gradient: 'from-red-600 to-red-800',
     icon: HeartPulse,
     status: 'active',
     targetTab: 'pcr',
   },
   {
-    id: 'exames',
-    label: 'Exames & Lab',
-    subtitle: 'Gasometria · Lab',
-    gradient: 'from-slate-500 to-slate-700',
-    icon: FlaskConical,
+    id: 'prescricoes',
+    label: 'Prescrições',
+    subtitle: 'Modelos de PS',
+    gradient: 'from-violet-500 to-indigo-600',
+    icon: ClipboardPlus,
     status: 'soon',
   },
 ];
+
+export const isHelpSuturaTab = (tab: ModuleTab) => HELP_SUTURA_SECTIONS.some((section) => section.tab === tab);

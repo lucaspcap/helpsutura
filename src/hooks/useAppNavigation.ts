@@ -11,6 +11,7 @@ export interface AppNavState {
   tab: ModuleTab;
   regionId: string | null;
   emergencyId: string | null;
+  noteId: string | null;
   referencesOpen: boolean;
   updatesOpen: boolean;
   depth: number;
@@ -23,6 +24,7 @@ const HOME_STATE: AppNavState = {
   tab: 'suturas',
   regionId: null,
   emergencyId: null,
+  noteId: null,
   referencesOpen: false,
   updatesOpen: false,
   depth: 0,
@@ -74,16 +76,16 @@ export function useAppNavigation() {
   }, []);
 
   const hasOverlay = () => {
-    const { referencesOpen, updatesOpen, regionId, emergencyId } = navRef.current;
-    return referencesOpen || updatesOpen || regionId !== null || emergencyId !== null;
+    const { referencesOpen, updatesOpen, regionId, emergencyId, noteId } = navRef.current;
+    return referencesOpen || updatesOpen || regionId !== null || emergencyId !== null || noteId !== null;
   };
 
   const openModule = useCallback(
-    (tab: ModuleTab) => write('push', { view: 'help-sutura', tab, regionId: null, emergencyId: null }),
+    (tab: ModuleTab) => write('push', { view: 'help-sutura', tab, regionId: null, emergencyId: null, noteId: null }),
     [write]
   );
   const changeTab = useCallback(
-    (tab: ModuleTab) => write('replace', { tab, regionId: null, emergencyId: null }),
+    (tab: ModuleTab) => write('replace', { tab, regionId: null, emergencyId: null, noteId: null }),
     [write]
   );
   const openRegion = useCallback(
@@ -93,6 +95,10 @@ export function useAppNavigation() {
   const openEmergency = useCallback(
     (emergencyId: string) =>
       write(hasOverlay() ? 'replace' : 'push', { tab: 'emergencia', emergencyId }),
+    [write]
+  );
+  const openNote = useCallback(
+    (noteId: string) => write(hasOverlay() ? 'replace' : 'push', { tab: 'notas', noteId }),
     [write]
   );
   const openReferences = useCallback(
@@ -114,6 +120,7 @@ export function useAppNavigation() {
     changeTab,
     openRegion,
     openEmergency,
+    openNote,
     openReferences,
     openUpdates,
     closeOverlay,

@@ -156,6 +156,7 @@ export function UpdatesPage({ open, onClose, backup, onImport }: UpdatesPageProp
       </header>
 
       <div className="mx-auto max-w-2xl lg:max-w-4xl space-y-4 px-4 pt-4 pb-10 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+        <AddressSteps backup={backup} />
         <div className="rounded-2xl border border-cyan-500/40 bg-cyan-500/10 p-4">
           <p className="text-base font-bold text-slate-900 dark:text-white">
             Sua versão: {APP_VERSION}
@@ -219,8 +220,12 @@ export function UpdatesPage({ open, onClose, backup, onImport }: UpdatesPageProp
                 <BulletList items={release.clinical} />
               </div>
             )}
-            <h3 className="mb-1.5 font-bold text-slate-900 dark:text-slate-100">Uso do app</h3>
-            <BulletList items={release.usability} />
+            {release.usability.length > 0 && (
+              <div>
+                <h3 className="mb-1.5 font-bold text-slate-900 dark:text-slate-100">Uso do app</h3>
+                <BulletList items={release.usability} />
+              </div>
+            )}
           </Section>
         ))}
 
