@@ -105,7 +105,7 @@ function BulletList({ items }: { items: string[] }) {
   );
 }
 
-export function UpdatesPage({ open, onClose, store, onImport }: UpdatesPageProps) {
+export function UpdatesPage({ open, onClose, backup, onImport }: UpdatesPageProps) {
   const [status, setStatus] = useState<CheckStatus>('idle');
   const backRef = useRef<HTMLButtonElement>(null);
 
@@ -156,7 +156,7 @@ export function UpdatesPage({ open, onClose, store, onImport }: UpdatesPageProps
       </header>
 
       <div className="mx-auto max-w-2xl lg:max-w-4xl space-y-4 px-4 pt-4 pb-10 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-        <AddressSteps store={store} />
+        <AddressSteps backup={backup} />
         <div className="rounded-2xl border border-cyan-500/40 bg-cyan-500/10 p-4">
           <p className="text-base font-bold text-slate-900 dark:text-white">
             Sua versão: {APP_VERSION}
@@ -204,7 +204,7 @@ export function UpdatesPage({ open, onClose, store, onImport }: UpdatesPageProps
               'Não escreva nas notas dados que identifiquem pacientes.',
             ]}
           />
-          <BackupPanel store={store} onImport={onImport} />
+          <BackupPanel backup={backup} onImport={onImport} />
         </Section>
 
         {APP_RELEASES.map((release) => (

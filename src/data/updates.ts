@@ -8,6 +8,15 @@ export interface AppRelease {
 /** Mais recente primeiro. A versão exibida no app é a do primeiro item. */
 export const APP_RELEASES: AppRelease[] = [
   {
+    version: '1.11.0',
+    date: 'Dezembro de 2026',
+    clinical: [],
+    usability: [
+      'Novo app Notas: um lugar para anotar o que quiser, com busca e notas fixadas. Salva sozinho enquanto você escreve e funciona sem internet.',
+      'A cópia de dados desta página também leva as anotações do app Notas.',
+    ],
+  },
+  {
     version: '1.10.0',
     date: 'Dezembro de 2026',
     clinical: [],

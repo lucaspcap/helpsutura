@@ -1,6 +1,6 @@
 import { ChevronRight, ExternalLink, MapPin } from 'lucide-react';
 import { addressLabel, NEW_ADDRESS } from '../data/address';
-import type { UserClinicalStore } from '../data/types';
+import type { BackupData } from '../lib/backup';
 import { CopyDataButton } from './BackupPanel';
 
 /** Na tela inicial do endereço antigo. Não aparece dentro das fichas, para não atrapalhar o atendimento. */
@@ -25,7 +25,7 @@ export function AddressNotice({ onOpen }: { onOpen: () => void }) {
 }
 
 /** Passo a passo, no topo da página de atualizações do endereço antigo. */
-export function AddressSteps({ store }: { store: UserClinicalStore }) {
+export function AddressSteps({ backup }: { backup: BackupData }) {
   if (!NEW_ADDRESS) return null;
   const label = addressLabel(NEW_ADDRESS);
   const titleClass = 'font-bold text-slate-900 dark:text-white';
@@ -54,7 +54,7 @@ export function AddressSteps({ store }: { store: UserClinicalStore }) {
         </li>
         <li>
           <p className={`${titleClass} mb-2`}>Volte aqui e copie seus dados</p>
-          <CopyDataButton store={store} />
+          <CopyDataButton backup={backup} />
         </li>
         <li>
           <p className={titleClass}>Cole no app novo</p>

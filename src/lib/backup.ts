@@ -1,25 +1,38 @@
 import type { PersistableItemType, StoredFavorite, StoredNote, UserClinicalStore } from '../data/types';
+import { isBlank, parsePersonalNote, type PersonalNote } from './personalNotes';
 import { makeStoreKey } from './storage';
 
-/** Cópia de notas e favoritos para levar a outro endereço ou aparelho. Não inclui o registro da PCR. */
+/** Cópia das anotações, notas das fichas e favoritos para levar a outro endereço ou aparelho. Não inclui o registro da PCR. */
 const APP_ID = 'veterano-med';
 const ITEM_TYPES: PersistableItemType[] = ['suture', 'thread', 'protocol'];
 const MERGE_MARK = '--- Nota trazida ---';
 
-export interface ImportSummary {
+export interface BackupData {
+  /** Notas das fichas e favoritos. */
+  store: UserClinicalStore;
+  /** Anotações do app Notas. */
+  personalNotes: PersonalNote[];
+}
+
+export interface StoreImportSummary {
   notes: number;
   favorites: number;
   /** Notas que já existiam com outro texto: os dois foram mantidos. */
   joined: number;
 }
 
-export function createBackup(store: UserClinicalStore): string {
+export interface ImportSummary extends StoreImportSummary {
+  personalNotes: number;
+}
+
+export function createBackup({ store, personalNotes }: BackupData): string {
   return JSON.stringify({
     app: APP_ID,
     version: 1,
     createdAt: new Date().toISOString(),
     favorites: Object.values(store.favorites),
     notes: Object.values(store.notes),
+    personalNotes,
   });
 }
 
@@ -35,7 +48,7 @@ const isItem = (value: unknown): value is Record<string, unknown> & { itemId: st
 const textOr = (value: unknown, fallback: string) => (typeof value === 'string' ? value : fallback);
 
 /** Lê a cópia colada ou aberta de um arquivo. Devolve null se não for uma cópia completa do app. */
-export function readBackup(text: string): UserClinicalStore | null {
+export function readBackup(text: string): BackupData | null {
   let data: unknown;
   try {
     data = JSON.parse(text.trim());
@@ -60,15 +73,25 @@ export function readBackup(text: string): UserClinicalStore | null {
       notes[makeStoreKey(itemType, itemId)] = { itemId, itemType, content, updatedAt: textOr(item.updatedAt, now) };
     }
   }
-  return { version: 1, favorites, notes };
+  // Cópias da versão 1.10.0 não têm este campo
+  const personalNotes: PersonalNote[] = [];
+  if (data.personalNotes !== undefined) {
+    if (!Array.isArray(data.personalNotes)) return null;
+    for (const item of data.personalNotes as unknown[]) {
+      const note = parsePersonalNote(item);
+      if (!note) return null;
+      if (!isBlank(note)) personalNotes.push(note);
+    }
+  }
+  return { store: { version: 1, favorites, notes }, personalNotes };
 }
 
 /** Junta sem apagar nada do que já está no aparelho. Repetir a mesma cópia não duplica. */
 export function mergeBackup(
   current: UserClinicalStore,
   incoming: UserClinicalStore
-): { store: UserClinicalStore; summary: ImportSummary } {
-  const summary: ImportSummary = { notes: 0, favorites: 0, joined: 0 };
+): { store: UserClinicalStore; summary: StoreImportSummary } {
+  const summary: StoreImportSummary = { notes: 0, favorites: 0, joined: 0 };
   const favorites = { ...current.favorites };
   const notes = { ...current.notes };
 

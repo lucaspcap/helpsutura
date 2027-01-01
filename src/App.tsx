@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { Download, X } from 'lucide-react';
+import type { BackupData, ImportSummary } from './lib/backup';
 import type { GlobalSearchResult } from './lib/search';
 import { useClinicalStore } from './hooks/useClinicalStore';
 import { useTheme } from './hooks/useTheme';
 import { useAppNavigation } from './hooks/useAppNavigation';
+import { usePersonalNotes } from './hooks/usePersonalNotes';
 import { usePcrSession } from './hooks/usePcrSession';
 import { useIsDesktop } from './hooks/useIsDesktop';
 import { DesktopHome } from './components/DesktopHome';
@@ -18,6 +20,7 @@ import { MedicationsModule } from './components/MedicationsModule';
 import { EmergencyModule } from './components/EmergencyModule';
 import { ExamsModule } from './components/ExamsModule';
 import { PcrModule } from './components/PcrModule';
+import { NotesModule } from './components/NotesModule';
 import { PcrReturnBar } from './components/PcrReturnBar';
 import { DisclaimerFooter } from './components/DisclaimerFooter';
 import { ReferencesModal } from './components/ReferencesModal';
@@ -36,6 +39,7 @@ export function App() {
   const { theme, toggleTheme } = useTheme();
   const { store, isFavorite, toggleFavorite, getNote, saveNote, importStore, favoriteCount } = useClinicalStore();
   const pcr = usePcrSession();
+  const personalNotes = usePersonalNotes();
 
   const {
     nav,
@@ -43,6 +47,7 @@ export function App() {
     changeTab,
     openRegion,
     openEmergency,
+    openNote,
     openReferences,
     openUpdates,
     closeOverlay,
@@ -82,6 +87,13 @@ export function App() {
   };
 
   const isHome = nav.view === 'home';
+
+  const backup: BackupData = { store, personalNotes: personalNotes.notes };
+  const importBackup = (incoming: BackupData): ImportSummary | null => {
+    const summary = importStore(incoming.store);
+    const added = summary && personalNotes.importNotes(incoming.personalNotes);
+    return summary && added !== null ? { ...summary, personalNotes: added } : null;
+  };
 
   // Do início, abre uma nova tela no histórico; dentro do app, só troca de aba
   const showTab = useCallback(
@@ -141,7 +153,7 @@ export function App() {
         />
         <PcrReturnBar events={pcr.session.events} onOpen={() => openTab('pcr')} />
         <ReferencesModal open={nav.referencesOpen} onClose={closeOverlay} />
-        <UpdatesPage open={nav.updatesOpen} onClose={closeOverlay} store={store} onImport={importStore} />
+        <UpdatesPage open={nav.updatesOpen} onClose={closeOverlay} backup={backup} onImport={importBackup} />
       </>
     );
   }
@@ -165,7 +177,7 @@ export function App() {
         section={
           isHome
             ? 'inicio'
-            : nav.tab === 'medicacoes' || nav.tab === 'emergencia' || nav.tab === 'exames' || nav.tab === 'pcr'
+            : nav.tab === 'medicacoes' || nav.tab === 'emergencia' || nav.tab === 'exames' || nav.tab === 'pcr' || nav.tab === 'notas'
               ? nav.tab
               : 'help-sutura'
         }
@@ -272,6 +284,10 @@ export function App() {
 
         {!isHome && nav.tab === 'pcr' && <PcrModule {...pcr} />}
 
+        {!isHome && nav.tab === 'notas' && (
+          <NotesModule {...personalNotes} selectedId={nav.noteId} onSelect={openNote} onClose={closeOverlay} />
+        )}
+
         {!isHome && nav.tab === 'emergencia' && (
           <EmergencyModule
             selectedId={nav.emergencyId}
@@ -299,7 +315,7 @@ export function App() {
       <ReferencesModal open={nav.referencesOpen} onClose={closeOverlay} />
 
       {/* Página de atualizações */}
-      <UpdatesPage open={nav.updatesOpen} onClose={closeOverlay} store={store} onImport={importStore} />
+      <UpdatesPage open={nav.updatesOpen} onClose={closeOverlay} backup={backup} onImport={importBackup} />
     </div>
   );
 }

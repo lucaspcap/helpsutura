@@ -6,6 +6,7 @@ import {
   GitBranch,
   HeartPulse,
   Layers,
+  NotebookPen,
   Pill,
   Scissors,
 } from 'lucide-react';
@@ -65,6 +66,15 @@ export const HOME_APPS: HomeAppTile[] = [
     icon: Pill,
     status: 'active',
     targetTab: 'medicacoes',
+  },
+  {
+    id: 'notas',
+    label: 'Notas',
+    subtitle: 'Suas anotações livres',
+    gradient: 'from-sky-500 to-blue-700',
+    icon: NotebookPen,
+    status: 'active',
+    targetTab: 'notas',
   },
   {
     id: 'pcr',

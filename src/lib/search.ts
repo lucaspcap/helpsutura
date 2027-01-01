@@ -8,7 +8,7 @@ import type { ModuleTab } from '../data/types';
 
 export interface GlobalSearchResult {
   id: string;
-  category: 'Sutura' | 'Fio' | 'Conduta' | 'Calculadora' | 'Emergência' | 'Exame' | 'Medicação';
+  category: 'Sutura' | 'Fio' | 'Conduta' | 'Calculadora' | 'Emergência' | 'Exame' | 'Medicação' | 'Notas';
   targetTab: ModuleTab;
   targetEntityId: string;
   title: string;
@@ -384,6 +384,20 @@ function searchAll(rawQuery: string, allowTypo: boolean): GlobalSearchResult[] {
       subtitle: 'Cronômetro, choques, medicações e registro',
       highlightTag: 'PCR',
       score: pcrScore,
+    });
+  }
+
+  // Só o atalho: o texto das anotações é buscado dentro do próprio app Notas
+  const notesScore = scoreText('Notas', 'Suas anotações livres', ['anotacao', 'anotacoes', 'anotar', 'bloco de notas']);
+  if (notesScore > 0) {
+    results.push({
+      id: 'notas',
+      category: 'Notas',
+      targetTab: 'notas',
+      targetEntityId: 'notas',
+      title: 'Notas',
+      subtitle: 'Suas anotações livres',
+      score: notesScore,
     });
   }
 

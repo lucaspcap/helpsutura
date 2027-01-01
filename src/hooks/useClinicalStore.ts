@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import type { PersistableItemType, UserClinicalStore } from '../data/types';
-import { mergeBackup, type ImportSummary } from '../lib/backup';
+import { mergeBackup, type StoreImportSummary } from '../lib/backup';
 import { localClinicalStorage, makeStoreKey } from '../lib/storage';
 
 export function useClinicalStore() {
@@ -32,7 +32,7 @@ export function useClinicalStore() {
   );
 
   const importStore = useCallback(
-    (incoming: UserClinicalStore): ImportSummary | null => {
+    (incoming: UserClinicalStore): StoreImportSummary | null => {
       const { store: merged, summary } = mergeBackup(store, incoming);
       if (!localClinicalStorage.save(merged)) return null;
       setStore(merged);
