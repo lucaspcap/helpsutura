@@ -10,11 +10,9 @@ import {
   Stethoscope,
 } from 'lucide-react';
 import { CONTENT_AUTHOR } from '../data/author';
-import { AddressSteps } from './AddressNotice';
-import { BackupPanel, type BackupPanelProps } from './BackupPanel';
 import { APP_RELEASES, APP_VERSION, CONTENT_UNDER_REVIEW } from '../data/updates';
 
-interface UpdatesPageProps extends BackupPanelProps {
+interface UpdatesPageProps {
   open: boolean;
   onClose: () => void;
 }
@@ -105,7 +103,7 @@ function BulletList({ items }: { items: string[] }) {
   );
 }
 
-export function UpdatesPage({ open, onClose, backup, onImport }: UpdatesPageProps) {
+export function UpdatesPage({ open, onClose }: UpdatesPageProps) {
   const [status, setStatus] = useState<CheckStatus>('idle');
   const backRef = useRef<HTMLButtonElement>(null);
 
@@ -197,13 +195,12 @@ export function UpdatesPage({ open, onClose, backup, onImport }: UpdatesPageProp
           <BulletList
             items={[
               'Atualizar não apaga notas nem favoritos.',
-              'Eles ficam só neste aparelho e não passam sozinhos para outro celular ou endereço.',
-              'Remover o app ou limpar os dados do navegador pode apagar tudo. Antes, salve uma cópia com os botões abaixo.',
+              'Eles ficam só neste aparelho e não passam para outro celular.',
+              'Remover o app ou limpar os dados do navegador pode apagar tudo. Copie antes o que for importante.',
               'Nota que ainda não foi salva pode se perder quando a tela recarrega.',
               'Não escreva nas notas dados que identifiquem pacientes.',
             ]}
           />
-          <BackupPanel backup={backup} onImport={onImport} />
         </Section>
 
         {APP_RELEASES.map((release) => (

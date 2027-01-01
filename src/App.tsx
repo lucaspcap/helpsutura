@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { Download, X } from 'lucide-react';
-import type { BackupData, ImportSummary } from './lib/backup';
 import type { GlobalSearchResult } from './lib/search';
 import { useClinicalStore } from './hooks/useClinicalStore';
 import { useTheme } from './hooks/useTheme';
@@ -50,7 +49,6 @@ export function App() {
   } = useAppNavigation();
   const [highlightedThreadId, setHighlightedThreadId] = useState<string | null>(null);
   const [selectedMedication, setSelectedMedication] = useState<string | null>(null);
-  const [selectedExam, setSelectedExam] = useState<{ id: string } | null>(null);
   const [activeProtocol, setActiveProtocol] = useState<ActiveProtocolId>('fechamento-ferimentos');
   const [activeCalculator, setActiveCalculator] = useState<ActiveCalculatorId>('anesthetic');
 
@@ -115,9 +113,6 @@ export function App() {
       setActiveCalculator(result.targetEntityId as ActiveCalculatorId);
     } else if (result.targetTab === 'medicacoes') {
       setSelectedMedication(result.targetEntityId);
-    } else if (result.targetTab === 'exames') {
-      setSelectedExam({ id: result.targetEntityId });
-      return;
     }
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -139,9 +134,8 @@ export function App() {
           favoriteCount={favoriteCount}
           userProfile={profile}
         />
-        <PcrReturnBar events={pcr.session.events} onOpen={() => openTab('pcr')} />
         <ReferencesModal open={nav.referencesOpen} onClose={closeOverlay} />
-        <UpdatesPage open={nav.updatesOpen} onClose={closeOverlay} backup={backup} onImport={importBackup} />
+        <UpdatesPage open={nav.updatesOpen} onClose={closeOverlay} />
       </>
     );
   }
@@ -302,7 +296,7 @@ export function App() {
       <ReferencesModal open={nav.referencesOpen} onClose={closeOverlay} />
 
       {/* Página de atualizações */}
-      <UpdatesPage open={nav.updatesOpen} onClose={closeOverlay} backup={backup} onImport={importBackup} />
+      <UpdatesPage open={nav.updatesOpen} onClose={closeOverlay} />
     </div>
   );
 }
