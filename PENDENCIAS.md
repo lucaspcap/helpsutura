@@ -41,9 +41,7 @@ aprovar, remova de lá.
 - [ ] **UpToDate:** só cinco tópicos estavam abertos por inteiro (sutura de pele, avaliação de feridas, abscesso, tétano e grampos). Dos demais, foram vistos título, data e sumário. Conferir com assinatura.
 - [ ] **Tintinalli (9ª ed.):** confirmar os números dos capítulos citados nas fontes.
 - [ ] **Módulo Emergência (`src/data/emergency.ts`):** fichas refeitas em 30/12/2026 pelo livro da FMUSP (13ª ed., 2019), com a página em cada item. Publicação autorizada pelo Dr. Lucas em 30/12/2026 (v1.6.0). Em aberto:
-  - **Atualização com fontes brasileiras:** 48 pontos aprovados pelo Dr. Lucas em 31/12/2026 (v1.9.0). Mantidos do livro por decisão dele: adrenalina após o 2º choque, adrenalina IM 0,3–0,5 mg, 10 mL de gluconato e 50 g de glicose na hipercalemia.
-  - **Prasugrel com 75 anos ou mais ou abaixo de 60 kg:** a ficha permite 5 mg/dia (SBC 2015). A SBC 2019 (p. 502) não recomenda o uso nesses casos.
-  - **Sódio corrigido:** a SBD 2026 usa fator 2,4 quando a glicemia passa de 400 mg/dL; a ficha usa 1,6 sempre, como o livro.
+  - **Atualização com fontes brasileiras:** 48 pontos aprovados pelo Dr. Lucas em 31/12/2026 (v1.9.0). Depois ele decidiu não recomendar prasugrel acima de 75 anos ou abaixo de 65 kg (SBC 2019) e usar fator 2,4 no sódio corrigido com glicemia acima de 400 (SBD 2026) (v1.9.1). Mantidos do livro por decisão dele: adrenalina após o 2º choque, adrenalina IM 0,3–0,5 mg, 10 mL de gluconato e 50 g de glicose na hipercalemia.
   - **Insulina no hiperosmolar:** a recomendação da SBD é 0,05 U/kg/h, mas o texto de apoio da mesma página cita 0,05–0,1.
   - **Ciclossilicato de zircônio:** falta conferir a decisão final da Conitec.
 - [ ] **PCR (`src/data/pcr.ts`, `src/lib/pcrSession.ts`):** publicação autorizada pelo Dr. Lucas em 30/12/2026 (v1.8.0). Em aberto:

@@ -8,6 +8,15 @@ export interface AppRelease {
 /** Mais recente primeiro. A versão exibida no app é a do primeiro item. */
 export const APP_RELEASES: AppRelease[] = [
   {
+    version: '1.9.1',
+    date: 'Dezembro de 2026',
+    clinical: [
+      'Infarto com supra: prasugrel não recomendado acima de 75 anos ou abaixo de 65 kg (SBC 2019).',
+      'Cetoacidose e estado hiperosmolar: no sódio corrigido, o fator passa de 1,6 para 2,4 quando a glicemia está acima de 400 mg/dL (SBD 2026).',
+    ],
+    usability: [],
+  },
+  {
     version: '1.9.0',
     date: 'Dezembro de 2026',
     clinical: [
