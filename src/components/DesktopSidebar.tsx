@@ -1,4 +1,4 @@
-import { BookOpen, House, RefreshCw } from 'lucide-react';
+import { BookOpen, Heart, House, RefreshCw, User } from 'lucide-react';
 import type { ModuleTab } from '../data/types';
 import { CONTENT_AUTHOR } from '../data/author';
 import { HELP_SUTURA_SECTIONS, HOME_APPS } from '../data/homeApps';
@@ -96,6 +96,24 @@ export function DesktopSidebar({
         )}
 
         <p className={groupClass}>Sobre</p>
+        <button
+          type="button"
+          onClick={() => onOpenTab('sobre')}
+          aria-current={activeTab === 'sobre' ? 'page' : undefined}
+          className={itemClass(activeTab === 'sobre')}
+        >
+          <Heart className="h-4.5 w-4.5 shrink-0 text-rose-500" />
+          Sobre nós
+        </button>
+        <button
+          type="button"
+          onClick={() => onOpenTab('perfil')}
+          aria-current={activeTab === 'perfil' ? 'page' : undefined}
+          className={itemClass(activeTab === 'perfil')}
+        >
+          <User className="h-4.5 w-4.5 shrink-0" />
+          Área do Médico
+        </button>
         <button type="button" onClick={onOpenReferences} className={itemClass(false)}>
           <BookOpen className="h-4.5 w-4.5 shrink-0" />
           Fontes

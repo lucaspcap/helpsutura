@@ -40,6 +40,9 @@ aprovar, remova de lá.
 - [ ] **Sabiston (22ª ed.):** os capítulos vieram do sumário da editora; o texto não foi lido. Conferir no livro.
 - [ ] **UpToDate:** só cinco tópicos estavam abertos por inteiro (sutura de pele, avaliação de feridas, abscesso, tétano e grampos). Dos demais, foram vistos título, data e sumário. Conferir com assinatura.
 - [ ] **Tintinalli (9ª ed.):** confirmar os números dos capítulos citados nas fontes.
+- [ ] **Módulo Emergência (`src/data/emergency.ts`):** fichas refeitas em 30/12/2026 pelo livro da FMUSP (13ª ed., 2019), com a página em cada item. Publicação autorizada pelo Dr. Lucas em 30/12/2026 (v1.6.0). Em aberto:
+  - **Estado hiperosmolar:** o livro (p. 958) define com pH < 7,3, igual à cetoacidose; parece erro de impressão. A ficha omite o pH. Decidir se inclui "pH > 7,3" com outra fonte.
+  - **Livro de 2019:** as fichas ainda não foram comparadas com diretrizes mais novas (parada, sepse, infarto).
 
 ## 2. Antes de divulgar
 
@@ -54,3 +57,15 @@ aprovar, remova de lá.
 - [ ] Backup/exportação das notas pessoais.
 - [ ] Conteúdo novo: cola cirúrgica.
 - [x] Doses pediátricas de antibióticos: incluídas nas fichas de medicações (1.4.0).
+
+## 4. Para retomar (anotado em 31/12/2026, com a versão 1.10.0 no ar)
+
+- [ ] **Atualizar esta pasta:** ela está mais antiga que o site. Guardar antes uma cópia do trabalho do Antigravity. Até lá, **não publicar direto desta pasta**: isso apagaria Exames, PCR corrigido, Emergência atualizada e cópia das notas. A lista de pendências mais completa é a da versão publicada; juntar as duas.
+- [ ] **Domínio próprio:** o Dr. Lucas vai registrar no Registro.br (sugestão: veteranomed.com.br, que em 31/12/2026 não tinha registro). Depois:
+  1. Ligar o domínio ao projeto na Vercel, sem redirecionar o endereço antigo (redirecionar impede copiar as notas).
+  2. Testar o endereço novo no celular e no computador.
+  3. Preencher `OFFICIAL_URL` em `src/data/address.ts` (versão publicada): o aviso de mudança passa a aparecer.
+- [ ] **Proteções do site:** os cabeçalhos de segurança do `vercel.json` só foram testados no computador. Falta testar, mostrar e publicar, com o aviso de privacidade.
+- [ ] **Testar em iPhone real:** no PCR, som dos avisos e tela acesa; em Atualizações, copiar, colar e salvar as notas em arquivo.
+- [ ] **Texto de responsabilidade, aguardando aprovação:** "Uso exclusivo de profissionais de saúde habilitados. A responsabilidade por cada conduta é do profissional que atende o paciente."
+- [ ] **Do Antigravity, aguardando decisão:** Área do Médico (sair não apaga as notas), "Sobre nós" (confirmar "médico generalista" e "Responsável Técnico") e logo novo.

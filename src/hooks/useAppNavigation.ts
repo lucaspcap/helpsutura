@@ -10,6 +10,7 @@ export interface AppNavState {
   view: 'home' | 'help-sutura';
   tab: ModuleTab;
   regionId: string | null;
+  emergencyId: string | null;
   referencesOpen: boolean;
   updatesOpen: boolean;
   depth: number;
@@ -21,6 +22,7 @@ const HOME_STATE: AppNavState = {
   view: 'home',
   tab: 'suturas',
   regionId: null,
+  emergencyId: null,
   referencesOpen: false,
   updatesOpen: false,
   depth: 0,
@@ -72,20 +74,25 @@ export function useAppNavigation() {
   }, []);
 
   const hasOverlay = () => {
-    const { referencesOpen, updatesOpen, regionId } = navRef.current;
-    return referencesOpen || updatesOpen || regionId !== null;
+    const { referencesOpen, updatesOpen, regionId, emergencyId } = navRef.current;
+    return referencesOpen || updatesOpen || regionId !== null || emergencyId !== null;
   };
 
   const openModule = useCallback(
-    (tab: ModuleTab) => write('push', { view: 'help-sutura', tab, regionId: null }),
+    (tab: ModuleTab) => write('push', { view: 'help-sutura', tab, regionId: null, emergencyId: null }),
     [write]
   );
   const changeTab = useCallback(
-    (tab: ModuleTab) => write('replace', { tab, regionId: null }),
+    (tab: ModuleTab) => write('replace', { tab, regionId: null, emergencyId: null }),
     [write]
   );
   const openRegion = useCallback(
     (regionId: string) => write(hasOverlay() ? 'replace' : 'push', { tab: 'suturas', regionId }),
+    [write]
+  );
+  const openEmergency = useCallback(
+    (emergencyId: string) =>
+      write(hasOverlay() ? 'replace' : 'push', { tab: 'emergencia', emergencyId }),
     [write]
   );
   const openReferences = useCallback(
@@ -101,5 +108,15 @@ export function useAppNavigation() {
   }, [goBack]);
   const goHome = useCallback(() => goBack(navRef.current.depth), [goBack]);
 
-  return { nav, openModule, changeTab, openRegion, openReferences, openUpdates, closeOverlay, goHome };
+  return {
+    nav,
+    openModule,
+    changeTab,
+    openRegion,
+    openEmergency,
+    openReferences,
+    openUpdates,
+    closeOverlay,
+    goHome,
+  };
 }

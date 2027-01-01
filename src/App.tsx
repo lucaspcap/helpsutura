@@ -3,6 +3,7 @@ import { Download, X } from 'lucide-react';
 import type { GlobalSearchResult } from './lib/search';
 import { useClinicalStore } from './hooks/useClinicalStore';
 import { useTheme } from './hooks/useTheme';
+import { useUserProfile } from './hooks/useUserProfile';
 import { useAppNavigation } from './hooks/useAppNavigation';
 import { useIsDesktop } from './hooks/useIsDesktop';
 import { DesktopHome } from './components/DesktopHome';
@@ -15,6 +16,9 @@ import { ProtocolsModule, type ActiveProtocolId } from './components/ProtocolsMo
 import { CalculatorsModule, type ActiveCalculatorId } from './components/CalculatorsModule';
 import { MedicationsModule } from './components/MedicationsModule';
 import { EmergencyModule } from './components/EmergencyModule';
+import { PcrModule } from './components/PcrModule';
+import { UserProfileModule } from './components/UserProfileModule';
+import { AboutUsPage } from './components/AboutUsPage';
 import { DisclaimerFooter } from './components/DisclaimerFooter';
 import { ReferencesModal } from './components/ReferencesModal';
 import { UpdatesPage } from './components/UpdatesPage';
@@ -29,13 +33,15 @@ interface BeforeInstallPromptEvent extends Event {
 export function App() {
   const isDesktop = useIsDesktop();
   const { theme, toggleTheme } = useTheme();
-  const { isFavorite, toggleFavorite, getNote, saveNote, favoriteCount } = useClinicalStore();
+  const { store, isFavorite, toggleFavorite, getNote, saveNote, favoriteCount } = useClinicalStore();
+  const { profile, saveProfile, signOut } = useUserProfile();
 
   const {
     nav,
     openModule,
     changeTab,
     openRegion,
+    openEmergency,
     openReferences,
     openUpdates,
     closeOverlay,
@@ -92,6 +98,11 @@ export function App() {
       openRegion(result.targetEntityId);
       return;
     }
+    if (result.targetTab === 'emergencia') {
+      if (isHome) openModule('emergencia');
+      openEmergency(result.targetEntityId);
+      return;
+    }
 
     showTab(result.targetTab);
     if (result.targetTab === 'fios') {
@@ -105,7 +116,7 @@ export function App() {
     }
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [isHome, openModule, showTab, openRegion]);
+  }, [isHome, openModule, showTab, openRegion, openEmergency]);
 
   const handleClearHighlight = useCallback(() => {
     setHighlightedThreadId(null);
@@ -121,6 +132,7 @@ export function App() {
           onOpenReferences={openReferences}
           onOpenUpdates={openUpdates}
           favoriteCount={favoriteCount}
+          userProfile={profile}
         />
         <ReferencesModal open={nav.referencesOpen} onClose={closeOverlay} />
         <UpdatesPage open={nav.updatesOpen} onClose={closeOverlay} />
@@ -144,7 +156,13 @@ export function App() {
       <HeaderSearch
         theme={theme}
         onToggleTheme={toggleTheme}
-        section={isHome ? 'inicio' : nav.tab === 'medicacoes' ? 'medicacoes' : 'help-sutura'}
+        section={
+          isHome
+            ? 'inicio'
+            : nav.tab === 'medicacoes' || nav.tab === 'emergencia'
+              ? nav.tab
+              : 'help-sutura'
+        }
         onBackHome={goHome}
         onOpenReferences={openReferences}
         onSelectResult={handleSelectSearchResult}
@@ -241,12 +259,31 @@ export function App() {
 
         {!isHome && nav.tab === 'emergencia' && (
           <EmergencyModule
+            selectedId={nav.emergencyId}
+            onSelect={openEmergency}
+            onClose={closeOverlay}
             isFavorite={isFavorite}
             toggleFavorite={toggleFavorite}
             getNote={getNote}
             saveNote={saveNote}
           />
         )}
+
+        {!isHome && nav.tab === 'pcr' && <PcrModule />}
+
+        {!isHome && nav.tab === 'perfil' && (
+          <UserProfileModule
+            profile={profile}
+            onSaveProfile={saveProfile}
+            onSignOut={signOut}
+            store={store}
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            onOpenTab={openTab}
+          />
+        )}
+
+        {!isHome && nav.tab === 'sobre' && <AboutUsPage />}
 
         {/* Rodapé clínico discreto em todas as telas */}
         <DisclaimerFooter onOpenUpdates={openUpdates} />

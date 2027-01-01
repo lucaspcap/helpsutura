@@ -2,16 +2,20 @@ import { useState } from 'react';
 import {
   BookOpen,
   Calculator,
+  Heart,
+  HeartPulse,
   Moon,
   RefreshCw,
   Scissors,
   Sun,
+  User,
 } from 'lucide-react';
 import type { ModuleTab } from '../data/types';
 import { CONTENT_AUTHOR } from '../data/author';
 import { HELP_SUTURA_SECTIONS, HOME_APPS, type HomeAppTile } from '../data/homeApps';
 import { APP_VERSION } from '../data/updates';
 import type { ThemeMode } from '../hooks/useTheme';
+import { getInitials, type UserProfile } from '../hooks/useUserProfile';
 import { BrandLogo } from './BrandLogo';
 
 interface VeteranoHomeScreenProps {
@@ -21,6 +25,7 @@ interface VeteranoHomeScreenProps {
   onOpenReferences: () => void;
   onOpenUpdates: () => void;
   favoriteCount: number;
+  userProfile: UserProfile | null;
 }
 
 export function VeteranoHomeScreen({
@@ -30,6 +35,7 @@ export function VeteranoHomeScreen({
   onOpenReferences,
   onOpenUpdates,
   favoriteCount,
+  userProfile,
 }: VeteranoHomeScreenProps) {
   const [soonToast, setSoonToast] = useState<string | null>(null);
 
@@ -59,7 +65,7 @@ export function VeteranoHomeScreen({
                 Veterano <span className="text-cyan-600 dark:text-cyan-400">Med</span>
               </h1>
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                Seu veterano de plantão
+                {userProfile ? `Bom plantão, ${userProfile.name.split(' ')[0]}` : 'Seu veterano de plantão'}
               </p>
             </div>
           </div>
@@ -70,6 +76,22 @@ export function VeteranoHomeScreen({
                 ★ {favoriteCount}
               </span>
             )}
+            <button
+              type="button"
+              onClick={() => onOpenHelpSutura('perfil')}
+              aria-label="Abrir Área do Médico"
+              title={userProfile ? userProfile.name : 'Entrar / Criar perfil'}
+              className="flex h-9 items-center justify-center gap-1.5 rounded-xl border border-cyan-500/35 bg-cyan-500/12 px-2.5 text-xs font-extrabold text-cyan-700 shadow-xs backdrop-blur-md transition hover:bg-cyan-500/20 active:scale-95 dark:text-cyan-300"
+            >
+              {userProfile ? (
+                <span>{getInitials(userProfile.name)}</span>
+              ) : (
+                <>
+                  <User className="h-3.5 w-3.5" />
+                  <span>Conta</span>
+                </>
+              )}
+            </button>
             <button
               type="button"
               onClick={onToggleTheme}
@@ -176,8 +198,17 @@ export function VeteranoHomeScreen({
 
         <button
           type="button"
-          onClick={onOpenUpdates}
+          onClick={() => onOpenHelpSutura('sobre')}
           className="mt-7 flex min-h-12 w-full items-center gap-3 rounded-2xl border border-slate-200/90 bg-white/80 px-4 py-3 text-left text-sm font-semibold text-slate-800 transition active:scale-[0.98] dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-200"
+        >
+          <Heart className="h-4.5 w-4.5 shrink-0 text-rose-500" />
+          <span className="flex-1">Sobre nós · Nossa missão</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onOpenUpdates}
+          className="mt-2.5 flex min-h-12 w-full items-center gap-3 rounded-2xl border border-slate-200/90 bg-white/80 px-4 py-3 text-left text-sm font-semibold text-slate-800 transition active:scale-[0.98] dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-200"
         >
           <RefreshCw className="h-4.5 w-4.5 shrink-0 text-cyan-600 dark:text-cyan-400" />
           <span className="flex-1">Atualizações e novidades</span>
@@ -197,7 +228,7 @@ export function VeteranoHomeScreen({
 
       {/* Dock flutuante estilo iPhone */}
       <div className="fixed bottom-4 left-1/2 z-40 w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 pb-safe">
-        <div className="grid grid-cols-3 gap-2 rounded-[26px] border border-slate-200/80 bg-white/80 p-2.5 shadow-2xl shadow-slate-900/15 backdrop-blur-xl dark:border-slate-700/70 dark:bg-slate-900/80 dark:shadow-black/50">
+        <div className="grid grid-cols-4 gap-2 rounded-[26px] border border-slate-200/80 bg-white/80 p-2.5 shadow-2xl shadow-slate-900/15 backdrop-blur-xl dark:border-slate-700/70 dark:bg-slate-900/80 dark:shadow-black/50">
           <button
             type="button"
             onClick={() => onOpenHelpSutura('suturas')}
@@ -206,6 +237,17 @@ export function VeteranoHomeScreen({
           >
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 to-emerald-500 text-slate-950 shadow-sm">
               <Scissors className="h-5.5 w-5.5 stroke-[2.3]" />
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onOpenHelpSutura('pcr')}
+            aria-label="Abrir PCR / ACLS"
+            className="flex flex-col items-center justify-center gap-1 transition active:scale-90"
+          >
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500 to-red-700 text-white shadow-sm">
+              <HeartPulse className="h-5.5 w-5.5 stroke-[2.3]" />
             </div>
           </button>
 

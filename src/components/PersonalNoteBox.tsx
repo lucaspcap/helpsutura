@@ -72,7 +72,7 @@ export function PersonalNoteBox({
         onBlur={() => {
           if (hasChanges) handleSave();
         }}
-        placeholder="Ex: Protocolo do meu hospital, preferência do chefe de plantão, agulha disponível na sala..."
+        placeholder="Ex: Protocolo do meu hospital, preferência do chefe de plantão... (LGPD: não insira nome, CPF ou prontuário de pacientes)"
         className="w-full resize-none rounded-lg border border-slate-200 bg-white p-2.5 text-base leading-relaxed sm:text-[13px] text-slate-800 placeholder:text-slate-400 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500"
       />
 
