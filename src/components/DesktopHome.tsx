@@ -1,6 +1,7 @@
 import { Activity, Bug, ChevronRight, Flame, HeartPulse, Scissors, Syringe } from 'lucide-react';
 import type { ModuleTab } from '../data/types';
 import { HOME_APPS } from '../data/homeApps';
+import { AddressNotice } from './AddressNotice';
 import type { ActiveCalculatorId } from './CalculatorsModule';
 import type { ActiveProtocolId } from './ProtocolsModule';
 
@@ -9,6 +10,7 @@ interface DesktopHomeProps {
   onOpenProtocol: (id: ActiveProtocolId) => void;
   onOpenCalculator: (id: ActiveCalculatorId) => void;
   onOpenEmergency: (id: string) => void;
+  onOpenUpdates: () => void;
 }
 
 type Shortcut = { label: string; hint: string; icon: typeof Scissors } & (
@@ -30,7 +32,7 @@ const cardClass =
   'group rounded-2xl border border-slate-200 bg-white p-5 text-left transition hover:border-cyan-500/60 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-cyan-400/50';
 const titleClass = 'mb-3 text-base font-bold text-slate-900 dark:text-slate-50';
 
-export function DesktopHome({ onOpenTab, onOpenProtocol, onOpenCalculator, onOpenEmergency }: DesktopHomeProps) {
+export function DesktopHome({ onOpenTab, onOpenProtocol, onOpenCalculator, onOpenEmergency, onOpenUpdates }: DesktopHomeProps) {
   const openShortcut = (item: Shortcut) => {
     if ('protocol' in item) onOpenProtocol(item.protocol);
     else if ('calculator' in item) onOpenCalculator(item.calculator);
@@ -39,6 +41,7 @@ export function DesktopHome({ onOpenTab, onOpenProtocol, onOpenCalculator, onOpe
 
   return (
     <div className="space-y-9 pt-4">
+      <AddressNotice onOpen={onOpenUpdates} />
       <div>
         <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           O que você vai atender?

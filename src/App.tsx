@@ -34,7 +34,7 @@ interface BeforeInstallPromptEvent extends Event {
 export function App() {
   const isDesktop = useIsDesktop();
   const { theme, toggleTheme } = useTheme();
-  const { isFavorite, toggleFavorite, getNote, saveNote, favoriteCount } = useClinicalStore();
+  const { store, isFavorite, toggleFavorite, getNote, saveNote, importStore, favoriteCount } = useClinicalStore();
   const pcr = usePcrSession();
 
   const {
@@ -141,7 +141,7 @@ export function App() {
         />
         <PcrReturnBar events={pcr.session.events} onOpen={() => openTab('pcr')} />
         <ReferencesModal open={nav.referencesOpen} onClose={closeOverlay} />
-        <UpdatesPage open={nav.updatesOpen} onClose={closeOverlay} />
+        <UpdatesPage open={nav.updatesOpen} onClose={closeOverlay} store={store} onImport={importStore} />
       </>
     );
   }
@@ -209,6 +209,7 @@ export function App() {
         {isHome && (
           <DesktopHome
             onOpenTab={openTab}
+            onOpenUpdates={openUpdates}
             onOpenProtocol={(id) => {
               setActiveProtocol(id);
               openTab('condutas');
@@ -298,7 +299,7 @@ export function App() {
       <ReferencesModal open={nav.referencesOpen} onClose={closeOverlay} />
 
       {/* Página de atualizações */}
-      <UpdatesPage open={nav.updatesOpen} onClose={closeOverlay} />
+      <UpdatesPage open={nav.updatesOpen} onClose={closeOverlay} store={store} onImport={importStore} />
     </div>
   );
 }

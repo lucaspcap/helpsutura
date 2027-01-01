@@ -7,8 +7,9 @@ import {
   Copy,
   HeartPulse,
   Play,
+  RotateCcw,
+  Square,
   Syringe,
-  Trash2,
   Undo2,
   Volume2,
   VolumeX,
@@ -201,7 +202,7 @@ function buildGuide(state: PcrState): Guide {
       tag: 'Encerrado',
       tone: 'cyan',
       title: 'Registro encerrado',
-      text: 'Copie o resumo na aba Registro antes de apagar.',
+      text: 'Copie o resumo na aba Registro antes de reiniciar.',
     };
   if (state.shockPending)
     return {
@@ -248,6 +249,9 @@ interface Confirmation {
   confirmLabel: string;
   run: () => void;
 }
+
+const controlClass =
+  'flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-300 px-3 text-sm font-bold text-slate-800 transition active:scale-[0.98] dark:border-slate-700 dark:text-slate-200';
 
 type PcrView = 'conducao' | 'causas' | 'pos' | 'registro';
 
@@ -326,10 +330,23 @@ export function PcrModule({ session, record, undo, toggleCheck, clear }: PcrSess
     });
   };
 
-  const askClear = () =>
+  const askStop = () =>
     setConfirmation({
-      text: 'Apagar todo o registro desta parada? Não dá para recuperar.',
-      confirmLabel: 'Apagar registro',
+      text: 'Parar os relógios e encerrar o atendimento? Se for engano, depois é só tocar em Continuar.',
+      confirmLabel: 'Parar',
+      run: () => act('end'),
+    });
+  /** Tira o encerramento: os relógios voltam pela hora real, como se não tivessem parado. */
+  const resume = () => {
+    unlockAudio();
+    setConfirmation(null);
+    undo();
+    setView('conducao');
+  };
+  const askRestart = () =>
+    setConfirmation({
+      text: 'Reiniciar do zero? O registro desta parada será apagado e não dá para recuperar. Se precisar dele, copie o resumo antes.',
+      confirmLabel: 'Apagar e reiniciar',
       run: () => {
         clear();
         setConfirmation(null);
@@ -421,6 +438,25 @@ export function PcrModule({ session, record, undo, toggleCheck, clear }: PcrSess
             alert={running && sinceAdrenaline !== null && sinceAdrenaline >= ADRENALINE_MAX_MS}
           />
         </div>
+        {events.length > 0 && (
+          <div className="grid grid-cols-2 gap-2 border-t border-slate-200 p-2 dark:border-slate-800">
+            {state.phase === 'ended' ? (
+              <button type="button" onClick={resume} className={controlClass}>
+                <Play className="h-4 w-4" />
+                Continuar
+              </button>
+            ) : (
+              <button type="button" onClick={askStop} className={controlClass}>
+                <Square className="h-4 w-4" />
+                Parar
+              </button>
+            )}
+            <button type="button" onClick={askRestart} className={controlClass}>
+              <RotateCcw className="h-4 w-4" />
+              Reiniciar
+            </button>
+          </div>
+        )}
       </div>
 
       {/* O que fazer agora */}
@@ -625,38 +661,14 @@ export function PcrModule({ session, record, undo, toggleCheck, clear }: PcrSess
                   .reverse()}
               </ol>
               <p className="text-[13px] text-slate-600 dark:text-slate-400">
-                Salvo só neste aparelho até você apagar. Não contém dados do paciente.
+                Salvo só neste aparelho até você reiniciar. Não contém dados do paciente.
               </p>
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  disabled={state.phase === 'ended'}
-                  onClick={() =>
-                    setConfirmation({
-                      text: 'Encerrar o atendimento e parar os relógios?',
-                      confirmLabel: 'Encerrar',
-                      run: () => act('end'),
-                    })
-                  }
-                  className="min-h-11 rounded-xl border border-slate-300 px-3 text-sm font-bold text-slate-800 disabled:opacity-40 dark:border-slate-700 dark:text-slate-200"
-                >
-                  Encerrar
-                </button>
-                <button
-                  type="button"
-                  onClick={askClear}
-                  className="flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-red-500/50 px-3 text-sm font-bold text-red-700 dark:text-red-400"
-                >
-                  <Trash2 className="h-4 w-4" />
-                  Apagar
-                </button>
-              </div>
             </>
           )}
         </div>
       )}
 
-      {events.length > 1 && (
+      {events.length > 1 && state.phase !== 'ended' && (
         <button
           type="button"
           onClick={undo}

@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import type { PersistableItemType, UserClinicalStore } from '../data/types';
+import { mergeBackup, type ImportSummary } from '../lib/backup';
 import { localClinicalStorage, makeStoreKey } from '../lib/storage';
 
 export function useClinicalStore() {
@@ -30,6 +31,16 @@ export function useClinicalStore() {
     []
   );
 
+  const importStore = useCallback(
+    (incoming: UserClinicalStore): ImportSummary | null => {
+      const { store: merged, summary } = mergeBackup(store, incoming);
+      if (!localClinicalStorage.save(merged)) return null;
+      setStore(merged);
+      return summary;
+    },
+    [store]
+  );
+
   const favoriteCount = Object.keys(store.favorites).length;
 
   return {
@@ -38,6 +49,7 @@ export function useClinicalStore() {
     toggleFavorite,
     getNote,
     saveNote,
+    importStore,
     favoriteCount,
   };
 }

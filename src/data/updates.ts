@@ -8,6 +8,15 @@ export interface AppRelease {
 /** Mais recente primeiro. A versão exibida no app é a do primeiro item. */
 export const APP_RELEASES: AppRelease[] = [
   {
+    version: '1.10.0',
+    date: 'Dezembro de 2026',
+    clinical: [],
+    usability: [
+      'Agora dá para copiar suas notas e favoritos, ou salvar em arquivo, e trazer para outro aparelho. Fica nesta página, em "Suas notas e favoritos".',
+      'App PCR: botões Parar e Reiniciar sempre à vista, logo abaixo dos relógios. Os dois pedem confirmação.',
+    ],
+  },
+  {
     version: '1.9.1',
     date: 'Dezembro de 2026',
     clinical: [

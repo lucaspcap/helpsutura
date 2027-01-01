@@ -25,7 +25,8 @@ export function makeStoreKey(itemType: PersistableItemType, itemId: string): str
  */
 export interface ClinicalStorageAdapter {
   load(): UserClinicalStore;
-  save(store: UserClinicalStore): void;
+  /** false se o aparelho não deixou salvar (modo privado, sem espaço). */
+  save(store: UserClinicalStore): boolean;
   toggleFavorite(
     store: UserClinicalStore,
     itemType: PersistableItemType,
@@ -56,12 +57,13 @@ export const localClinicalStorage: ClinicalStorageAdapter = {
     }
   },
 
-  save(store: UserClinicalStore): void {
-    if (typeof window === 'undefined') return;
+  save(store: UserClinicalStore): boolean {
+    if (typeof window === 'undefined') return false;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      return true;
     } catch {
-      // Silencioso em modo privado / quota excedida
+      return false;
     }
   },
 

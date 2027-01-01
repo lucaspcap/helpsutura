@@ -10,9 +10,11 @@ import {
   Stethoscope,
 } from 'lucide-react';
 import { CONTENT_AUTHOR } from '../data/author';
+import { AddressSteps } from './AddressNotice';
+import { BackupPanel, type BackupPanelProps } from './BackupPanel';
 import { APP_RELEASES, APP_VERSION, CONTENT_UNDER_REVIEW } from '../data/updates';
 
-interface UpdatesPageProps {
+interface UpdatesPageProps extends BackupPanelProps {
   open: boolean;
   onClose: () => void;
 }
@@ -103,7 +105,7 @@ function BulletList({ items }: { items: string[] }) {
   );
 }
 
-export function UpdatesPage({ open, onClose }: UpdatesPageProps) {
+export function UpdatesPage({ open, onClose, store, onImport }: UpdatesPageProps) {
   const [status, setStatus] = useState<CheckStatus>('idle');
   const backRef = useRef<HTMLButtonElement>(null);
 
@@ -154,6 +156,7 @@ export function UpdatesPage({ open, onClose }: UpdatesPageProps) {
       </header>
 
       <div className="mx-auto max-w-2xl lg:max-w-4xl space-y-4 px-4 pt-4 pb-10 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+        <AddressSteps store={store} />
         <div className="rounded-2xl border border-cyan-500/40 bg-cyan-500/10 p-4">
           <p className="text-base font-bold text-slate-900 dark:text-white">
             Sua versão: {APP_VERSION}
@@ -195,12 +198,13 @@ export function UpdatesPage({ open, onClose }: UpdatesPageProps) {
           <BulletList
             items={[
               'Atualizar não apaga notas nem favoritos.',
-              'Eles ficam só neste aparelho e não passam para outro celular.',
-              'Remover o app ou limpar os dados do navegador pode apagar tudo. Copie antes o que for importante.',
+              'Eles ficam só neste aparelho e não passam sozinhos para outro celular ou endereço.',
+              'Remover o app ou limpar os dados do navegador pode apagar tudo. Antes, salve uma cópia com os botões abaixo.',
               'Nota que ainda não foi salva pode se perder quando a tela recarrega.',
               'Não escreva nas notas dados que identifiquem pacientes.',
             ]}
           />
+          <BackupPanel store={store} onImport={onImport} />
         </Section>
 
         {APP_RELEASES.map((release) => (
@@ -216,8 +220,12 @@ export function UpdatesPage({ open, onClose }: UpdatesPageProps) {
                 <BulletList items={release.clinical} />
               </div>
             )}
-            <h3 className="mb-1.5 font-bold text-slate-900 dark:text-slate-100">Uso do app</h3>
-            <BulletList items={release.usability} />
+            {release.usability.length > 0 && (
+              <div>
+                <h3 className="mb-1.5 font-bold text-slate-900 dark:text-slate-100">Uso do app</h3>
+                <BulletList items={release.usability} />
+              </div>
+            )}
           </Section>
         ))}
 

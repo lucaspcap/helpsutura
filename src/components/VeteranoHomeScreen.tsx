@@ -10,6 +10,7 @@ import { CONTENT_AUTHOR } from '../data/author';
 import { HOME_APPS, type HomeAppTile } from '../data/homeApps';
 import { APP_VERSION } from '../data/updates';
 import type { ThemeMode } from '../hooks/useTheme';
+import { AddressNotice } from './AddressNotice';
 import { BrandLogo } from './BrandLogo';
 
 interface VeteranoHomeScreenProps {
@@ -78,6 +79,8 @@ export function VeteranoHomeScreen({
             </button>
           </div>
         </div>
+
+        <AddressNotice onOpen={onOpenUpdates} />
 
         {/* Grade de Apps estilo iPhone (3 colunas) */}
         <div className="mb-3 flex items-center justify-between px-1">
