@@ -1,3 +1,4 @@
+import { formatSource } from '../lib/source';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
@@ -166,7 +167,7 @@ const DRUG_GUIDE: Record<PcrDrugDue, Guide> = {
     tag: 'Medicação · após o 3º choque',
     tone: 'amber',
     title: 'Amiodarona 300 mg EV ou IO em bolus',
-    text: 'Se não houver amiodarona: lidocaína 1–1,5 mg/kg EV. Não parar as compressões.',
+    text: 'Ou lidocaína 1–1,5 mg/kg EV no lugar dela. Não parar as compressões.',
     action: { label: 'Registrar amiodarona 300 mg', kind: 'amiodarone' },
   },
   'amiodarone-2': {
@@ -557,7 +558,7 @@ export function PcrModule({ session, record, undo, toggleCheck, clear }: PcrSess
             <ActionButton
               icon={Syringe}
               title="Lidocaína"
-              dose={state.lidocaine === 0 ? '1–1,5 mg/kg, sem amiodarona' : state.lidocaine === 1 ? '2ª dose: 0,5–0,75 mg/kg' : 'Doses completas'}
+              dose={state.lidocaine === 0 ? '1–1,5 mg/kg, no lugar da amiodarona' : state.lidocaine === 1 ? '2ª dose: 0,5–0,75 mg/kg' : 'Doses completas'}
               count={state.lidocaine}
               disabled={!running || !state.shockable || state.lidocaine >= 2 || state.amiodarone > 0}
               onClick={() => giveAntiarrhythmic('lidocaine')}
@@ -573,7 +574,7 @@ export function PcrModule({ session, record, undo, toggleCheck, clear }: PcrSess
           </div>
           <p className="text-[13px] leading-relaxed text-slate-600 dark:text-slate-400">
             Amiodarona e lidocaína: só em FV ou TV sem pulso, após o 3º choque. Torsades: sulfato de magnésio 1–2 g EV em 10 mL
-            de SG 5%, em 1 minuto. <span className={pageClass}>p. 36–38; 2ª dose da lidocaína: SBC 2019</span>
+            de SG 5%, em 1 minuto. <span className={pageClass}>p. 36–38 · SBC 2019, p. 484</span>
           </p>
         </div>
       )}
@@ -769,7 +770,7 @@ function Checklist({ items, checks, onToggle }: { items: PcrItem[]; checks: stri
               <span className="block text-sm font-extrabold text-slate-900 dark:text-white">{title}</span>
               {clue && <span className="mt-0.5 block text-[13px] text-slate-600 dark:text-slate-400">Pista: {clue}</span>}
               <span className="mt-0.5 block text-sm leading-relaxed text-slate-800 dark:text-slate-200">{action}</span>
-              <span className={pageClass}>p. {page}</span>
+              <span className={pageClass}>{formatSource(page)}</span>
             </span>
           </button>
         );

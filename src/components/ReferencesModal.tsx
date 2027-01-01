@@ -17,7 +17,27 @@ const MASTER_REFERENCES = [
       },
       {
         title: 'Sociedade Brasileira de Cardiologia — Atualização da Diretriz de Ressuscitação Cardiopulmonar (2019)',
-        detail: 'Segunda dose da lidocaína e confirmação da assistolia, no app PCR.',
+        detail: 'Parada, anafilaxia e síndromes coronarianas, na Emergência e no app PCR.',
+      },
+      {
+        title: 'Sociedade Brasileira de Cardiologia — V Diretriz de Infarto com Supradesnível do Segmento ST (2015)',
+        detail: 'Tempos de reperfusão, nitrato e antiagregantes.',
+      },
+      {
+        title: 'Instituto Latino Americano de Sepse (ILAS) — Protocolo de tratamento da sepse, adulto (julho de 2026)',
+        detail: 'Antibiótico, volume, vasopressor, corticoide e enchimento capilar.',
+      },
+      {
+        title: 'AMIB e SBPT — Orientações Práticas em Ventilação Mecânica (arquivo de 2026)',
+        detail: 'Pré-oxigenação, via aérea difícil, via aérea falha e doses da intubação.',
+      },
+      {
+        title: 'Sociedade Brasileira de Diabetes — Diretriz, edição 2026',
+        detail: 'Cetoacidose diabética e síndrome hiperglicêmica hiperosmolar.',
+      },
+      {
+        title: 'Sociedade Brasileira de Pediatria — Anafilaxia (2021) e Corticosteroides sistêmicos em doenças alérgicas (2025)',
+        detail: 'Doses, volume, tempo de observação e papel do corticoide.',
       },
       {
         title: 'Ministério da Saúde — Guia de Vigilância em Saúde (6ª ed. revisada, 2024)',

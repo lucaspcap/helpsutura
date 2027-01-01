@@ -41,8 +41,11 @@ aprovar, remova de lá.
 - [ ] **UpToDate:** só cinco tópicos estavam abertos por inteiro (sutura de pele, avaliação de feridas, abscesso, tétano e grampos). Dos demais, foram vistos título, data e sumário. Conferir com assinatura.
 - [ ] **Tintinalli (9ª ed.):** confirmar os números dos capítulos citados nas fontes.
 - [ ] **Módulo Emergência (`src/data/emergency.ts`):** fichas refeitas em 30/12/2026 pelo livro da FMUSP (13ª ed., 2019), com a página em cada item. Publicação autorizada pelo Dr. Lucas em 30/12/2026 (v1.6.0). Em aberto:
-  - **Estado hiperosmolar:** o livro (p. 958) define com pH < 7,3, igual à cetoacidose; parece erro de impressão. A ficha omite o pH. Decidir se inclui "pH > 7,3" com outra fonte.
-  - **Livro de 2019:** comparado com diretrizes mais novas em 30/12/2026 (55 pontos). As fichas seguem o livro até o Dr. Lucas aprovar as mudanças.
+  - **Atualização com fontes brasileiras:** 48 pontos aprovados pelo Dr. Lucas em 31/12/2026 (v1.9.0). Mantidos do livro por decisão dele: adrenalina após o 2º choque, adrenalina IM 0,3–0,5 mg, 10 mL de gluconato e 50 g de glicose na hipercalemia.
+  - **Prasugrel com 75 anos ou mais ou abaixo de 60 kg:** a ficha permite 5 mg/dia (SBC 2015). A SBC 2019 (p. 502) não recomenda o uso nesses casos.
+  - **Sódio corrigido:** a SBD 2026 usa fator 2,4 quando a glicemia passa de 400 mg/dL; a ficha usa 1,6 sempre, como o livro.
+  - **Insulina no hiperosmolar:** a recomendação da SBD é 0,05 U/kg/h, mas o texto de apoio da mesma página cita 0,05–0,1.
+  - **Ciclossilicato de zircônio:** falta conferir a decisão final da Conitec.
 - [ ] **PCR (`src/data/pcr.ts`, `src/lib/pcrSession.ts`):** publicação autorizada pelo Dr. Lucas em 30/12/2026 (v1.8.0). Em aberto:
   - **Hipocalemia:** sem dose; o trecho do livro (p. 38) está ilegível no texto extraído.
   - **Nova parada após o RCE:** a contagem de choques recomeça e a de antiarrítmico continua. Regra do app, sem fonte.

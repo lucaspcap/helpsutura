@@ -1,7 +1,7 @@
 import type { ClinicalReference } from './types';
 import { EMERGENCY_BOOK } from './emergency';
 
-/** `page`: página impressa do livro da FMUSP de onde saiu a informação. */
+/** `page`: página impressa do livro da FMUSP ou, com nome, da diretriz. */
 export interface PcrItem {
   id: string;
   title: string;
@@ -17,8 +17,8 @@ export const REVERSIBLE_CAUSES: { group: string; items: PcrItem[] }[] = [
     items: [
       { id: 'hipovolemia', title: 'Hipovolemia', clue: 'AESP com QRS estreito, sinais de sangramento.', action: 'Reposição de volume e transfusão.', page: '42 e 44–46' },
       { id: 'hipoxia', title: 'Hipóxia', action: 'Ventilação adequada com oxigênio.', page: '44' },
-      { id: 'hidrogenio', title: 'H⁺ (acidose)', action: 'RCP de alta qualidade. Bicarbonato 8,4%, 1–1,5 mEq/kg EV, se acidose metabólica grave já conhecida.', page: '38 e 44' },
-      { id: 'hipercalemia', title: 'Hipercalemia', clue: 'Doença renal, AESP com QRS largo.', action: 'Gluconato de cálcio 10%, 20–30 mL EV a cada 2–5 min; bicarbonato 8,4%, 1–1,5 mEq/kg EV; glicose 25 g + insulina regular 10 UI EV em bolus.', page: '38 e 42–45' },
+      { id: 'hidrogenio', title: 'H⁺ (acidose)', action: 'RCP de alta qualidade. Bicarbonato 8,4%, 1 mEq/kg EV, se acidose metabólica grave já conhecida.', page: '44 · SBC 2019, p. 485' },
+      { id: 'hipercalemia', title: 'Hipercalemia', clue: 'Doença renal, AESP com QRS largo.', action: 'Gluconato de cálcio 10%, 15–30 mL EV a cada 2–5 min, ou cloreto de cálcio 10%, 5–10 mL EV; bicarbonato 8,4%, 1 mEq/kg EV, sem misturar com o cálcio; glicose 25 g + insulina regular 10 UI EV em bolus.', page: '38 e 42–45 · SBC 2019, p. 485' },
       { id: 'hipocalemia', title: 'Hipocalemia', action: 'Cloreto de potássio 19,1% EV, diluído e com velocidade controlada, conforme o protocolo do serviço.', page: '44' },
       { id: 'hipotermia', title: 'Hipotermia', action: 'Cobertores térmicos e soro fisiológico aquecido. Circulação extracorpórea, se disponível.', page: '44' },
     ],
@@ -28,7 +28,7 @@ export const REVERSIBLE_CAUSES: { group: string; items: PcrItem[] }[] = [
     items: [
       { id: 'torax', title: 'Tensão no tórax (pneumotórax)', clue: 'AESP com QRS estreito, jugular distendida.', action: 'Punção de alívio e, depois, drenagem do tórax.', page: '42 e 44–46' },
       { id: 'tamponamento', title: 'Tamponamento cardíaco', clue: 'AESP com QRS estreito, jugular distendida, derrame no ultrassom.', action: 'Pericardiocentese.', page: '37, 42 e 44–46' },
-      { id: 'toxicos', title: 'Tóxicos', action: 'Antagonista específico. Tricíclico: bicarbonato 8,4%, 1–1,5 mEq/kg EV. Anestésico local: emulsão lipídica, 1,5 mL/kg EV em 1 min e depois 0,25 mL/kg/min por 30–60 min.', page: '38 e 44' },
+      { id: 'toxicos', title: 'Tóxicos', action: 'Antagonista específico. Tricíclico: bicarbonato 8,4%, 1 mEq/kg EV. Anestésico local: emulsão lipídica, 1,5 mL/kg EV em 1 min e depois 0,25 mL/kg/min por 30–60 min.', page: '38 e 44 · SBC 2019, p. 485' },
       { id: 'tep', title: 'TEP', clue: 'AESP com QRS estreito, ventrículo direito dilatado no ultrassom.', action: 'Alteplase 50 mg EV em bolus. Pode repetir após 15 min.', page: '37–38 e 44–46' },
       { id: 'coronaria', title: 'Trombose coronariana (infarto)', action: 'Angioplastia. Não dar trombolítico para infarto durante a parada.', page: '38 e 44' },
     ],
@@ -52,7 +52,7 @@ export const PCR_REFERENCES: ClinicalReference[] = [
   },
   {
     source: 'Sociedade Brasileira de Cardiologia: Atualização da Diretriz de Ressuscitação Cardiopulmonar',
-    detail: 'Segunda dose da lidocaína (0,5–0,75 mg/kg) e confirmação da assistolia em menos de 10 segundos. Arq Bras Cardiol. 2019;113(3):449-663.',
+    detail: 'Lidocaína, cálcio, bicarbonato e confirmação da assistolia em menos de 10 segundos. Arq Bras Cardiol. 2019;113(3):449-663.',
     year: '2019',
   },
 ];

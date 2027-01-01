@@ -8,6 +8,19 @@ export interface AppRelease {
 /** Mais recente primeiro. A versão exibida no app é a do primeiro item. */
 export const APP_RELEASES: AppRelease[] = [
   {
+    version: '1.9.0',
+    date: 'Dezembro de 2026',
+    clinical: [
+      'Fichas de Emergência atualizadas com diretrizes brasileiras (SBC, ILAS, SBD, SBP, AMIB/SBPT). A fonte aparece ao lado de cada informação.',
+      'Cetoacidose e estado hiperosmolar: novos critérios, insulina sem bolus (0,1 U/kg/h na cetoacidose e 0,05 no hiperosmolar) e salina 0,45% só com sódio corrigido de 150 ou mais.',
+      'Infarto com supra: clopidogrel sem dose de ataque a partir de 75 anos com fibrinolítico; ticagrelor e prasugrel não devem ser usados com fibrinolítico; novos limites para nitrato.',
+      'Anafilaxia: observação de 6–8 horas no caso leve e 24–48 horas no grave, novo volume na criança e infusão contínua de adrenalina se não houver resposta à IM.',
+      'Sepse: hidrocortisona 200 mg/dia no choque séptico e vasopressor ainda na 1ª hora. Intubação: rocurônio 1,5 mg/kg e conduta na via aérea falha.',
+      'Parada: lidocaína como opção à amiodarona, cloreto de cálcio e bicarbonato de 1 mEq/kg, também no app PCR.',
+    ],
+    usability: [],
+  },
+  {
     version: '1.8.0',
     date: 'Dezembro de 2026',
     clinical: [

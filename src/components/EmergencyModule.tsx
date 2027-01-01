@@ -20,6 +20,7 @@ import {
 import type { PersistableItemType } from '../data/types';
 import { PersonalNoteBox } from './PersonalNoteBox';
 import { ReferencesBox } from './ReferencesBox';
+import { formatSource } from '../lib/source';
 
 type CategoryFilter = 'todos' | EmergencyCategory | 'favoritos';
 
@@ -96,8 +97,8 @@ export function EmergencyModule({
               Emergência
             </h2>
             <p className="mt-0.5 text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
-              Resumo de <strong>{EMERGENCY_BOOK}</strong>, com a página de cada informação. O livro é
-              de 2019: confira o protocolo do seu serviço e a bula.
+              Resumo de <strong>{EMERGENCY_BOOK}</strong>, atualizado com diretrizes brasileiras. Página
+              sem nome é do livro. Confira o protocolo do seu serviço e a bula.
             </p>
           </div>
         </div>
@@ -325,9 +326,9 @@ function SectionTitle({ icon, children }: { icon: ReactNode; children: ReactNode
   );
 }
 
-/** Página do livro, sempre ao lado da informação. */
+/** Fonte ao lado da informação: só o número é página do livro; com nome, é a diretriz. */
 function Page({ children }: { children: string }) {
   return (
-    <span className="whitespace-nowrap text-xs text-slate-500 dark:text-slate-400">p. {children}</span>
+    <span className="text-xs text-slate-500 dark:text-slate-400">{formatSource(children)}</span>
   );
 }
