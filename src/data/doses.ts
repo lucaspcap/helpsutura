@@ -1,3 +1,5 @@
+import type { ControversyKey } from './controversies';
+
 /** Doses aprovadas pelo Dr. Lucas em 30/12/2026. As chaves são os nomes em SUS_MEDICATIONS. */
 export interface DoseCard {
   use: string;
@@ -6,6 +8,8 @@ export interface DoseCard {
   care: string[];
   renal?: string;
   sources: string;
+  /** Ponto em discussão marcado com asterisco */
+  controversy?: ControversyKey;
 }
 const ANVISA = 'Guia de antimicrobianos da Anvisa (atenção primária)';
 export const DOSES: Record<string, DoseCard> = {
@@ -48,8 +52,9 @@ export const DOSES: Record<string, DoseCard> = {
   },
   'cloridrato de clindamicina': {
     use: 'Pele e alergia a penicilina · via oral',
-    adult: ['300 a 450 mg, de 8/8h ou 6/6h', 'Máximo: 1.800 mg/dia'],
+    adult: ['300 a 450 mg, de 8/8h ou 6/6h *', 'Máximo: 1.800 mg/dia'],
     child: ['30 a 40 mg/kg/dia, dividida de 8/8h ou 6/6h', 'Máximo: 1.800 mg/dia', 'No SUS há só cápsula'],
+    controversy: 'clindamicina',
     care: ['Não cobre Pasteurella: não usar sozinha em mordedura.'],
     renal: 'Sem ajuste.',
     sources: `${ANVISA}; IDSA 2014; bula`,

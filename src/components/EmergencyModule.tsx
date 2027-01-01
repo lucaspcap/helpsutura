@@ -18,8 +18,10 @@ import {
   type EmergencyProtocol,
 } from '../data/emergency';
 import type { PersistableItemType } from '../data/types';
+import { ControversyBox } from './ControversyBox';
 import { PersonalNoteBox } from './PersonalNoteBox';
 import { ReferencesBox } from './ReferencesBox';
+import { ReportLink } from './ReportError';
 import { formatSource } from '../lib/source';
 
 type CategoryFilter = 'todos' | EmergencyCategory | 'favoritos';
@@ -299,6 +301,8 @@ export function EmergencyModule({
                 </section>
               </div>
 
+              <ControversyBox ids={[activeProtocol.id]} />
+
               <ReferencesBox references={activeProtocol.references} title="Fonte" />
 
               <PersonalNoteBox
@@ -310,6 +314,8 @@ export function EmergencyModule({
                 onSaveNote={(content) => saveNote('protocol', activeProtocol.id, content)}
                 compact
               />
+
+              <ReportLink place={`Emergência: ${activeProtocol.title}`} />
             </div>
           </div>
         </div>

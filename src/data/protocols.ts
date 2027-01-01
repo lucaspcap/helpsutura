@@ -334,12 +334,13 @@ export function evaluateAbscess(input: AbscessDecisionInput): ProtocolConduct {
   if (presentation === 'sem-flutuacao') {
     return {
       title: 'NÃO Incisar Agora — Tratar como Celulite / Flegmão Inicial',
+      controversies: systemicRisk === 'presente' ? ['clindamicina'] : undefined,
       severity: 'attention',
       primaryAction:
         'Sem flutuação palpável ou coleção ao USG POCUS, a incisão não drena pus e aumenta trauma/dor. Iniciar tratamento clínico com calor local + antibiótico e reavaliar.',
       antibioticRecommendation:
         systemicRisk === 'presente'
-          ? 'ATB sistêmico imediato com cobertura para S. aureus (incluindo CA-MRSA se purulência/fatores de risco): Sulfametoxazol-Trimetoprima (800/160 mg 12/12h) ou Clindamicina (300–600 mg 8/8h) ou Cefalexina + SMX-TMP por 5–7 dias. Avaliar via EV se sinais sistêmicos.'
+          ? 'ATB sistêmico imediato com cobertura para S. aureus (incluindo CA-MRSA se purulência/fatores de risco): Sulfametoxazol-Trimetoprima (800/160 mg 12/12h) ou Clindamicina* (300–600 mg 8/8h) ou Cefalexina + SMX-TMP por 5–7 dias. Avaliar via EV se sinais sistêmicos.'
           : 'Cefalexina 500 mg VO 6/6h por 5–7 dias (para celulite não purulenta típica; o guia da Anvisa indica 1 g 6/6h). Associar cobertura anti-MRSA (SMX-TMP ou Clindamicina) se área purulenta ou falha prévia.',
       drainOrPacking: 'Sem indicação de incisão ou dreno neste momento.',
       steps: [
@@ -366,13 +367,14 @@ export function evaluateAbscess(input: AbscessDecisionInput): ProtocolConduct {
         ? 'Incisão e Drenagem (I&D) + Avaliar ATB e Dreno/Mecha'
         : 'Incisão e Drenagem (I&D) Simples (Padrão-Ouro)',
     severity: hasRisk ? 'urgent' : 'routine',
+    controversies: hasRisk ? ['clindamicina'] : undefined,
     primaryAction:
       'Tratamento definitivo é INCISÃO E DRENAGEM (I&D) ampla no ponto de maior flutuação, com quebra de todas as loculações internas.',
     drainOrPacking: isLarge
       ? 'Cavidade > 3–5 cm ou profunda: indicar DRENO DE PENROSE (fixado com ponto na borda da pele) ou MECHA FROUXA de gaze estéril apenas para impedir fechamento precoce do óstio cutâneo (não socar com pressão excessiva). Retirar/reavaliar em 24–48h. Cavidade menor e rasa: sem necessidade rotineira de tamponar.'
       : 'Abscesso pequeno (< 2 cm) bem drenado: NÃO há necessidade rotineira de tamponar com gaze (mais dor sem reduzir recidiva). Manter curativo absorvente e banhos/lavagem local.',
     antibioticRecommendation: hasRisk
-      ? 'ATB OBRIGATÓRIO (5–7 dias) cobrindo CA-MRSA: Sulfametoxazol-Trimetoprima 800/160 mg VO 12/12h OU Clindamicina 300–600 mg VO 8/8h OU Doxiciclina 100 mg VO 12/12h. Se febre alta/taquicardia/SIRS ou celulite muito extensa: internar para ATB EV.'
+      ? 'ATB OBRIGATÓRIO (5–7 dias) cobrindo CA-MRSA: Sulfametoxazol-Trimetoprima 800/160 mg VO 12/12h OU Clindamicina* 300–600 mg VO 8/8h OU Doxiciclina 100 mg VO 12/12h. Se febre alta/taquicardia/SIRS ou celulite muito extensa: internar para ATB EV.'
       : isLarge
         ? 'Em imunocompetente sem sinais sistêmicos, drenagem eficaz é a base; porém em abscessos a partir de 2 cm (especialmente em alta prevalência de CA-MRSA), muitos protocolos associam curso curto (5 dias) de SMX-TMP 800/160 mg 12/12h ou Clindamicina 300 mg 8/8h para reduzir recidiva.'
         : 'Pessoa saudável, com abscesso simples pequeno (< 2 cm), sem celulite extensa nem febre: geralmente NÃO necessita antibiótico sistêmico após drenagem adequada.',
@@ -469,11 +471,12 @@ export function evaluateAnimalBite(input: AnimalBiteInput): ProtocolConduct {
   if (animal === 'morcego-silvestre') {
     return {
       title: 'Acidente GRAVE — Vacina Antirrábica + SAR/IGHAR + NÃO Suturar',
+      controversies: ['soro-antirrabico'],
       severity: 'urgent',
       primaryAction:
         'Qualquer mordedura, arranhadura ou lambedura por MORCEGO (ou animal silvestre: macaco, raposa, sagui, guaxinim) é SEMPRE acidente GRAVE. Lavar exaustivamente com água e sabão, NÃO fechar primariamente e iniciar profilaxia antirrábica completa imediata.',
       drainOrPacking:
-        'PROFILAXIA ANTIRRÁBICA (MS 2022): Vacina antirrábica 4 doses (dias 0, 3, 7 e 14) + Soro Antirrábico (SAR 40 UI/kg, máx. 3.000 UI) ou Imunoglobulina Humana Antirrábica (IGHAR 20 UI/kg, máx. 1.500 UI) — infiltrar o máximo possível ao redor da ferida! Notificação compulsória SINAN.',
+        'PROFILAXIA ANTIRRÁBICA (MS 2022): Vacina antirrábica 4 doses (dias 0, 3, 7 e 14) + Soro Antirrábico (SAR 40 UI/kg, máx. 3.000 UI*) ou Imunoglobulina Humana Antirrábica (IGHAR 20 UI/kg, máx. 1.500 UI*) — infiltrar o máximo possível ao redor da ferida! Notificação compulsória SINAN.',
       antibioticRecommendation:
         'Amoxicilina-Clavulanato 500/125 mg VO 8/8h (alternativa: 875/125 mg 12/12h) por 3–5 dias se ainda não houver infecção, ou 5–7 dias se houver (alergia: Doxiciclina 100 mg 12/12h + Metronidazol 400 mg 8/8h). Checar Profilaxia Antitetânica (ferimento de alto risco).',
       steps: [
@@ -576,12 +579,13 @@ export function evaluateAnimalBite(input: AnimalBiteInput): ProtocolConduct {
     title: isSevereAccident
       ? 'Cão Não Observável (GRAVE) — Vacina (4 Doses) + SAR/IGHAR + ATB'
       : 'Cão Não Observável (LEVE) — Vacina Antirrábica (4 Doses) + Limpeza',
+    controversies: isSevereAccident ? ['soro-antirrabico'] : undefined,
     severity: 'urgent',
     primaryAction: isFace
       ? 'Lavar imediatamente com água e sabão. Se a sutura for indispensável, infiltrar SAR/IGHAR na ferida 1 HORA ANTES de suturar. ' + DOG_FACE_CLOSURE
       : 'Lavar imediatamente com água e sabão + irrigação copiosa com SF 0,9%. Evitar fechamento primário.',
     drainOrPacking: isSevereAccident
-      ? 'RAIVA (MS 2022 — Acidente GRAVE): Iniciar IMEDIATAMENTE Vacina antirrábica 4 doses (dias 0, 3, 7 e 14) + SAR (40 UI/kg, máx. 3.000 UI) ou IGHAR (20 UI/kg, máx. 1.500 UI) infiltrado dentro e ao redor da ferida. Notificação compulsória SINAN.'
+      ? 'RAIVA (MS 2022 — Acidente GRAVE): Iniciar IMEDIATAMENTE Vacina antirrábica 4 doses (dias 0, 3, 7 e 14) + SAR (40 UI/kg, máx. 3.000 UI*) ou IGHAR (20 UI/kg, máx. 1.500 UI*) infiltrado dentro e ao redor da ferida. Notificação compulsória SINAN.'
       : 'RAIVA (MS 2022 — Acidente LEVE): Iniciar Vacina antirrábica 4 doses (dias 0, 3, 7 e 14), sem necessidade de soro. Notificação compulsória SINAN.',
     antibioticRecommendation: isSevereAccident
       ? 'ATB OBRIGATÓRIO: Amoxicilina-Clavulanato 500/125 mg VO 8/8h (alternativa: 875/125 mg 12/12h) por 3–5 dias se ainda não houver infecção, ou 5–7 dias se houver (alergia: Doxiciclina + Metronidazol).'

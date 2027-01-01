@@ -23,10 +23,11 @@ import { PcrModule } from './components/PcrModule';
 import { NotesModule } from './components/NotesModule';
 import { PcrReturnBar } from './components/PcrReturnBar';
 import { DisclaimerFooter } from './components/DisclaimerFooter';
+import { ReportContext, ReportErrorPage } from './components/ReportError';
 import { ReferencesModal } from './components/ReferencesModal';
 import { UpdatesPage } from './components/UpdatesPage';
 import { VeteranoHomeScreen } from './components/VeteranoHomeScreen';
-import { isHelpSuturaTab } from './data/homeApps';
+import { HELP_SUTURA_SECTIONS, HOME_APPS, isHelpSuturaTab } from './data/homeApps';
 import type { ModuleTab } from './data/types';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -50,6 +51,7 @@ export function App() {
     openNote,
     openReferences,
     openUpdates,
+    openReport,
     closeOverlay,
     goHome,
   } = useAppNavigation();
@@ -140,9 +142,15 @@ export function App() {
     setHighlightedThreadId(null);
   }, []);
 
+  const reportPage = nav.reportPlace !== null && <ReportErrorPage place={nav.reportPlace} onClose={closeOverlay} />;
+  const screenName = isHome
+    ? ''
+    : (HELP_SUTURA_SECTIONS.find((section) => section.tab === nav.tab) ??
+        HOME_APPS.find((app) => app.targetTab === nav.tab))?.label ?? '';
+
   if (isHome && !isDesktop) {
     return (
-      <>
+      <ReportContext.Provider value={openReport}>
         <VeteranoHomeScreen
           theme={theme}
           onToggleTheme={toggleTheme}
@@ -154,11 +162,13 @@ export function App() {
         <PcrReturnBar events={pcr.session.events} onOpen={() => openTab('pcr')} />
         <ReferencesModal open={nav.referencesOpen} onClose={closeOverlay} />
         <UpdatesPage open={nav.updatesOpen} onClose={closeOverlay} backup={backup} onImport={importBackup} />
-      </>
+        {reportPage}
+      </ReportContext.Provider>
     );
   }
 
   return (
+    <ReportContext.Provider value={openReport}>
     <div className="min-h-dvh bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100 lg:pl-64">
       {isDesktop && (
         <DesktopSidebar
@@ -301,7 +311,7 @@ export function App() {
         )}
 
         {/* Rodapé clínico discreto em todas as telas */}
-        <DisclaimerFooter onOpenUpdates={openUpdates} />
+        <DisclaimerFooter onOpenUpdates={openUpdates} place={screenName} />
       </main>
 
       {/* Barra inferior: seções do Help Sutura, só dentro dele */}
@@ -316,7 +326,10 @@ export function App() {
 
       {/* Página de atualizações */}
       <UpdatesPage open={nav.updatesOpen} onClose={closeOverlay} backup={backup} onImport={importBackup} />
+
+      {reportPage}
     </div>
+    </ReportContext.Provider>
   );
 }
 

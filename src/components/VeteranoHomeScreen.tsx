@@ -12,6 +12,7 @@ import { APP_VERSION } from '../data/updates';
 import type { ThemeMode } from '../hooks/useTheme';
 import { AddressNotice } from './AddressNotice';
 import { BrandLogo } from './BrandLogo';
+import { ReportLink } from './ReportError';
 
 interface VeteranoHomeScreenProps {
   theme: ThemeMode;
@@ -158,8 +159,12 @@ export function VeteranoHomeScreen({
           <span className="flex-1">Fontes e referências</span>
         </button>
 
+        <div className="mt-3 text-center">
+          <ReportLink place="" />
+        </div>
+
         {/* Aviso clínico discreto */}
-        <p className="mt-8 text-center text-[13px] leading-relaxed text-slate-400 dark:text-slate-500">
+        <p className="mt-5 text-center text-[13px] leading-relaxed text-slate-400 dark:text-slate-500">
           Ferramenta de apoio à consulta rápida. Não substitui o julgamento clínico e os protocolos da instituição.
         </p>
         <p className="mt-2 text-center text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">

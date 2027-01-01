@@ -10,6 +10,9 @@ import {
   X,
 } from 'lucide-react';
 import type { AnatomicalSutureGuide } from '../data/types';
+import { ControversyBox } from './ControversyBox';
+import { ReportLink } from './ReportError';
+import { getControversy } from '../data/controversies';
 import { PersonalNoteBox } from './PersonalNoteBox';
 import { ReferencesBox } from './ReferencesBox';
 
@@ -123,6 +126,7 @@ export function SutureRegionModal({
               </div>
               <p className="text-base font-extrabold text-slate-900 dark:text-white">
                 {guide.removalDays}
+                {getControversy(guide.id) && ' *'}
               </p>
               <p className="mt-0.5 text-xs leading-snug text-slate-700 dark:text-slate-300">
                 {guide.removalDetails}
@@ -229,6 +233,7 @@ export function SutureRegionModal({
           </div>
 
           {/* Referências Médicas da Região */}
+          <ControversyBox ids={[guide.id]} />
           <ReferencesBox references={guide.references} />
 
           {/* Favoritar + Nota Pessoal */}
@@ -240,6 +245,8 @@ export function SutureRegionModal({
             onToggleFavorite={onToggleFavorite}
             onSaveNote={onSaveNote}
           />
+
+          <ReportLink place={`Suturas: ${guide.region}`} />
         </div>
       </div>
     </div>

@@ -29,6 +29,7 @@ import {
 import type { BurnInput } from '../data/burns';
 import type { PersistableItemType, ProtocolConduct } from '../data/types';
 import { BurnFlow, EMPTY_BURN } from './BurnFlow';
+import { ControversyBox } from './ControversyBox';
 import { PersonalNoteBox } from './PersonalNoteBox';
 import { ReferencesBox } from './ReferencesBox';
 
@@ -122,6 +123,8 @@ function ConductResultCard({ conduct }: { conduct: ProtocolConduct }) {
             </p>
           )}
         </div>
+
+        <ControversyBox ids={conduct.controversies ?? []} />
 
         {/* Passo a passo */}
         <div>

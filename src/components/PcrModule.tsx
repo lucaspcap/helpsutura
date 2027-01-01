@@ -16,6 +16,7 @@ import {
   Wind,
   Zap,
 } from 'lucide-react';
+import { ControversyBox } from './ControversyBox';
 import { PCR_REFERENCES, POST_ROSC_CARE, REVERSIBLE_CAUSES, type PcrItem } from '../data/pcr';
 import { useNow, type PcrSessionApi } from '../hooks/usePcrSession';
 import {
@@ -195,7 +196,7 @@ function buildGuide(state: PcrState): Guide {
       tone: 'emerald',
       title: 'Paciente com pulso: cuidados pós-parada',
       text: 'Siga a lista abaixo e mantenha o monitor. Se o pulso sumir, reinicie a RCP.',
-      action: { label: 'Parou de novo: reiniciar RCP', kind: 'rearrest' },
+      action: { label: 'Parou de novo: reiniciar RCP *', kind: 'rearrest' },
     };
   if (state.phase === 'ended')
     return {
@@ -627,10 +628,16 @@ export function PcrModule({ session, record, undo, toggleCheck, clear }: PcrSess
               <Checklist items={items} checks={checks} onToggle={toggleCheck} />
             </div>
           ))}
+          <ControversyBox ids={['pcr-hipocalemia']} />
         </div>
       )}
 
-      {view === 'pos' && <Checklist items={POST_ROSC_CARE} checks={checks} onToggle={toggleCheck} />}
+      {view === 'pos' && (
+        <div className="space-y-3">
+          <Checklist items={POST_ROSC_CARE} checks={checks} onToggle={toggleCheck} />
+          <ControversyBox ids={['pcr-nova-parada']} />
+        </div>
+      )}
 
       {view === 'registro' && (
         <div className="space-y-2.5">

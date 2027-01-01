@@ -1,8 +1,15 @@
 import { ShieldAlert } from 'lucide-react';
 import { CONTENT_AUTHOR } from '../data/author';
 import { APP_VERSION } from '../data/updates';
+import { ReportLink } from './ReportError';
 
-export function DisclaimerFooter({ onOpenUpdates }: { onOpenUpdates: () => void }) {
+interface DisclaimerFooterProps {
+  onOpenUpdates: () => void;
+  /** Nome da tela atual, para o relato de erro */
+  place: string;
+}
+
+export function DisclaimerFooter({ onOpenUpdates, place }: DisclaimerFooterProps) {
   return (
     <footer className="mt-8 border-t border-slate-200/80 pt-4 pb-24 lg:pb-8 text-center dark:border-slate-800/80">
       <div className="mx-auto flex max-w-xl items-center justify-center gap-2 px-4 text-[13px] leading-relaxed text-slate-500 dark:text-slate-400">
@@ -21,6 +28,7 @@ export function DisclaimerFooter({ onOpenUpdates }: { onOpenUpdates: () => void 
       >
         Atualizações · versão {APP_VERSION}
       </button>
+      <ReportLink place={place} />
     </footer>
   );
 }

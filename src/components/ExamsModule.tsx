@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, ChevronDown, Info, Search, TriangleAlert } from 'lucide-react';
 import { EXAM_GROUPS, EXAMS, type Exam } from '../data/exams';
+import { getControversy } from '../data/controversies';
 import { useIsDesktop } from '../hooks/useIsDesktop';
 import { normalizeText } from '../lib/search';
+import { ControversyBox } from './ControversyBox';
+import { ReportLink } from './ReportError';
 
 interface ExamsModuleProps {
   /** Exame vindo da busca global: a ficha já abre. Objeto novo a cada busca. */
@@ -27,7 +30,7 @@ function ExamDetails({ exam }: { exam: Exam }) {
       </div>
       <div className="rounded-xl bg-cyan-500/10 p-3">
         <p className="font-bold text-cyan-900 dark:text-cyan-200">Valor de referência (adulto)</p>
-        <p className="text-sm font-semibold text-slate-900 dark:text-white">{exam.reference}</p>
+        <p className="text-sm font-semibold text-slate-900 dark:text-white">{exam.reference}{getControversy(exam.id) && ' *'}</p>
         {exam.referenceBrazil && (
           <p className="mt-1.5">
             <strong className="text-slate-900 dark:text-slate-100">População brasileira:</strong>{' '}
@@ -57,7 +60,9 @@ function ExamDetails({ exam }: { exam: Exam }) {
           <p>{exam.caution}</p>
         </div>
       )}
+      <ControversyBox ids={[exam.id]} />
       <p className="text-xs text-slate-500 dark:text-slate-400">Fontes: {exam.sources}</p>
+      <ReportLink place={`Exames: ${exam.name}`} />
     </div>
   );
 }
@@ -82,7 +87,7 @@ export function ExamsModule({ selected }: ExamsModuleProps) {
     if (!selected || scrolledTo.current === selected) return;
     if (openId !== selected.id || group || query) return;
     scrolledTo.current = selected;
-    document.getElementById(`exam-${selected.id}`)?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    document.querySelector(`#exam-${selected.id} button`)?.scrollIntoView({ block: 'center', behavior: 'instant' });
   }, [selected, openId, group, query]);
 
   const visible = useMemo(() => {

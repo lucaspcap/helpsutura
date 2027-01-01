@@ -1,3 +1,5 @@
+import type { ControversyKey } from './controversies';
+
 export type ModuleTab = 'suturas' | 'fios' | 'condutas' | 'calculadoras' | 'medicacoes' | 'emergencia' | 'exames' | 'pcr' | 'notas';
 
 export type PersistableItemType = 'suture' | 'thread' | 'protocol';
@@ -91,6 +93,8 @@ export interface ProtocolConduct {
   specificLabel?: string;
   /** Conduta sem dose de antibiótico: dispensa o aviso de dose para adultos */
   noAntibioticDose?: boolean;
+  /** Pontos em discussão marcados com asterisco no texto */
+  controversies?: ControversyKey[];
   steps: string[];
   redFlags: string[];
   followUp: string;

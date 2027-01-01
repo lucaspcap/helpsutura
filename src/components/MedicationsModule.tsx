@@ -9,6 +9,7 @@ import {
   type SusMedication,
 } from '../data/medications';
 import { DOSES } from '../data/doses';
+import { ControversyBox } from './ControversyBox';
 import { useIsDesktop } from '../hooks/useIsDesktop';
 import { normalizeText } from '../lib/search';
 
@@ -46,6 +47,7 @@ function MedicationDetails({ med }: { med: SusMedication }) {
           {DOSES[med.name].renal && (
             <p><strong className="text-slate-900 dark:text-slate-100">Função renal (adulto):</strong> {DOSES[med.name].renal}</p>
           )}
+          <ControversyBox ids={[DOSES[med.name].controversy ?? '']} />
           <p className="text-xs text-slate-500 dark:text-slate-400">
             Fontes: {DOSES[med.name].sources}. Confira a bula e o protocolo local antes de prescrever.
           </p>

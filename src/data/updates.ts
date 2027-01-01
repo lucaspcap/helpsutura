@@ -8,6 +8,14 @@ export interface AppRelease {
 /** Mais recente primeiro. A versão exibida no app é a do primeiro item. */
 export const APP_RELEASES: AppRelease[] = [
   {
+    version: '1.13.0',
+    date: 'Janeiro de 2027',
+    clinical: [
+      'Pontos em que as fontes divergem, ou que ainda falta confirmar, agora têm um asterisco. A nota na mesma tela mostra o que o app adota e qual é a controvérsia.',
+    ],
+    usability: ['Nova página "Reportar erro", na tela inicial, no fim das telas e nas fichas.'],
+  },
+  {
     version: '1.12.0',
     date: 'Janeiro de 2027',
     clinical: [

@@ -14,6 +14,8 @@ export interface AppNavState {
   noteId: string | null;
   referencesOpen: boolean;
   updatesOpen: boolean;
+  /** Lugar do erro a reportar; null = página fechada */
+  reportPlace: string | null;
   depth: number;
 }
 
@@ -27,6 +29,7 @@ const HOME_STATE: AppNavState = {
   noteId: null,
   referencesOpen: false,
   updatesOpen: false,
+  reportPlace: null,
   depth: 0,
 };
 
@@ -76,8 +79,8 @@ export function useAppNavigation() {
   }, []);
 
   const hasOverlay = () => {
-    const { referencesOpen, updatesOpen, regionId, emergencyId, noteId } = navRef.current;
-    return referencesOpen || updatesOpen || regionId !== null || emergencyId !== null || noteId !== null;
+    const { referencesOpen, updatesOpen, reportPlace, regionId, emergencyId, noteId } = navRef.current;
+    return referencesOpen || updatesOpen || reportPlace !== null || regionId !== null || emergencyId !== null || noteId !== null;
   };
 
   const openModule = useCallback(
@@ -109,6 +112,8 @@ export function useAppNavigation() {
     () => write(hasOverlay() ? 'replace' : 'push', { updatesOpen: true }),
     [write]
   );
+  // Sempre por cima: ao voltar, a ficha de onde veio continua aberta
+  const openReport = useCallback((reportPlace: string) => write('push', { reportPlace }), [write]);
   const closeOverlay = useCallback(() => {
     if (hasOverlay()) goBack(1);
   }, [goBack]);
@@ -123,6 +128,7 @@ export function useAppNavigation() {
     openNote,
     openReferences,
     openUpdates,
+    openReport,
     closeOverlay,
     goHome,
   };

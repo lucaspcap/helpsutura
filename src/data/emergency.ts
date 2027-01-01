@@ -287,7 +287,7 @@ export const EMERGENCY_PROTOCOLS: EmergencyProtocol[] = [
     alerts: [
       { level: 'critical', title: 'Glicemia de hora em hora por 6 horas', description: 'Vale para todos que receberam insulina, pelo risco de hipoglicemia.', page: '921' },
       { level: 'warning', title: 'Cálcio e bicarbonato', description: 'Não infundir juntos: o cálcio precipita.', page: '921' },
-      { level: 'warning', title: 'Ciclossilicato de zircônio', description: 'Outro medicamento que elimina potássio, registrado na Anvisa para adultos. Em 2025, a recomendação inicial da Conitec foi não incorporar ao SUS. Conferir a bula e a disponibilidade no serviço.', page: 'Conitec 2025' },
+      { level: 'warning', title: 'Ciclossilicato de zircônio *', description: 'Outro medicamento que elimina potássio, registrado na Anvisa para adultos. Em 2025, a recomendação inicial da Conitec foi não incorporar ao SUS. Conferir a bula e a disponibilidade no serviço.', page: 'Conitec 2025' },
     ],
     references: [
       ...book('Cap. 89, Hipercalemia, p. 914–924.'),
@@ -314,7 +314,7 @@ export const EMERGENCY_PROTOCOLS: EmergencyProtocol[] = [
     ],
     doses: [
       { name: 'Insulina na cetoacidose', dose: '0,1 U/kg/h EV', howTo: 'Insulina regular em bomba, sem bolus inicial', page: 'SBD 2026' },
-      { name: 'Insulina no estado hiperosmolar', dose: '0,05 U/kg/h EV', howTo: 'Insulina regular em bomba, sem bolus inicial', page: 'SBD 2026' },
+      { name: 'Insulina no estado hiperosmolar *', dose: '0,05 U/kg/h EV', howTo: 'Insulina regular em bomba, sem bolus inicial', page: 'SBD 2026' },
       { name: 'Preparo da insulina', dose: '50 U em 250 mL de SF 0,9%', howTo: '5 mL = 1 U. Desprezar os primeiros 50 mL', note: 'A insulina adere ao plástico.', page: '963' },
       { name: 'Potássio abaixo de 3,3', dose: '25 mEq em 1 L de SF 0,9%', howTo: 'Cerca de 1 ampola de 10 mL de KCl 19,1%. Dosar de novo antes da insulina', page: '963' },
       { name: 'Potássio de 3,3 a 5,1', dose: '25 mEq por litro de soro', howTo: 'Só se estiver urinando. Dar insulina e dosar o potássio a cada 2–4 horas', note: 'Meta: manter entre 4 e 5 mEq/L.', page: '963 · SBD 2026' },
@@ -421,7 +421,7 @@ export const EMERGENCY_PROTOCOLS: EmergencyProtocol[] = [
       { name: 'Torsades de pointes', dose: 'Desfibrilar com 360 J', howTo: 'Sem sincronizar. Sulfato de magnésio 2 g EV em 15 minutos', page: '390' },
     ],
     alerts: [
-      { level: 'critical', title: 'FA com Wolff-Parkinson-White', description: 'Nunca usar digoxina, betabloqueador, diltiazem, verapamil ou adenosina: pode virar fibrilação ventricular. Instável: cardioversão.', page: '372 · SBC 2019, p. 488' },
+      { level: 'critical', title: 'FA com Wolff-Parkinson-White *', description: 'Nunca usar digoxina, betabloqueador, diltiazem, verapamil ou adenosina: pode virar fibrilação ventricular. Instável: cardioversão.', page: '372 · SBC 2019, p. 488' },
       { level: 'warning', title: 'Não somar antiarrítmicos', description: 'Fora a adenosina, não dar vários em sequência. Se a dose máxima de um não resolver, ou se houver piora hemodinâmica, cardioversão sincronizada.', page: 'SBC 2019, p. 491' },
     ],
     references: [
@@ -547,7 +547,7 @@ export const EMERGENCY_PROTOCOLS: EmergencyProtocol[] = [
     ],
     doses: [
       { name: 'Heparina não fracionada', dose: '80 UI/kg EV em bolus', howTo: 'Depois, 18 UI/kg/h, ajustando pelo TTPA (1,5–2,5)', note: 'Preferir no instável e na disfunção renal.', page: '567–569' },
-      { name: 'Enoxaparina (estável)', dose: '1 mg/kg SC de 12/12h', howTo: 'Ou 1,5 mg/kg 1 vez ao dia', note: 'Clearance abaixo de 30 mL/min: o livro contraindica. Usar heparina não fracionada.', page: '569' },
+      { name: 'Enoxaparina (estável) *', dose: '1 mg/kg SC de 12/12h', howTo: 'Ou 1,5 mg/kg 1 vez ao dia', note: 'Clearance abaixo de 30 mL/min: o livro contraindica. Usar heparina não fracionada.', page: '569' },
       { name: 'Rivaroxabana (estável)', dose: '15 mg VO de 12/12h por 21 dias', howTo: 'Depois, 20 mg 1 vez ao dia', note: 'Evitar com clearance de 30 mL/min ou menos.', page: '568 · SBPT 2025, p. 7' },
       { name: 'Apixabana (estável)', dose: '10 mg VO de 12/12h por 7 dias', howTo: 'Depois, 5 mg de 12/12h', note: 'Na insuficiência renal grave, a SBPT aceita; o livro contraindica.', page: '568 · SBPT 2025, p. 7' },
       { name: 'Alteplase (alto risco)', dose: '100 mg EV em 2 horas', howTo: 'Conferir antes as contraindicações', note: 'Dose reduzida, 50 mg em 2 horas, pode sangrar menos; ainda em estudo.', page: '571 · SBPT 2025, p. 10' },
@@ -588,7 +588,7 @@ export const EMERGENCY_PROTOCOLS: EmergencyProtocol[] = [
     ],
     alerts: [
       { level: 'critical', title: 'Não trombolisar', description: 'Hemorragia intracraniana atual ou prévia, suspeita de hemorragia subaracnóidea, cirurgia de grande porte há menos de 14 dias, sangramento digestivo ou urinário há menos de 21 dias, plaquetas abaixo de 100.000, RNI acima de 1,7, anticoagulante direto nas últimas 48 horas, heparina de baixo peso em dose terapêutica nas últimas 24 horas, endocardite ou dissecção de aorta. A lista completa está no protocolo.', page: 'MS 2023, p. 6' },
-      { level: 'warning', title: 'Tenecteplase', description: 'O protocolo do Ministério da Saúde, de 2023, preconiza apenas a alteplase. Conferir a bula atual e o protocolo do serviço antes de usar tenecteplase no AVC.', page: 'MS 2023, p. 9' },
+      { level: 'warning', title: 'Tenecteplase *', description: 'O protocolo do Ministério da Saúde, de 2023, preconiza apenas a alteplase. Conferir a bula atual e o protocolo do serviço antes de usar tenecteplase no AVC.', page: 'MS 2023, p. 9' },
     ],
     references: [
       ...book('Cap. 66, AVC isquêmico agudo, p. 690–707.'),
@@ -616,7 +616,7 @@ export const EMERGENCY_PROTOCOLS: EmergencyProtocol[] = [
     doses: [
       { name: 'Diazepam', dose: '10 mg EV', howTo: 'A 5 mg/min, puro ou diluído em 9 mL de SF 0,9%. Pode repetir uma vez', page: '763' },
       { name: 'Midazolam IM', dose: '10 mg IM', howTo: 'Primeira opção sem acesso venoso', note: 'Peso de 13–40 kg: 5 mg.', page: '763' },
-      { name: 'Fenitoína', dose: '20 mg/kg EV', howTo: 'Só em SF 0,9%, no máximo a 50 mg/min, com monitor', note: 'Idoso e cardiopata: no máximo 20 mg/min. Não diluir em soro glicosado.', page: '764' },
+      { name: 'Fenitoína *', dose: '20 mg/kg EV', howTo: 'Só em SF 0,9%, no máximo a 50 mg/min, com monitor', note: 'Idoso e cardiopata: no máximo 20 mg/min. Não diluir em soro glicosado.', page: '764' },
       { name: 'Fenobarbital', dose: '15–20 mg/kg EV', howTo: 'Se não houver as outras opções de segunda linha', page: '764' },
       { name: 'Midazolam contínuo (refratário)', dose: '0,2 mg/kg EV em bolus', howTo: 'Depois, 0,1–2 mg/kg/h', note: 'Paciente intubado.', page: '764' },
     ],

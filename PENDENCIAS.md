@@ -58,10 +58,13 @@ aprovar, remova de lá.
   - Usada a ABIM quando o Manual MSD traz outro limite: potássio até 5,0 (MSD 5,5), magnésio a partir de 1,6 (MSD 1,8), cálcio 8,6–10,2 (MSD 8,8–10,4), fósforo a partir de 3,0 (MSD 2,5), TGP até 40 (MSD 25 na mulher e 33 no homem).
   - Faltam: INR, base excess, NT-proBNP, cloro, proteína e hemácias na urina; causas de neutrófilos e linfócitos altos; valores para crianças, gestantes e idosos.
 
+- [ ] **Asteriscos (`src/data/controversies.ts`, v1.13.0):** todo ponto clínico em dúvida leva `*` no item e uma nota na tela. Ao decidir um ponto, tirar a nota e o asterisco.
+
 ## 2. Antes de divulgar
 
 - [x] Nome e CRM do responsável no app (`src/data/author.ts`).
 - [ ] Data da revisão clínica e canal de contato no app.
+- [x] **Reportar erro (v1.13.0):** os relatos vão para o e-mail em `src/data/report.ts`, informado pelo Dr. Lucas em 01/01/2027.
 - [ ] Verificar o enquadramento na Anvisa (RDC 657/2022, software como dispositivo médico).
 - [ ] Testar em iPhone real: ícone, botão/gesto voltar e atualização.
 
@@ -81,7 +84,12 @@ aprovar, remova de lá.
 
 - [ ] **Antes de publicar:** em 31/12/2026 um envio direto da pasta (merge com `-X ours`) desfez Exames, Notas, PCR e Emergência no GitHub. Voltou à 1.11.0. Sempre partir da `main` atual e nunca resolver conflito mantendo só um dos lados.
 - [x] **Revisar o que o Antigravity fez na Emergência:** refeito em 01/01/2027 pelo livro e por fontes brasileiras (v1.12.0). Os pontos em aberto estão no item do módulo Emergência.
-- [ ] **Do mesmo branch, aguardando decisão:** Área do Médico (sair não apaga as notas), "Sobre nós" (confirmar "médico generalista" e "Responsável Técnico") e logo novo. As ideias de próximos apps estão na pasta `pendencias/` desse branch.
+- [ ] **Revisão do que o Antigravity criou (01/01/2027), aguardando decisão do Dr. Lucas:**
+  - **Cirurgia R1** (commit `789f1c0`, só na pasta local): 10 fichas sem página do livro. Conferir no Sabiston e buscar fontes brasileiras; decidir a edição (21ª ou 22ª). Corrigir: o botão voltar sai do app com a ficha aberta, a busca não encontra as fichas e o topo mostra "Help Sutura".
+  - **Sobre nós** (branch `antigravity/2026-12-31`): confirmar "médico generalista", "Responsável Técnico" e a frase entre aspas. Corrigir "cada conduta exibe a referência (...)" e "100% offline".
+  - **Área do Médico** (mesmo branch): não é conta; fica só no aparelho. Sair não apaga as notas, pede e-mail sem uso e o arquivo exportado não abre em "Trazer dados".
+  - **PCR e Emergência desse branch:** versões antigas ou já substituídas. Não usar.
+  - **Ideias** (`pendencias/` do branch): IA no app, prescrições e contas em nuvem precisam de servidor, privacidade e avaliação da Anvisa antes.
 - [ ] **Calculadora de plantão (app novo, pedido do Dr. Lucas em 31/12/2026):** definir se é para valores e horas de plantão ou para cálculos clínicos.
 - [ ] **Proteções do site:** os cabeçalhos do `vercel.json` (no mesmo branch) só foram testados no computador. Testar, mostrar e publicar com o aviso de privacidade.
 - [ ] **Texto de responsabilidade, aguardando aprovação:** "Uso exclusivo de profissionais de saúde habilitados. A responsabilidade por cada conduta é do profissional que atende o paciente."

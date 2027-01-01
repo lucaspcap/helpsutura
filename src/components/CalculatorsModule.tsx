@@ -16,6 +16,7 @@ import {
   type TetanusVaccinationHistory,
   type TetanusWoundRisk,
 } from '../data/protocols';
+import { ControversyBox } from './ControversyBox';
 import { ReferencesBox } from './ReferencesBox';
 
 export type ActiveCalculatorId = 'anesthetic' | 'tetanus';
@@ -278,7 +279,7 @@ export function CalculatorsModule({
 
                 <div className="p-4 text-center">
                   <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-                    Dose Máxima
+                    Dose Máxima{selectedDrug.id.startsWith('lido') && ' *'}
                   </span>
                   <p className="mt-1 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl dark:text-white">
                     {anestheticCalc.effectiveMaxMg}
@@ -339,6 +340,8 @@ export function CalculatorsModule({
                 <p className="leading-relaxed text-slate-600 dark:text-slate-300">
                   {selectedDrug.clinicalNote}
                 </p>
+
+                {selectedDrug.id.startsWith('lido') && <ControversyBox ids={['lidocaina']} />}
 
                 {selectedDrug.hasVasoconstrictor && (
                   <p className="flex items-start gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-[13px] leading-relaxed text-amber-950 dark:text-amber-100">

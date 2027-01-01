@@ -19,7 +19,7 @@ export const REVERSIBLE_CAUSES: { group: string; items: PcrItem[] }[] = [
       { id: 'hipoxia', title: 'Hipóxia', action: 'Ventilação adequada com oxigênio.', page: '44' },
       { id: 'hidrogenio', title: 'H⁺ (acidose)', action: 'RCP de alta qualidade. Bicarbonato 8,4%, 1 mEq/kg EV, se acidose metabólica grave já conhecida.', page: '44 · SBC 2019, p. 485' },
       { id: 'hipercalemia', title: 'Hipercalemia', clue: 'Doença renal, AESP com QRS largo.', action: 'Gluconato de cálcio 10%, 15–30 mL EV a cada 2–5 min, ou cloreto de cálcio 10%, 5–10 mL EV; bicarbonato 8,4%, 1 mEq/kg EV, sem misturar com o cálcio; glicose 25 g + insulina regular 10 UI EV em bolus.', page: '38 e 42–45 · SBC 2019, p. 485' },
-      { id: 'hipocalemia', title: 'Hipocalemia', action: 'Cloreto de potássio 19,1% EV, diluído e com velocidade controlada, conforme o protocolo do serviço.', page: '44' },
+      { id: 'hipocalemia', title: 'Hipocalemia *', action: 'Cloreto de potássio 19,1% EV, diluído e com velocidade controlada, conforme o protocolo do serviço.', page: '44' },
       { id: 'hipotermia', title: 'Hipotermia', action: 'Cobertores térmicos e soro fisiológico aquecido. Circulação extracorpórea, se disponível.', page: '44' },
     ],
   },
