@@ -9,6 +9,7 @@ import {
   NotebookPen,
   Pill,
   Scissors,
+  Syringe,
 } from 'lucide-react';
 import type { ModuleTab } from './types';
 
@@ -31,6 +32,15 @@ export const HELP_SUTURA_SECTIONS: { tab: ModuleTab; label: string; icon: typeof
 
 /** Disponíveis em ordem alfabética, depois os que ainda virão. Nenhum app tem destaque. */
 export const HOME_APPS: HomeAppTile[] = [
+  {
+    id: 'doses',
+    label: 'Doses',
+    subtitle: 'Criança e bomba de infusão',
+    gradient: 'from-emerald-500 to-teal-700',
+    icon: Syringe,
+    status: 'active',
+    targetTab: 'doses',
+  },
   {
     id: 'emergencia',
     label: 'Emergência',

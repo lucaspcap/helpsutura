@@ -8,6 +8,15 @@ export interface AppRelease {
 /** Mais recente primeiro. A versão exibida no app é a do primeiro item. */
 export const APP_RELEASES: AppRelease[] = [
   {
+    version: '1.14.0',
+    date: 'Janeiro de 2027',
+    clinical: [
+      'Novo app Doses. Em criança, calcula a dose por peso em gotas, mL ou comprimidos, com o máximo por dose.',
+      'Na bomba de infusão, calcula os mL/h de 8 drogas para adultos, com a diluição e a fonte de cada uma.',
+    ],
+    usability: ['A busca abre a calculadora já no remédio escolhido.'],
+  },
+  {
     version: '1.13.0',
     date: 'Janeiro de 2027',
     clinical: [

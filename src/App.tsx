@@ -18,6 +18,7 @@ import { ProtocolsModule, type ActiveProtocolId } from './components/ProtocolsMo
 import { CalculatorsModule, type ActiveCalculatorId } from './components/CalculatorsModule';
 import { MedicationsModule } from './components/MedicationsModule';
 import { EmergencyModule } from './components/EmergencyModule';
+import { DosesModule } from './components/DosesModule';
 import { ExamsModule } from './components/ExamsModule';
 import { PcrModule } from './components/PcrModule';
 import { NotesModule } from './components/NotesModule';
@@ -58,6 +59,8 @@ export function App() {
   const [highlightedThreadId, setHighlightedThreadId] = useState<string | null>(null);
   const [selectedMedication, setSelectedMedication] = useState<string | null>(null);
   const [selectedExam, setSelectedExam] = useState<{ id: string } | null>(null);
+  // n muda a cada busca, para abrir a calculadora já na droga escolhida
+  const [selectedDose, setSelectedDose] = useState({ id: '', n: 0 });
   const [activeProtocol, setActiveProtocol] = useState<ActiveProtocolId>('fechamento-ferimentos');
   const [activeCalculator, setActiveCalculator] = useState<ActiveCalculatorId>('anesthetic');
 
@@ -105,6 +108,7 @@ export function App() {
   const openTab = (tab: ModuleTab) => {
     setSelectedMedication(null);
     setSelectedExam(null);
+    setSelectedDose({ id: '', n: 0 });
     showTab(tab);
   };
 
@@ -128,6 +132,8 @@ export function App() {
       setActiveProtocol(result.targetEntityId as ActiveProtocolId);
     } else if (result.targetTab === 'calculadoras') {
       setActiveCalculator(result.targetEntityId as ActiveCalculatorId);
+    } else if (result.targetTab === 'doses') {
+      setSelectedDose((current) => ({ id: result.targetEntityId, n: current.n + 1 }));
     } else if (result.targetTab === 'medicacoes') {
       setSelectedMedication(result.targetEntityId);
     } else if (result.targetTab === 'exames') {
@@ -187,7 +193,7 @@ export function App() {
         section={
           isHome
             ? 'inicio'
-            : nav.tab === 'medicacoes' || nav.tab === 'emergencia' || nav.tab === 'exames' || nav.tab === 'pcr' || nav.tab === 'notas'
+            : nav.tab === 'medicacoes' || nav.tab === 'emergencia' || nav.tab === 'exames' || nav.tab === 'pcr' || nav.tab === 'notas' || nav.tab === 'doses'
               ? nav.tab
               : 'help-sutura'
         }
@@ -287,6 +293,8 @@ export function App() {
             onChangeCalculator={setActiveCalculator}
           />
         )}
+
+        {!isHome && nav.tab === 'doses' && <DosesModule key={selectedDose.n} initial={selectedDose.id} />}
 
         {!isHome && nav.tab === 'medicacoes' && <MedicationsModule selectedName={selectedMedication} />}
 

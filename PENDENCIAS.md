@@ -90,6 +90,11 @@ aprovar, remova de lá.
   - **Área do Médico** (mesmo branch): não é conta; fica só no aparelho. Sair não apaga as notas, pede e-mail sem uso e o arquivo exportado não abre em "Trazer dados".
   - **PCR e Emergência desse branch:** versões antigas ou já substituídas. Não usar.
   - **Ideias** (`pendencias/` do branch): IA no app, prescrições e contas em nuvem precisam de servidor, privacidade e avaliação da Anvisa antes.
+- [x] **App Doses, decidido pelo Dr. Lucas em 01/01/2027:** amoxicilina + clavulanato de 12/12h em 45 mg/kg/dia; ondansetrona só por via oral; prednisolona com máximo por idade (20 mg abaixo de 2 anos, 30 de 2 a 5, 40 a partir de 6, pelo guia ASBAI/SBP 2021; os 60 mg do adolescente, de um protocolo municipal, não foram usados); fentanil até 7 mcg/kg/h, com aviso acima de 2.
+- [ ] **App Doses, em aberto:**
+  - Adrenalina em bomba: mcg/min (como está) ou mcg/kg/min. O Dr. Lucas deixou para depois; continua com asterisco.
+  - Ficaram de fora por falta de fonte brasileira aberta: dipirona injetável em criança, ceftriaxona IM com o volume final, paracetamol 32 mg/mL, amoxicilina em dose alta.
+  - Azitromicina e cefalexina: conferidas só pelo resumo da busca; abrir a bula completa. Guia da Anvisa: página da amoxicilina.
 - [ ] **Calculadora de plantão (app novo, pedido do Dr. Lucas em 31/12/2026):** definir se é para valores e horas de plantão ou para cálculos clínicos.
 - [ ] **Proteções do site:** os cabeçalhos do `vercel.json` (no mesmo branch) só foram testados no computador. Testar, mostrar e publicar com o aviso de privacidade.
 - [ ] **Texto de responsabilidade, aguardando aprovação:** "Uso exclusivo de profissionais de saúde habilitados. A responsabilidade por cada conduta é do profissional que atende o paciente."

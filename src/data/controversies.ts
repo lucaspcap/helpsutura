@@ -89,6 +89,11 @@ export const CONTROVERSIES = {
     inApp: '4,5 mg/kg sem vasoconstritor e 7 mg/kg com vasoconstritor, como na bula.',
     debate: 'O Caderno 30 do Ministério da Saúde (2011) cita 7–10 mg/kg, acima da bula. O app não adota esse valor.',
   },
+  'dose-adrenalina': {
+    topic: 'Adrenalina em bomba: unidade da dose',
+    inApp: '1–20 mcg/min, sem peso, como no livro da FMUSP (2019).',
+    debate: 'O InCor (2021) usa 0,05–2 mcg/kg/min, que em adultos passa de 20 mcg/min. Confirmar a unidade antes de programar.',
+  },
   'pcr-hipocalemia': {
     topic: 'Dose de potássio na parada por hipocalemia',
     inApp: 'Não traz dose; manda seguir o protocolo do serviço.',

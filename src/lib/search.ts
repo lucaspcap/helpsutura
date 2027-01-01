@@ -1,6 +1,7 @@
 import { ANATOMICAL_SUTURES } from '../data/sutures';
 import { SURGICAL_THREADS } from '../data/threads';
 import { EMERGENCY_PROTOCOLS } from '../data/emergency';
+import { PEDIATRIC_DOSES, PUMP_DRUGS } from '../data/doseCalculator';
 import { EXAMS } from '../data/exams';
 import { ANESTHETIC_DRUGS } from '../data/protocols';
 import { SUS_COMPONENTS, SUS_MEDICATIONS } from '../data/medications';
@@ -347,6 +348,28 @@ function searchAll(rawQuery: string, allowTypo: boolean): GlobalSearchResult[] {
         title: calc.title,
         subtitle: calc.subtitle,
         highlightTag: calc.highlightTag,
+        score,
+      });
+    }
+  }
+
+  // Doses por peso e em bomba
+  const doseItems = [
+    ...PEDIATRIC_DOSES.map((d) => ({ ...d, mode: 'crianca', label: 'criança', words: ['crianca', 'pediatria', 'pediatrica', 'mg/kg', 'gotas'] })),
+    ...PUMP_DRUGS.map((d) => ({ ...d, mode: 'bomba', label: 'bomba', words: ['bomba', 'bic', 'infusao', 'ml/h', 'diluicao'] })),
+  ];
+  for (const item of doseItems) {
+    const name = item.name.replace(' *', '');
+    const score = scoreText(`${name}: dose ${item.label}`, '', item.words);
+    if (score > 0) {
+      results.push({
+        id: `dose-${item.mode}-${item.id}`,
+        category: 'Calculadora',
+        targetTab: 'doses',
+        targetEntityId: `${item.mode}:${item.id}`,
+        title: `${name} · ${item.label}`,
+        subtitle: item.mode === 'bomba' ? 'Cálculo em mL/h' : 'Cálculo pelo peso',
+        highlightTag: 'Doses',
         score,
       });
     }
