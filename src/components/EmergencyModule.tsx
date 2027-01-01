@@ -39,6 +39,7 @@ const CATEGORY_OPTIONS: { id: CategoryFilter; label: string }[] = [
   { id: 'via-aerea-pcr', label: 'Via Aérea & PCR' },
   { id: 'choque-sepse', label: 'Choque & Sepse' },
   { id: 'cardio-metab', label: 'Cardio & Metabólico' },
+  { id: 'neuro-tox', label: 'Neuro & Intoxicações' },
 ];
 
 export function EmergencyModule({

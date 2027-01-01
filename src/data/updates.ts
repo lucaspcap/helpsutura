@@ -8,6 +8,15 @@ export interface AppRelease {
 /** Mais recente primeiro. A versão exibida no app é a do primeiro item. */
 export const APP_RELEASES: AppRelease[] = [
   {
+    version: '1.12.0',
+    date: 'Janeiro de 2027',
+    clinical: [
+      'Emergência: 11 fichas novas, para adultos. Ventilação mecânica, sedação para procedimentos, taquiarritmias e fibrilação atrial, bradicardia, edema agudo de pulmão, emergência hipertensiva, TEP, AVC isquêmico, estado de mal epiléptico, hemorragia digestiva alta e intoxicações.',
+      'Cada item traz a página do livro da FMUSP ou o nome da diretriz brasileira.',
+    ],
+    usability: ['Emergência: novo filtro Neuro & Intoxicações.'],
+  },
+  {
     version: '1.11.0',
     date: 'Dezembro de 2026',
     clinical: [],

@@ -44,6 +44,12 @@ aprovar, remova de lá.
   - **Atualização com fontes brasileiras:** 48 pontos aprovados pelo Dr. Lucas em 31/12/2026 (v1.9.0). Depois ele decidiu não recomendar prasugrel acima de 75 anos ou abaixo de 65 kg (SBC 2019) e usar fator 2,4 no sódio corrigido com glicemia acima de 400 (SBD 2026) (v1.9.1). Mantidos do livro por decisão dele: adrenalina após o 2º choque, adrenalina IM 0,3–0,5 mg, 10 mL de gluconato e 50 g de glicose na hipercalemia.
   - **Insulina no hiperosmolar:** a recomendação da SBD é 0,05 U/kg/h, mas o texto de apoio da mesma página cita 0,05–0,1.
   - **Ciclossilicato de zircônio:** falta conferir a decisão final da Conitec.
+  - **11 fichas novas (v1.12.0):** publicação autorizada pelo Dr. Lucas em 01/01/2027. Decisões dele: atropina 1 mg na bradicardia (AHA 2020; livro e SBC 2019 usam 0,5 mg), FA até 24 horas e pralidoxima não recomendada. Falta ele decidir:
+    1. Tenecteplase no AVC: hoje só alteplase, com aviso. Alternativa: 0,25 mg/kg, máximo de 25 mg. Um site diz que a Anvisa aprovou em dezembro de 2025; falta a fonte oficial.
+    2. Levetiracetam EV no estado de mal: hoje fora. Alternativa: 60 mg/kg, máximo de 4,5 g. Falta fonte brasileira.
+    3. Enoxaparina no TEP com clearance abaixo de 30: hoje não usar (livro). Alternativa: 1 mg/kg 1 vez ao dia. Falta conferir na bula brasileira.
+    4. FA com Wolff-Parkinson-White estável: hoje só as drogas proibidas. Alternativas: amiodarona (livro, p. 387) ou cardioversão.
+  - **Conferir nas fontes:** atropina 1 mg no documento da AHA (não foi aberto), naloxona no Bulário da Anvisa (lida em site de bulas) e tabelas de doses da diretriz de hipertensão de 2025. Estado de mal e sedação têm só o livro como fonte.
 - [ ] **PCR (`src/data/pcr.ts`, `src/lib/pcrSession.ts`):** publicação autorizada pelo Dr. Lucas em 30/12/2026 (v1.8.0). Em aberto:
   - **Hipocalemia:** sem dose; o trecho do livro (p. 38) está ilegível no texto extraído.
   - **Nova parada após o RCE:** a contagem de choques recomeça e a de antiarrítmico continua. Regra do app, sem fonte.
@@ -74,7 +80,7 @@ aprovar, remova de lá.
 ## 4. Para retomar
 
 - [ ] **Antes de publicar:** em 31/12/2026 um envio direto da pasta (merge com `-X ours`) desfez Exames, Notas, PCR e Emergência no GitHub. Voltou à 1.11.0. Sempre partir da `main` atual e nunca resolver conflito mantendo só um dos lados.
-- [ ] **Revisar o que o Antigravity fez na Emergência** (branch `antigravity/2026-12-31`): 10 fichas novas (ventilação mecânica, sedação em procedimentos, taquiarritmias e FA, bradicardias, edema agudo de pulmão, emergências hipertensivas, TEP, AVC e estado de mal, hemorragia digestiva alta, intoxicações). Conferir doses, páginas do livro e fontes brasileiras. As 8 fichas já no ar ficam como estão.
+- [x] **Revisar o que o Antigravity fez na Emergência:** refeito em 01/01/2027 pelo livro e por fontes brasileiras (v1.12.0). Os pontos em aberto estão no item do módulo Emergência.
 - [ ] **Do mesmo branch, aguardando decisão:** Área do Médico (sair não apaga as notas), "Sobre nós" (confirmar "médico generalista" e "Responsável Técnico") e logo novo. As ideias de próximos apps estão na pasta `pendencias/` desse branch.
 - [ ] **Calculadora de plantão (app novo, pedido do Dr. Lucas em 31/12/2026):** definir se é para valores e horas de plantão ou para cálculos clínicos.
 - [ ] **Proteções do site:** os cabeçalhos do `vercel.json` (no mesmo branch) só foram testados no computador. Testar, mostrar e publicar com o aviso de privacidade.
